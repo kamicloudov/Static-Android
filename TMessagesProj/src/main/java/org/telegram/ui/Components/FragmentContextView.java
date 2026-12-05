@@ -2024,7 +2024,7 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
             }
             if (lastMessageObject != messageObject || prevStyle != STYLE_AUDIO_PLAYER) {
                 lastMessageObject = messageObject;
-                org.telegram.ui.music.MusicCoverColors.track(messageObject); // StaticGram music player: cover colors for the mini player
+                org.telegram.ui.music.MusicCoverColors.track(messageObject); // ZevoGram music player: cover colors for the mini player
                 SpannableStringBuilder stringBuilder;
                 if (lastMessageObject.isVoice() || lastMessageObject.isRoundVideo()) {
                     isMusic = false;
@@ -2698,7 +2698,7 @@ public class FragmentContextView extends FrameLayout implements NotificationCent
 
     private final Paint progressPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-    // StaticGram music player: the classic audio bar is tinted with the playing cover colors
+    // ZevoGram music player: the classic audio bar is tinted with the playing cover colors
     private final Paint coverTintPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private int coverTintColorA, coverTintColorB, coverTintWidth;
     private final Runnable coverColorsChanged = () -> {

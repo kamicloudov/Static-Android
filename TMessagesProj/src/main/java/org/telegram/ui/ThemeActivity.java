@@ -569,7 +569,7 @@ public class ThemeActivity extends BaseFragment implements NotificationCenter.No
         updateRows(true);
     }
 
-    // StaticGram: repaint the in-settings chat previews after outline setting changes
+    // ZevoGram: repaint the in-settings chat previews after outline setting changes
     private void invalidateBubblePreviews() {
         if (listView == null) {
             return;

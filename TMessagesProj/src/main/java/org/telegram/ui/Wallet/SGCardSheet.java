@@ -584,7 +584,7 @@ public class SGCardSheet extends Dialog {
      * 1:1 Telegram 13.1.1 ProfileWalletCardDialog.updateProgress, from the tapped GRAM / Stars pill.
      * Phase 1: the card, standing vertically, slides down out of the balance pill (clipped at it).
      * Phase 2: it moves to its place, scales up and rotates back to horizontal.
-     * StaticGram: the pager holds both cards; the other one waits off screen and fades in on settle.
+     * ZevoGram: the pager holds both cards; the other one waits off screen and fades in on settle.
      */
     private void updateProgress() {
         final float slide = CubicBezierInterpolator.EASE_OUT.getInterpolation(clamp01(progress / .4f));

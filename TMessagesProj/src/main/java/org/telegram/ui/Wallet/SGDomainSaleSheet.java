@@ -29,7 +29,7 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import java.math.BigDecimal;
 
 /**
- * StaticGram: list an own minted .ton domain for sale at a fixed GRAM price (tondns.listForSale),
+ * ZevoGram: list an own minted .ton domain for sale at a fixed GRAM price (tondns.listForSale),
  * change the price of the active listing or take it off sale (tondns.cancelSale). Shows what the
  * seller receives after the burned fee and the allowed price range (getMyListings).
  */

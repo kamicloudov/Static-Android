@@ -23,12 +23,12 @@ import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.R;
 
 /**
- * StaticGram: a local vector render of the .ton domain card, matching the server's flat red card
+ * ZevoGram: a local vector render of the .ton domain card, matching the server's flat red card
  * (gramsrv collectibles/metadata drawCard + domainTheme, 1000×1000 units): the #F55530→#E23E20
- * diagonal gradient (t = 0.4x + 0.6y), the white StaticGram mark on a translucent white rounded
+ * diagonal gradient (t = 0.4x + 0.6y), the white ZevoGram mark on a translucent white rounded
  * square (320 units at y 150, radius 84) with the blue TON disc in its corner, the flat white pill
  * centred at y 640 with the name in #DC381A (96 → 40 units, fitted to 820) and the
- * ".ton домен StaticGram" caption. No 3D, shadows or highlights. Being vector, it stays crisp at
+ * ".ton домен ZevoGram" caption. No 3D, shadows or highlights. Being vector, it stays crisp at
  * any size; it is the placeholder while the server card loads and the card of unminted domains.
  */
 public class SGDomainCardDrawable extends Drawable {
@@ -36,7 +36,7 @@ public class SGDomainCardDrawable extends Drawable {
     private static final float UNITS = 1000f;
     private static final float ICON_SIZE = 320, ICON_RADIUS = 84, ICON_Y = 150;
     private static final float PILL_CY = 640, PILL_MAX_W = 900, PILL_MAX_EM = 96, PILL_MIN_EM = 40, CAPTION_GAP = 70;
-    private static final String CAPTION = ".ton домен StaticGram";
+    private static final String CAPTION = ".ton домен ZevoGram";
     private static final int TON_BLUE = 0xFF0098EA;
 
     private final Paint background = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -94,7 +94,7 @@ public class SGDomainCardDrawable extends Drawable {
         return this;
     }
 
-    /** The ".ton домен StaticGram" line under the pill (on by default, as on the server card). */
+    /** The ".ton домен ZevoGram" line under the pill (on by default, as on the server card). */
     public SGDomainCardDrawable setShowCaption(boolean show) {
         showCaption = show;
         invalidateSelf();
@@ -131,7 +131,7 @@ public class SGDomainCardDrawable extends Drawable {
         }
         canvas.drawRect(rect, background);
 
-        // the app icon: translucent white rounded square, the white StaticGram mark
+        // the app icon: translucent white rounded square, the white ZevoGram mark
         final float ix = left + (UNITS - ICON_SIZE) / 2f * u, iy = top + ICON_Y * u, is = ICON_SIZE * u;
         rect.set(ix, iy, ix + is, iy + is);
         canvas.drawRoundRect(rect, ICON_RADIUS * u, ICON_RADIUS * u, iconPaint);

@@ -24,7 +24,7 @@ import org.telegram.ui.Components.ShareAlert;
 /**
  * Repository links (exteraGram 13.1.1 catalog/PluginRepositoryLinks).
  * exteraGram: https://t.me/exteraPluginRepo?git=<url> (and ?c=<channel>).
- * StaticGram: https://staticgram.top/staticPluginRepo?git=<url> or sg://staticPluginRepo?git=<url>;
+ * ZevoGram: https://staticgram.top/staticPluginRepo?git=<url> or sg://staticPluginRepo?git=<url>;
  * exteraGram's t.me links are still accepted by IntentsController. Channel links (?c=) are not supported.
  */
 public final class PluginRepositoryLinks {

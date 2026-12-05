@@ -51,7 +51,7 @@ public class AvatarCornersPreviewCell extends FrameLayout implements CustomPrefe
     private final AltSeekbar seekBar;
     private boolean set;
 
-    /** StaticGram: "StaticGram новости", the official news channel on our server. */
+    /** ZevoGram: "ZevoGram новости", the official news channel on our server. */
     private static final long SG_DEMO_CHANNEL_ID = 2L;
 
     public enum Mode {
@@ -65,7 +65,7 @@ public class AvatarCornersPreviewCell extends FrameLayout implements CustomPrefe
         this.set = false;
         int i2 = UserConfig.selectedAccount;
         final MessagesController messagesController = MessagesController.getInstance(i2);
-        // StaticGram: the demo is our news channel (id SG_DEMO_CHANNEL_ID); on our server @staticgrams belongs to
+        // ZevoGram: the demo is our news channel (id SG_DEMO_CHANNEL_ID); on our server @staticgrams belongs to
         // someone else (ads), so never resolve it. Without access to the news channel use the mock preview.
         Mode mode = Mode.values()[i];
         if (mode == Mode.REAL && messagesController.getChat(SG_DEMO_CHANNEL_ID) == null) {

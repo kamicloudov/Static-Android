@@ -2924,7 +2924,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
             adaptive_updateColor();
         }
     }
-    /** StaticGram: "at the top" by scroll offset; canScrollVertically(-1) is true at the top of lists with clipToPadding=false. */
+    /** ZevoGram: "at the top" by scroll offset; canScrollVertically(-1) is true at the top of lists with clipToPadding=false. */
     private static boolean adaptive_isOnTop(View list) {
         if (list instanceof RecyclerView) {
             return ((RecyclerView) list).computeVerticalScrollOffset() <= AndroidUtilities.dp(4);
@@ -2946,7 +2946,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         int lowerColor = adaptive_lowerColorKey == -1 ? 0 : Theme.getColor(adaptive_lowerColorKey, resourcesProvider);
         int topColor = adaptive_topColorKey == -1 ? 0 : Theme.getColor(adaptive_topColorKey, resourcesProvider);
         if (adaptiveBackgroundHideTitle) {
-            // StaticGram: pages with a hidden title (exteraStatic settings header) keep a transparent bar at the top
+            // ZevoGram: pages with a hidden title (exteraStatic settings header) keep a transparent bar at the top
             topColor = 0;
         }
 

@@ -271,7 +271,7 @@ public abstract class FontUtils {
                 return systemGoogleSansMedium2;
             }
             if (Build.VERSION.SDK_INT >= 28 && "samsung".equalsIgnoreCase(Build.MANUFACTURER)) {
-                // StaticGram: a Samsung FlipFont (custom system font) usually has one weight, and "sans-serif-medium"
+                // ZevoGram: a Samsung FlipFont (custom system font) usually has one weight, and "sans-serif-medium"
                 // stays the stock font there, so medium text would leave the users font. Keep the users font, like official Telegram does.
                 return createWeightedSansTypeface(i, z);
             }

@@ -2253,7 +2253,7 @@ public class GramWallet implements GramWalletStreaming.IGramWalletStreamingSubsc
             whenDone.run(transactionsCache.get(id));
             return;
         }
-        // StaticGram (perf): the server may not implement wallet.getTransactionsByIDs; it answers with
+        // ZevoGram (perf): the server may not implement wallet.getTransactionsByIDs; it answers with
         // a server error, which tgnet by default resends forever (every ~10 s, even after the sheet that
         // asked is closed: 1300+ requests in core logs). Fail on server errors instead and do not ask
         // again for the same id for a while; the sheet just keeps showing the preview transaction.

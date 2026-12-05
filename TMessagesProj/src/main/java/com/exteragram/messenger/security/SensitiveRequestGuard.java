@@ -23,7 +23,7 @@ import org.telegram.ui.LaunchActivity;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * exteraGram 13.1.1 "Confirm sensitive actions", StaticGram Java implementation.
+ * exteraGram 13.1.1 "Confirm sensitive actions", ZevoGram Java implementation.
  * <p>
  * exteraGram enforces this inside its own libtmessages (closed native code). Here the check sits in
  * {@code ConnectionsManager.sendRequest}: a protected request (Stars/payments, gifts, account security,

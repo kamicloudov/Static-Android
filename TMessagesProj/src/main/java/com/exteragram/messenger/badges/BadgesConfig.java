@@ -6,7 +6,7 @@ import org.telegram.messenger.AppGlobalConfig;
 import org.telegram.messenger.UserConfig;
 
 /**
- * StaticGram badge settings from help.getAppConfig (see dexaudit/badges-contract.md):
+ * ZevoGram badge settings from help.getAppConfig (see dexaudit/badges-contract.md):
  * sg_badges_api_url, sg_badges_bot, sg_badges_default_document_id, sg_badges_developer_document_id,
  * sg_badges_trusted_document_id, sg_badges_shop_url, sg_badges_early_builds_url. Empty/0 until the server provides them,
  * in which case badges are simply not shown.

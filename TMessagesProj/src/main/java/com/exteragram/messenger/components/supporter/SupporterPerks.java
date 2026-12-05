@@ -19,7 +19,7 @@ import java.util.function.BooleanSupplier;
 /**
  * exteraGram 13.1.1 SupporterPerks: the «Your Perks» rows of the supporter sheets.
  * exteraGram hardcodes four rows (Numbered Badge, Now Playing, Registration Dates, Early Builds).
- * StaticGram has no Now Playing / registration dates, so the list is a table of {@link Perk}s: add a
+ * ZevoGram has no Now Playing / registration dates, so the list is a table of {@link Perk}s: add a
  * {@link Perk} to {@link #PERKS} to show a new perk. A perk with an action shows a chevron and is
  * clickable when the sheet passes a handler for its key; a perk whose {@link Perk#visible} is false is skipped.
  */
@@ -53,7 +53,7 @@ public abstract class SupporterPerks {
         ArrayList<Perk> perks = new ArrayList<>();
         perks.add(new Perk(BADGE, R.drawable.menu_supporter_badge, R.string.SupporterPerkBadge, R.string.SupporterPerkBadgeInfo, null));
         // exteraGram also lists SupporterPerkNowPlaying (msg_voice_headphones) and SupporterPerkRegDate (msg_calendar2):
-        // not offered by StaticGram, so they are not in the table.
+        // not offered by ZevoGram, so they are not in the table.
         perks.add(new Perk(EARLY_BUILDS, R.drawable.msg_channel, R.string.SupporterPerkEarlyBuilds, R.string.SupporterPerkEarlyBuildsInfo,
                 () -> !TextUtils.isEmpty(BadgesConfig.getEarlyBuildsUrl())));
         PERKS = Collections.unmodifiableList(perks);

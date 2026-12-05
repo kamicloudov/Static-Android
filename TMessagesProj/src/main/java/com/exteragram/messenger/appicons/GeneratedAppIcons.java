@@ -3,10 +3,10 @@ package com.exteragram.messenger.appicons;
 import org.telegram.messenger.R;
 
 /**
- * Icons of exteraGram's launcher icon picker. "default" is Telegram's DefaultIcon alias (the StaticGram application
- * icon), shared with LauncherIconController; "light"/"monet" are StaticGram mark variants; the rest are
+ * Icons of exteraGram's launcher icon picker. "default" is Telegram's DefaultIcon alias (the ZevoGram application
+ * icon), shared with LauncherIconController; "light"/"monet" are ZevoGram mark variants; the rest are
  * exteraGram 13.1.1's set (their artwork, aliases org.telegram.messenger.*Icon). Where exteraGram's adaptive icons
- * use the exteraGram logo layers (ic_launcher_foreground / ic_monochrome) the StaticGram mark is used instead.
+ * use the exteraGram logo layers (ic_launcher_foreground / ic_monochrome) the ZevoGram mark is used instead.
  */
 public abstract class GeneratedAppIcons {
 

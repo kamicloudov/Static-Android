@@ -53,8 +53,8 @@ import java.util.List;
  * (the target already has a badge) or an error;</li>
  * <li>on {@code ok} both profiles are re-read (ApiController.refreshProfiles).</li>
  * </ol>
- * «Another account…» opens the bot with {@code ?start=transfer} (exteraGram: the API bot; StaticGram: sg_badges_bot).
- * StaticGram: the account popup is built here (exteraGram's AccountsUiHelper.menu() builder is not ported).
+ * «Another account…» opens the bot with {@code ?start=transfer} (exteraGram: the API bot; ZevoGram: sg_badges_bot).
+ * ZevoGram: the account popup is built here (exteraGram's AccountsUiHelper.menu() builder is not ported).
  */
 public abstract class SupporterTransfer {
 
@@ -83,7 +83,7 @@ public abstract class SupporterTransfer {
             dismiss.run();
             String bot = BadgesConfig.getBotUsername();
             if (!TextUtils.isEmpty(bot)) {
-                // StaticGram: the badge bot lives only in our network, a t.me link would leave to Telegram ("no such username")
+                // ZevoGram: the badge bot lives only in our network, a t.me link would leave to Telegram ("no such username")
                 Browser.openUrl(activity, "https://staticgram.top/" + bot + "?start=transfer");
             }
         });

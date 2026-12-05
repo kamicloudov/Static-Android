@@ -10,7 +10,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 
 /**
- * StaticGram: "only one sheet at a time" guard for screens where several taps in the same moment
+ * ZevoGram: "only one sheet at a time" guard for screens where several taps in the same moment
  * (two fingers, spam taps, a tap while a long-press menu is popping up) used to open several
  * sheets / menus on top of each other (profile gifts list, Stars screen buttons).
  *

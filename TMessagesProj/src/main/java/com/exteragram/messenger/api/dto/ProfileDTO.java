@@ -29,16 +29,16 @@ public final class ProfileDTO {
     private final Boolean deleted;
     @SerializedName("canChangeBadge")
     private final Boolean canChangeBadge;
-    /** StaticGram extension: avatar frame style ({@code AvatarFrames}), absent when none. */
+    /** ZevoGram extension: avatar frame style ({@code AvatarFrames}), absent when none. */
     @SerializedName("frame")
     private final String frame;
     /**
-     * StaticGram extension: avatar frame settings ({@code FrameParams}), a string map, absent when
+     * ZevoGram extension: avatar frame settings ({@code FrameParams}), a string map, absent when
      * there are none. Kept as a raw JSON element so an unexpected value never fails the list parse.
      */
     @SerializedName("frame_params")
     private final JsonElement frameParams;
-    /** StaticGram extension: profile banner document id (decimal string) and kind ("photo"/"video"), absent when none. */
+    /** ZevoGram extension: profile banner document id (decimal string) and kind ("photo"/"video"), absent when none. */
     @SerializedName("banner_id")
     private String bannerId;
     @SerializedName("banner_type")

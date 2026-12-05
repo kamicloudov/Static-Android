@@ -426,7 +426,7 @@ public class WebBrowserSettings extends UniversalFragment implements Notificatio
                 .setTitle(getString(R.string.BrowserSettingsCookiesClear))
                 .setMessage(formatString(R.string.BrowserSettingsCookiesClearText, cookiesSize == 0 ? "" : " (" + AndroidUtilities.formatFileSize(cookiesSize)+")"))
                 .setPositiveButton(getString(R.string.Clear), (di, w) -> {
-                    // StaticGram: removeAllCookies is asynchronous. Flushing and re-measuring right
+                    // ZevoGram: removeAllCookies is asynchronous. Flushing and re-measuring right
                     // away kept the old cookies (and the old size), so clearing looked broken.
                     // Also drop web storage (localStorage/IndexedDB), where sites keep sessions too.
                     final CookieManager cookieManager = CookieManager.getInstance();

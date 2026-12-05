@@ -4137,7 +4137,7 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
                     documents = ((TLRPC.TL_stickerSetFullCovered) set1).documents;
                     isPremiumPack = MessageObject.isPremiumEmojiPack(set1);
                 } else {
-                    // StaticGram: gramsrv serves featured emoji as stickerSetMultiCovered (covers only),
+                    // ZevoGram: gramsrv serves featured emoji as stickerSetMultiCovered (covers only),
                     // which used to be dropped here; treat every non-full covered set like noCovered.
                     final boolean replyIconType = type == TYPE_SET_REPLY_ICON || type == TYPE_SET_REPLY_ICON_BOTTOM;
                     final boolean eagerLoad = replyIconType && featuredMayHaveReplyIconEmoji(set1);
@@ -6509,7 +6509,7 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
         }
     }
 
-    // StaticGram: a featured set not loaded yet may contain name/profile background emoji (adaptive set or an allowed cover)
+    // ZevoGram: a featured set not loaded yet may contain name/profile background emoji (adaptive set or an allowed cover)
     private static boolean featuredMayHaveReplyIconEmoji(TLRPC.StickerSetCovered covered) {
         if (covered == null || covered.set == null) {
             return false;
@@ -6530,7 +6530,7 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
         return false;
     }
 
-    // StaticGram: for name/profile background keep adaptive emoji and static (WEBP/PNG) non-adaptive ones; returns a new list
+    // ZevoGram: for name/profile background keep adaptive emoji and static (WEBP/PNG) non-adaptive ones; returns a new list
     private static ArrayList<TLRPC.Document> filterReplyIconDocuments(ArrayList<TLRPC.Document> documents) {
         final ArrayList<TLRPC.Document> result = new ArrayList<>();
         if (documents == null) {

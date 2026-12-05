@@ -77,7 +77,7 @@ public final class ExteraConfig {
     private static final BooleanPref archiveOnPull = new BooleanPref(false, "archiveOnPull");
     private static final BooleanPref disableUnarchiveSwipe = new BooleanPref(true, "disableUnarchiveSwipe");
     private static final IntegerPref doNotUseProxy = new IntegerPref(0, "doNotUseProxy");
-    private static final StringPref customSavePath = new StringPref("StaticGram", "customSavePath");
+    private static final StringPref customSavePath = new StringPref("ZevoGram", "customSavePath");
     private static final EnumPref<IconPackType> iconPack = new EnumPref<>(IconPackType.DEFAULT, "iconPack");
     private static final NullableStringPref editingIconPackId = new NullableStringPref(null, "editingIconPackId");
     private static final FloatPref avatarCorners = new FloatPref(28.0f, "avatarCorners");
@@ -108,7 +108,7 @@ public final class ExteraConfig {
     private static final BooleanPref gooeyAvatarAnimation = new BooleanPref(true, "gooeyAvatarAnimation");
     private static final BooleanPref customThemes = new BooleanPref(true, "customThemes");
     private static final FloatPref predictiveBackIntensity = new FloatPref(1.0f, "predictiveBackIntensity");
-    // StaticGram: exteraGram defaults to SPRING; until the ported spring/AOSP transitions are checked on a device
+    // ZevoGram: exteraGram defaults to SPRING; until the ported spring/AOSP transitions are checked on a device
     // the default stays Telegram's own animation (DEFAULT). SPRING/AOSP are selectable in Navigation settings.
     private static final EnumPref<TransitionAnimation> transitionAnimation = new EnumPref<>(TransitionAnimation.DEFAULT, "transitionAnimation");
     private static final EnumPref<GlassOutlineStyle> glassOutlineStyle = new EnumPref<>(GlassOutlineStyle.GLARE, "glassOutlineStyle");
@@ -117,9 +117,9 @@ public final class ExteraConfig {
     private static final IntegerPref eventType = new IntegerPref(0, "eventType");
     private static final BooleanPref navigationDrawer = new BooleanPref(false, "navigationDrawer");
     private static final BooleanPref immersiveDrawerAnimation = new BooleanPref(false, "immersiveDrawerAnimation");
-    // StaticGram: back gesture style — Telegram (screen slides right, default) or the exteraGram card
+    // ZevoGram: back gesture style — Telegram (screen slides right, default) or the exteraGram card
     private static final BooleanPref telegramPredictiveBack = new BooleanPref(true, "sgTelegramPredictiveBack");
-    // StaticGram: darken the screen behind while swiping back / sliding (off by default)
+    // ZevoGram: darken the screen behind while swiping back / sliding (off by default)
     private static final BooleanPref backScrim = new BooleanPref(false, "sgBackScrim");
     private static final BooleanPref showFeedTab = new BooleanPref(false, "showFeedTab");
     private static final BooleanPref showFeedUnreadCounter = new BooleanPref(true, "showFeedUnreadCounter");

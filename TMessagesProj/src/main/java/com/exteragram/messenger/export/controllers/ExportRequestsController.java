@@ -87,7 +87,7 @@ public class ExportRequestsController {
     private OutputFile.Stats _stats;
     private ApiWrap$StoriesProcess _storiesProcess;
     private long _takeoutId;
-    // StaticGram: our gramsrv has no account.initTakeoutSession. When it fails, the export runs the same
+    // ZevoGram: our gramsrv has no account.initTakeoutSession. When it fails, the export runs the same
     // requests without invokeWithTakeout/invokeWithMessagesRange, paced and with FLOOD_WAIT retries.
     private volatile boolean _noTakeout;
     private static final int NO_TAKEOUT_REQUEST_DELAY_MS = 150;
@@ -390,7 +390,7 @@ public class ExportRequestsController {
             ExportController.showError(tL_error);
             return;
         }
-        // StaticGram: takeout is not available on our server, export with plain requests
+        // ZevoGram: takeout is not available on our server, export with plain requests
         FileLog.d("export: initTakeoutSession failed (" + (tL_error != null ? tL_error.code + " " + tL_error.text : String.valueOf(tLObject)) + "), exporting without takeout");
         this._noTakeout = true;
         this._takeoutId = 0;
@@ -783,7 +783,7 @@ public class ExportRequestsController {
                 if (!processFileLoad(message.getFile(), currentFileMessageOrigin(), this::loadMessageFileProgressBoxed, this::loadMessageFileDone, currentFileMessage(), null)) {
                     return;
                 }
-                // StaticGram: tdesktop loads the thumbnail here; exteraGram passed getFile() a second time
+                // ZevoGram: tdesktop loads the thumbnail here; exteraGram passed getFile() a second time
                 ApiWrap$File thumb = message.media != null && message.media.getThumb() != null ? message.media.getThumb().file : null;
                 if (thumb != null && !processFileLoad(thumb, currentFileMessageOrigin(), this::loadMessageFileProgressBoxed, this::loadMessageThumbDone, currentFileMessage(), null)) {
                     return;
@@ -1051,7 +1051,7 @@ public class ExportRequestsController {
     }
 
     // Restored by hand after tdesktop ApiWrap::filePartDone (JADX lost the "file complete" check).
-    // StaticGram: parts are copied out of the response buffer (TL_upload_file.bytes is reused after the callback).
+    // ZevoGram: parts are copied out of the response buffer (TL_upload_file.bytes is reused after the callback).
     private void filePartDone(long j, TLObject tLObject) {
         if (tLObject instanceof TLRPC.TL_upload_fileCdnRedirect) {
             com.exteragram.messenger.utils.ExteraCompat.unsupported("TL_upload_fileCdnRedirect received! not supported.");
@@ -2216,7 +2216,7 @@ public class ExportRequestsController {
         return Utilities.parseInt((CharSequence) error.text.substring("FLOOD_WAIT_".length()));
     }
 
-    /** StaticGram: empty answers for optional requests our server may not implement, so the export does not stall. */
+    /** ZevoGram: empty answers for optional requests our server may not implement, so the export does not stall. */
     private static TLObject emptyResponseFor(TLObject query) {
         if (query instanceof ExportRequests$InvokeWithMessagesRange) {
             query = ((ExportRequests$InvokeWithMessagesRange) query).query;
@@ -2276,7 +2276,7 @@ public class ExportRequestsController {
 
     public int splitRequest(int i, TLObject tLObject, Utilities.Callback2<TLObject, TLRPC.TL_error> callback2) {
         if (this._noTakeout) {
-            // StaticGram: no message ranges without takeout, a single split covers the whole history
+            // ZevoGram: no message ranges without takeout, a single split covers the whole history
             return mainRequest(tLObject, callback2);
         }
         ExportRequests$InvokeWithMessagesRange exportRequests$InvokeWithMessagesRange = new ExportRequests$InvokeWithMessagesRange();
@@ -2303,7 +2303,7 @@ public class ExportRequestsController {
                 try {
                     ExportRequestsController.this.lambda$fileRequest$44(j, callback2, tLObject, tL_error);
                 } catch (Throwable e) {
-                    // StaticGram: never crash the network thread because of the export
+                    // ZevoGram: never crash the network thread because of the export
                     ExportController.failed(selectedAcc, e);
                 }
             }
@@ -2316,7 +2316,7 @@ public class ExportRequestsController {
             this._fileProcess.requestId = 0L;
             int wait = floodWaitSeconds(tL_error);
             if (wait >= 0) {
-                // StaticGram: retry the same part after FLOOD_WAIT
+                // ZevoGram: retry the same part after FLOOD_WAIT
                 final ApiWrap$FileLocation location = this._fileProcess.location;
                 ExportController.exportQueue.postRunnable(() -> {
                     if (this._fileProcess != null) {
@@ -2332,8 +2332,8 @@ public class ExportRequestsController {
             } else if (tL_error.code == 400 && tL_error.text != null && tL_error.text.startsWith("FILE_REFERENCE")) {
                 filePartRefreshReference(j);
             } else {
-                // StaticGram: exteraGram threw here; skip the file instead (LOCATION_INVALID, FILE_ID_INVALID, ...)
-                Log.w("StaticGram", "export: file unavailable: " + tL_error.code + " " + tL_error.text);
+                // ZevoGram: exteraGram threw here; skip the file instead (LOCATION_INVALID, FILE_ID_INVALID, ...)
+                Log.w("ZevoGram", "export: file unavailable: " + tL_error.code + " " + tL_error.text);
                 this._fileProcess.done.run("");
             }
             return;
@@ -2355,7 +2355,7 @@ public class ExportRequestsController {
         this.splits.clear();
         vectorToRanges(tLObject, this.splits);
         if (this.splits.isEmpty()) {
-            this.splits.add(new TLRPC.TL_messageRange()); // StaticGram: no takeout ranges, one split for everything
+            this.splits.add(new TLRPC.TL_messageRange()); // ZevoGram: no takeout ranges, one split for everything
         }
         this.index = useOnlyLastSplit() ? this.splits.size() - 1 : 0;
         sendNextStartRequest();
@@ -2408,7 +2408,7 @@ public class ExportRequestsController {
         ApiWrap$File apiWrap$File = apiWrap$OtherDataProcess.file;
         apiWrap$File.suggestedPath = str;
         if (this._noTakeout) {
-            otherDataDone(""); // StaticGram: other_data.json is a takeout-only file
+            otherDataDone(""); // ZevoGram: other_data.json is a takeout-only file
             return;
         }
         apiWrap$File.location = new ApiWrap$FileLocation();

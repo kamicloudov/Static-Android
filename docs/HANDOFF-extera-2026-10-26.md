@@ -1,7 +1,7 @@
 # exteraStatic handoff — 26.10.2026 23:10 UTC
 
-Repo: sg:/root/staticgram-client-extera, branch `test/sg-extera`, package `com.staticgram.org.extera` ("StaticGram Extera" test app, installs next to prod).
-Build: `bash /root/build-sgx-<code>.sh` (arm64 ONLY now: `-PsgAbi=arm64-v8a :TMessagesProj_AppStandalone:assembleAfatStandalone`, copies to `/srv/dl/test/StaticGram-Extera-test-<code>-arm64.apk`, public URL https://dl.staticgram.top/test/...). Builds under `flock /root/.sg-build.lock`. Compile check: `:TMessagesProj:compileStandaloneJavaWithJavac`.
+Repo: sg:/root/staticgram-client-extera, branch `test/sg-extera`, package `com.staticgram.org.extera` ("ZevoGram Extera" test app, installs next to prod).
+Build: `bash /root/build-sgx-<code>.sh` (arm64 ONLY now: `-PsgAbi=arm64-v8a :TMessagesProj_AppStandalone:assembleAfatStandalone`, copies to `/srv/dl/test/ZevoGram-Extera-test-<code>-arm64.apk`, public URL https://dl.staticgram.top/test/...). Builds under `flock /root/.sg-build.lock`. Compile check: `:TMessagesProj:compileStandaloneJavaWithJavac`.
 Last published: **7100** (arm64). `gradle.properties` APP_VERSION_CODE=7100 → next build is 7101 (script `/root/build-sgx-7100.sh` is the arm64-only template).
 
 ## Owner rules (enotdev)
@@ -16,8 +16,8 @@ Last published: **7100** (arm64). `gradle.properties` APP_VERSION_CODE=7100 → 
 - SDK/engine parity: XposedHook alias; ExteraConfig.pluginsSafeMode static field; BuildVars.EXTERA_APP_ID/HASH; files/temp FileProvider path (plugin Share); Cython/ctypes native modules (`python_sdk/_sg_native.py`); →7101: SimpleSettingFactory + set_all_settings + java_subclass hierarchy fix, create_settings errors shown red on the card (Plugin.settingsError); →7101: MediaDataController.setPlaceholderImageByIndex, TextCheckCell.setTextAndValueAndCheck(CharSequence…), ScaleStateListAnimator.apply(View,float,float,Consumer,Consumer) (Mandre Tweaks).
 - Monet themes (assets monet_light/dark/black.attheme, MonetUtils, Android 12+), Monet settings icon tiles, header logo tint.
 - Cherrygram port: iOS input field + footer (switch "iOS-style input field"), iOS chat header (separate switch, 7100; clipping fix →7101 in progress), share sheet folder tabs/search (being reworked →7101 as setting «Стиль окна пересылки» Стандартный/iOS).
-- UI fixes: MD3 switches clipping (setClipChildren), translate button switch, pill stack menu (forceBelowScrim ×2 container Y), settings header (logo below 56dp bar, transparent at top, glass when scrolled), message menu icon row at bottom (groupMessageMenu), icon packs refresh, liquid glass only Android 13+/avg device, StaticGram title readable on light themes, Trusted plugins link removed, member-list tag colors rebind, tag colors (owner purple / admin with rights red / admin without rights green / member gray).
-- →7101: settings row «Настройки exteraStatic» + larger Monet logo; avatar-corners preview and «Канал» row → StaticGram новости (channel id 2; @StaticGrams on our server is a foreign ad channel id 2187); sticker-size preview sticker; .extera backups (InvisibleEncryptor U+202F fix) + Import Settings button.
+- UI fixes: MD3 switches clipping (setClipChildren), translate button switch, pill stack menu (forceBelowScrim ×2 container Y), settings header (logo below 56dp bar, transparent at top, glass when scrolled), message menu icon row at bottom (groupMessageMenu), icon packs refresh, liquid glass only Android 13+/avg device, ZevoGram title readable on light themes, Trusted plugins link removed, member-list tag colors rebind, tag colors (owner purple / admin with rights red / admin without rights green / member gray).
+- →7101: settings row «Настройки exteraStatic» + larger Monet logo; avatar-corners preview and «Канал» row → ZevoGram новости (channel id 2; @ZevoGrams on our server is a foreign ad channel id 2187); sticker-size preview sticker; .extera backups (InvisibleEncryptor U+202F fix) + Import Settings button.
 
 ## Open / in progress (26.10 23:10)
 - Agents running: share sheet iOS style + setting; iOS header pill clipping; NFT (collectible) usernames not copyable in profile.

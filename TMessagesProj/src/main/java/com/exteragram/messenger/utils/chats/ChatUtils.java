@@ -59,7 +59,7 @@ import org.telegram.ui.ProfileActivity;
 /**
  * exteraGram ChatUtils (port, stage 3).
  * Differences from exteraGram: user/chat lookup by id through the third-party inline bot
- * (tgdb_search_bot) and requests to the exteraGram API bot are disabled - on the StaticGram
+ * (tgdb_search_bot) and requests to the exteraGram API bot are disabled - on the ZevoGram
  * network those bots do not exist, so lookups only use the local cache.
  */
 public class ChatUtils {
@@ -492,7 +492,7 @@ public class ChatUtils {
 
     /**
      * exteraGram looks up unknown users through the inline bot @tgdb_search_bot (Telegram network).
-     * StaticGram: that bot is not available, only the local cache is used.
+     * ZevoGram: that bot is not available, only the local cache is used.
      */
     public Runnable searchUserById(Long userId, Utilities.Callback<TLRPC.User> callback, Utilities.Callback<Runnable> cancelCallback) {
         if (userId == null || userId == 0) {
@@ -509,7 +509,7 @@ public class ChatUtils {
 
     /**
      * exteraGram API bot request: an inline query to the API bot, the answer is results[0].send_message.message.
-     * StaticGram: the bot is our in-network badge bot from app config (sg_badges_bot); without it the answer is null.
+     * ZevoGram: the bot is our in-network badge bot from app config (sg_badges_bot); without it the answer is null.
      */
     public void sendBotRequest(String query, boolean useCache, Utilities.Callback<String> callback) {
         String username = com.exteragram.messenger.badges.BadgesConfig.getBotUsername();
@@ -594,7 +594,7 @@ public class ChatUtils {
         });
     }
 
-    /** exteraGram looks up unknown chats through @tgdb_search_bot; StaticGram uses only the local cache. */
+    /** exteraGram looks up unknown chats through @tgdb_search_bot; ZevoGram uses only the local cache. */
     public void searchChatById(long chatId, Utilities.Callback<TLRPC.Chat> callback) {
         if (chatId == 0) {
             callback.run(null);

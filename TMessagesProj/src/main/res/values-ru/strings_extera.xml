@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- exteraGram 12.10.6 strings imported for the StaticGram port (see EXTERA_PORT.md) -->
+<!-- exteraGram 12.10.6 strings imported for the ZevoGram port (see EXTERA_PORT.md) -->
 <resources>
     <string name="AIChatInfo">Настройка сервисов, ролей и истории</string>
     <string name="AIFeatures">ИИ-функции</string>
@@ -178,7 +178,7 @@
     <string name="NewSwitchStyle">Стиль переключателей</string>
     <string name="NoSuchSetting">Похоже, что такой настройки пока нет.</string>
     <string name="PageBlocked">Страница заблокирована</string>
-    <string name="PageBlockedDescription">StaticGram предотвратил загрузку следующей страницы:\n**%1$s**</string>
+    <string name="PageBlockedDescription">ZevoGram предотвратил загрузку следующей страницы:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Назад</string>
     <string name="PageBlockedProceed">Продолжить</string>
     <string name="PauseOnMinimize">Автопауза</string>
@@ -381,8 +381,8 @@
     <string name="SgExportHtmlAndJson">HTML и JSON</string>
     <string name="SgExportStart">Начать экспорт</string>
     <string name="SgExportCancel">Отменить экспорт</string>
-    <string name="SgExportInfo">Экспорт сохраняется на устройство в папку Загрузки/StaticGram.</string>
-    <string name="SgExportChatInfo">Будет экспортирован только этот чат. Экспорт сохраняется в папку Загрузки/StaticGram.</string>
+    <string name="SgExportInfo">Экспорт сохраняется на устройство в папку Загрузки/ZevoGram.</string>
+    <string name="SgExportChatInfo">Будет экспортирован только этот чат. Экспорт сохраняется в папку Загрузки/ZevoGram.</string>
     <string name="SgExportStarted">Экспорт начат</string>
     <string name="SgExportAlreadyRunning">Экспорт уже выполняется</string>
     <string name="SgExportCancelled">Экспорт отменён</string>
@@ -561,7 +561,7 @@
     <string name="PluginsEngine">Система плагинов</string>
     <string name="PluginsInfo">Вы можете найти плагины в @exteraPlugins.</string>
     <string name="PluginsOfficial">Официальные плагины</string>
-    <string name="PluginsOfficialInfo">Подборка StaticGram. Нажмите на плагин, чтобы установить и включить его; потом его можно отключить или удалить.</string>
+    <string name="PluginsOfficialInfo">Подборка ZevoGram. Нажмите на плагин, чтобы установить и включить его; потом его можно отключить или удалить.</string>
     <string name="PluginsOfficialInstalling">Установка…</string>
     <string name="PluginsNotFound">Плагины не найдены.</string>
     <string name="PluginsPySdkAutoUpdate">Обновлять автоматически</string>
@@ -599,10 +599,10 @@
     <string name="ImportSettingsWrongFile">Этот файл не является резервной копией настроек (.staticgram или .extera).</string>
     <string name="IOSChatHeader">Шапка чата в стиле iOS</string>
     <string name="IOSChatHeaderHint">Имя и статус чата по центру в стеклянной плашке, круглая кнопка «Назад» слева, аватар отдельным кружком справа (нажатие открывает меню чата). Применяется к заново открытым чатам.</string>
-    <!-- StaticGram: бейджи exteraStatic -->
-    <string name="Developer">**%1$s** — разработчик **StaticGram**.</string>
-    <string name="Supporter">**%1$s** поддержал(а) **StaticGram** и получил(а) бейдж.</string>
-    <string name="OfficialChannel">**%1$s** — официальный ресурс **StaticGram**.</string>
+    <!-- ZevoGram: бейджи exteraStatic -->
+    <string name="Developer">**%1$s** — разработчик **ZevoGram**.</string>
+    <string name="Supporter">**%1$s** поддержал(а) **ZevoGram** и получил(а) бейдж.</string>
+    <string name="OfficialChannel">**%1$s** — официальный ресурс **ZevoGram**.</string>
     <string name="SetAsBadge">Сделать бейджем</string>
     <string name="SetAsBadgeStatusInfo">Бейдж установлен.</string>
     <string name="ExteraBadge">exteraStatic бейдж</string>
@@ -615,11 +615,11 @@
     <string name="ExteraBadgeNoneInfo">Поддержите exteraStatic и получите бейдж рядом с именем — его видят все.</string>
     <string name="ExteraBadgeTrusted">**%1$s** — доверенный пользователь.</string>
     <string name="ExteraBadgeDetails">Подробнее</string>
-    <string name="ExteraBadgeSheetTitle">Поддержать StaticGram</string>
+    <string name="ExteraBadgeSheetTitle">Поддержать ZevoGram</string>
     <string name="ExteraBadgeSheetInfo">Поддерживая проект, вы получаете уникальный бейдж рядом с именем, который видят все.</string>
     <string name="ExteraBadgeStep1Title">Выберите бейдж</string>
     <string name="ExteraBadgeStep1Info">Бейдж — %1$s. Кастомный со своим эмодзи и подписью — %2$s. Улучшение — %3$s.</string>
-    <string name="ExteraBadgeStep2Title">Оплатите в @StaticGramApp</string>
+    <string name="ExteraBadgeStep2Title">Оплатите в @ZevoGramApp</string>
     <string name="ExteraBadgeStep2Info">СБП, Stars или TON — подтверждение присылать не нужно.</string>
     <string name="ExteraBadgeStep3Title">Получите бейдж</string>
     <string name="ExteraBadgeStep3Info">Бейдж выдаётся автоматически и виден всем. Кастомный можно менять в настройках **«exteraStatic бейдж»**.</string>
@@ -909,9 +909,9 @@
     <string name="PluginAnalysisNameSessionViaTelegram">Утечка сессии</string>
     <string name="PluginAnalysisNameSms">SMS</string>
     <string name="PluginAnalysisNameSystemOverlay">Поверх других приложений</string>
-    <string name="PluginAnalysisNameTelegramApi">Запросы к StaticGram</string>
-    <string name="PluginAnalysisNameTelegramFiles">Загрузки из StaticGram</string>
-    <string name="PluginAnalysisNameTelegramLeak">Утечка через StaticGram</string>
+    <string name="PluginAnalysisNameTelegramApi">Запросы к ZevoGram</string>
+    <string name="PluginAnalysisNameTelegramFiles">Загрузки из ZevoGram</string>
+    <string name="PluginAnalysisNameTelegramLeak">Утечка через ZevoGram</string>
     <string name="PluginAnalysisNameThirdPartyCode">Непроверенные пакеты</string>
     <string name="PluginAnalysisNameTrafficInterception">Трафик других плагинов</string>
     <string name="PluginAnalysisNameTypedText">Вводимый текст</string>
@@ -941,14 +941,14 @@
     <string name="PluginAnalysisStatementExfiltrateFiles">Может отправлять ваши файлы в интернет</string>
     <string name="PluginAnalysisStatementExfiltrateMessages">Может отправить ваши сообщения или контакты в интернет</string>
     <string name="PluginAnalysisStatementFiles">Читает и записывает файлы</string>
-    <string name="PluginAnalysisStatementForwardMessages">Может пересылать ваши сообщения внутри StaticGram</string>
+    <string name="PluginAnalysisStatementForwardMessages">Может пересылать ваши сообщения внутри ZevoGram</string>
     <string name="PluginAnalysisStatementHiddenAccountActions">Может действовать от имени аккаунта и скрывать это</string>
     <string name="PluginAnalysisStatementHiddenParts">Содержит части, которые не удалось прочитать</string>
     <string name="PluginAnalysisStatementHidesBehavior">Скрывает часть своего поведения</string>
     <string name="PluginAnalysisStatementHostTampering">Меняет работу приложения или других плагинов</string>
     <string name="PluginAnalysisStatementInstallsApps">Может устанавливать другие приложения</string>
     <string name="PluginAnalysisStatementIntents">Открывает другие приложения или передаёт им данные</string>
-    <string name="PluginAnalysisStatementInterceptsRequests">Читает и меняет запросы к StaticGram</string>
+    <string name="PluginAnalysisStatementInterceptsRequests">Читает и меняет запросы к ZevoGram</string>
     <string name="PluginAnalysisStatementJavaHooks">Меняет работу приложения через хуки</string>
     <string name="PluginAnalysisStatementLoadsCode">Загружает дополнительный скомпилированный код</string>
     <string name="PluginAnalysisStatementMediaLibrary">Читает ваши фото и медиафайлы</string>
@@ -968,12 +968,12 @@
     <string name="PluginAnalysisStatementScreenCapture">Может снимать экран или отключать защиту от скриншотов</string>
     <string name="PluginAnalysisStatementSensitiveRequests">Может передать деньги, подарки или управление аккаунтом</string>
     <string name="PluginAnalysisStatementSessionData">Обращается к данным сессии аккаунта</string>
-    <string name="PluginAnalysisStatementSessionViaTelegram">Может отправить сессию аккаунта через StaticGram</string>
+    <string name="PluginAnalysisStatementSessionViaTelegram">Может отправить сессию аккаунта через ZevoGram</string>
     <string name="PluginAnalysisStatementSms">Может читать или отправлять SMS с телефона</string>
     <string name="PluginAnalysisStatementSystemOverlay">Может показывать свои окна поверх других приложений</string>
     <string name="PluginAnalysisStatementTelegramApi">Отправляет запросы от вашего имени</string>
-    <string name="PluginAnalysisStatementTelegramFiles">Скачивает файлы через StaticGram</string>
-    <string name="PluginAnalysisStatementTelegramLeak">Отправляет ваши личные данные через сообщения StaticGram</string>
+    <string name="PluginAnalysisStatementTelegramFiles">Скачивает файлы через ZevoGram</string>
+    <string name="PluginAnalysisStatementTelegramLeak">Отправляет ваши личные данные через сообщения ZevoGram</string>
     <string name="PluginAnalysisStatementThirdPartyCode">Ставит непроверенные пакеты</string>
     <string name="PluginAnalysisStatementTrafficInterception">Может перенаправлять или читать сетевой трафик других плагинов</string>
     <string name="PluginAnalysisStatementTypedText">Видит текст, который вы вводите в поля</string>
@@ -999,8 +999,8 @@
     <string name="PluginCatalogGitLinkHint">github.com/user/repo или ссылка на .json</string>
     <string name="PluginCatalogGitLoadFailed">Не удалось загрузить репозиторий. Проверьте ссылку и попробуйте ещё раз.</string>
     <string name="PluginCatalogGitRepository">Git-репозиторий</string>
-    <string name="PluginCatalogGitUnsupported">Для этого репозитория нужна более новая версия StaticGram.</string>
-    <string name="PluginCatalogInfo">Плагины из каталога StaticGram и других репозиториев — смотрите и устанавливайте в одно касание.</string>
+    <string name="PluginCatalogGitUnsupported">Для этого репозитория нужна более новая версия ZevoGram.</string>
+    <string name="PluginCatalogInfo">Плагины из каталога ZevoGram и других репозиториев — смотрите и устанавливайте в одно касание.</string>
     <string name="PluginCatalogInfoFailed">Не удалось прочитать сведения</string>
     <string name="PluginCatalogInfoLoading">Загрузка сведений…</string>
     <string name="PluginCatalogInfoUnavailable">Сведения недоступны</string>
@@ -1028,7 +1028,7 @@
     <string name="PluginCatalogSortNewest">Новые</string>
     <string name="PluginCatalogSortPopular">Популярные</string>
     <string name="PluginCatalogSortUpdated">Недавно обновлённые</string>
-    <string name="PluginCatalogStaticGram">Каталог StaticGram</string>
+    <string name="PluginCatalogZevoGram">Каталог ZevoGram</string>
     <string name="PluginCatalogUpToDate">Новых плагинов и версий нет.</string>
     <string name="PluginCatalogUpdates">Обновления</string>
     <string name="PluginCatalogUpdating">Обновление…</string>
@@ -1103,9 +1103,9 @@
     <string name="SupporterHowToGet">Как получить</string>
     <string name="SupporterJoinChannel">Канал ранних сборок</string>
     <string name="SupporterOtherSubtitle">Поддержавшие получают:</string>
-    <string name="SupporterOtherTitle">**%1$s** поддерживает StaticGram</string>
+    <string name="SupporterOtherTitle">**%1$s** поддерживает ZevoGram</string>
     <string name="SupporterPerkBadge">Номерной значок</string>
-    <string name="SupporterPerkBadgeInfo">Значок с вашим номером рядом с именем, его видят все в StaticGram.</string>
+    <string name="SupporterPerkBadgeInfo">Значок с вашим номером рядом с именем, его видят все в ZevoGram.</string>
     <string name="SupporterPerkEarlyBuilds">Ранние сборки</string>
     <string name="SupporterPerkEarlyBuildsInfo">Закрытый канал с тестовыми версиями до их выхода.</string>
     <string name="SupporterPerkNowPlaying">Сейчас играет</string>
@@ -1208,7 +1208,7 @@
     <!-- /port/b-icons B -->
     <string name="DeveloperPerksTitle">Ваши возможности</string>
     <string name="SgSupporterBuyStep">Купите значок</string>
-    <string name="SgSupporterBuyStepInfo">В **@StaticGramApp** → Магазин → Бейджи: обычный — %1$s, свой (любой эмодзи и подпись) — %2$s.</string>
+    <string name="SgSupporterBuyStepInfo">В **@ZevoGramApp** → Магазин → Бейджи: обычный — %1$s, свой (любой эмодзи и подпись) — %2$s.</string>
     <string name="SgSupporterCustomChooseInfo">После покупки нажмите на значок в своём профиле, чтобы выбрать любой эмодзи и подпись.</string>
     <string name="ProfileUsesEmojiPack">В оформлении профиля используются эмодзи из набора %s.</string>
     <string name="ProfileUsesEmojiPacks">В оформлении профиля используются эмодзи из **%d наборов**.</string>
@@ -1242,10 +1242,10 @@
     <string name="PhotoEditorTypefaceImpact">Impact</string>
     <string name="GroupMemberJoined">присоединился %1$s</string>
     <string name="TapToCopy">Нажмите, чтобы скопировать</string>
-    <string name="SgProxyNotForStaticGram">Этот прокси сделан для Telegram и, скорее всего, не будет работать со StaticGram. Используйте официальные прокси StaticGram или SOCKS5.</string>
+    <string name="SgProxyNotForZevoGram">Этот прокси сделан для Telegram и, скорее всего, не будет работать со ZevoGram. Используйте официальные прокси ZevoGram или SOCKS5.</string>
     <string name="SgOfficialProxy">Официальный</string>
-    <string name="SgOfficialProxiesHeader">Официальные прокси StaticGram</string>
-    <string name="SgOfficialProxiesInfo">Работают с сетью StaticGram. Прокси из Telegram с нашим сервером не работают.</string>
+    <string name="SgOfficialProxiesHeader">Официальные прокси ZevoGram</string>
+    <string name="SgOfficialProxiesInfo">Работают с сетью ZevoGram. Прокси из Telegram с нашим сервером не работают.</string>
     <string name="SgTelegramPredictiveBack">Назад как в Telegram</string>
     <string name="SgTelegramPredictiveBackInfo">Экран уезжает вправо за пальцем, под ним виден предыдущий — как в Telegram. Выключите для анимации-карточки exteraGram с настройкой интенсивности.</string>
     <string name="SgBackScrim">Затемнение при свайпе назад</string>

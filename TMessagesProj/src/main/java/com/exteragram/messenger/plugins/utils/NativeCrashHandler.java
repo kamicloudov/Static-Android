@@ -12,7 +12,7 @@ public final class NativeCrashHandler {
     public static final native void init(String flagPath);
 
     /**
-     * exteraGram plugins: the native signal handler lives in exteraGram's libtmessages; StaticGram's native
+     * exteraGram plugins: the native signal handler lives in exteraGram's libtmessages; ZevoGram's native
      * library may not export it, so a missing symbol must never crash the app at startup.
      */
     public static void safeInit() {

@@ -44,7 +44,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class SettingsRegistry {
 
-    // StaticGram: exteraGram's https://t.me/exteraSettings?s= links are generated on our domain
+    // ZevoGram: exteraGram's https://t.me/exteraSettings?s= links are generated on our domain
     public static final String SETTINGS_LINK = "https://staticgram.top/staticSettings?s=";
     public static final String BADGE_ALIAS = "badge";
     public static final String BADGE_DEEPLINK = "sg://settings/extera/badge";
@@ -66,7 +66,7 @@ public class SettingsRegistry {
         map.put(FeedChannelsActivity.class, R.drawable.ic_feed);
         map.put(SwipeActionsPreferencesActivity.class, R.drawable.menu_reply);
         map.put(com.exteragram.messenger.preferences.chats.InlineResultsPreferencesActivity.class, R.drawable.msg_calculator); // exteraGram 13.1.1
-        map.put(com.exteragram.messenger.preferences.BadgePreferencesActivity.class, R.drawable.ic_sg_badge); // StaticGram: «Avatar frame» lives here
+        map.put(com.exteragram.messenger.preferences.BadgePreferencesActivity.class, R.drawable.ic_sg_badge); // ZevoGram: «Avatar frame» lives here
         categoriesIcons = Collections.unmodifiableMap(map);
     }
 
@@ -166,7 +166,7 @@ public class SettingsRegistry {
             return;
         }
         if (BADGE_ALIAS.equals(alias)) {
-            // StaticGram: badge settings screen (not a search entry): sg://staticSettings?s=badge, sg://settings/extera/badge
+            // ZevoGram: badge settings screen (not a search entry): sg://staticSettings?s=badge, sg://settings/extera/badge
             org.telegram.messenger.AndroidUtilities.runOnUIThread(() -> {
                 if (LaunchActivity.instance == null) {
                     return;
@@ -200,7 +200,7 @@ public class SettingsRegistry {
         createEntriesIfNeeded();
         Entry entry = entriesStringAlias.get(alias);
         if (entry == null && com.exteragram.messenger.preferences.BadgePreferencesActivity.AVATAR_FRAME_ALIAS.equals(alias)) {
-            // StaticGram: the badge screen registers its items only once opened; open it at the «Avatar frame» row
+            // ZevoGram: the badge screen registers its items only once opened; open it at the «Avatar frame» row
             openActivity(com.exteragram.messenger.preferences.BadgePreferencesActivity.class, com.exteragram.messenger.preferences.BadgePreferencesActivity.ID_FRAME);
             return;
         }

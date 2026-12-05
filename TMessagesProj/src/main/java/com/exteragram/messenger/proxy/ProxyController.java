@@ -29,8 +29,8 @@ import java.util.Set;
 /**
  * exteraGram proxy manager: names, pins (with order), sorting, share links with title, country lookup.
  * <p>
- * StaticGram port: the proxy list itself stays in stock {@link SharedConfig} (12.10.5 storage format,
- * StaticGram links), this class only keeps metadata in mainconfig: {@code proxy_names},
+ * ZevoGram port: the proxy list itself stays in stock {@link SharedConfig} (12.10.5 storage format,
+ * ZevoGram links), this class only keeps metadata in mainconfig: {@code proxy_names},
  * {@code proxy_pinned}, {@code proxy_pinned_order} (same keys as exteraGram). Without names/pins
  * the behaviour is stock Telegram. No exteraGram servers are contacted.
  */

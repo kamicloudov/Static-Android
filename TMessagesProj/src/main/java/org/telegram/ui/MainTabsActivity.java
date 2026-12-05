@@ -437,7 +437,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         tabsViewWrapper = new FrameLayout(context) {
             @Override
             public void addView(View child, int index, ViewGroup.LayoutParams params) {
-                // StaticGram: no floating compact-bar search button (Compact Bottom Nav plugin) next to the Material 3 bar
+                // ZevoGram: no floating compact-bar search button (Compact Bottom Nav plugin) next to the Material 3 bar
                 if (child != null && "compact_search_btn".equals(child.getTag()) && com.exteragram.messenger.utils.ui.MainTabsUiHelper.isMaterial3NavigationBar()) {
                     return;
                 }

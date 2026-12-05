@@ -1,4 +1,4 @@
-# StaticGram Android — performance audit 2026-11-11
+# ZevoGram Android — performance audit 2026-11-11
 
 Branch base: `feat/tg-13.2` @ 98324b281 (build 7188). Work branch: `perf/audit-20261111`
 (worktree `/root/sgx-wt-perf`, kept separate because 7188 was compiling in `/root/sgx-wt-132`).
@@ -36,7 +36,7 @@ and the gramsrv core logs for client request storms.
   process alive permanently, so it costs more for us. Fix idea: post only while any group/list is
   non-empty, re-post on add. Not done: shared by 27 call sites, timing-sensitive; measure first
   (`adb shell dumpsys gfxinfo` / Perfetto with app in background, screen on).
-- **Launch splash Lottie parsed on the main thread in onCreate** (`StaticGramLaunchSplash`,
+- **Launch splash Lottie parsed on the main thread in onCreate** (`ZevoGramLaunchSplash`,
   raw `staticgram_splash_{light,dark}.json` ~238 KB each). Measure cold start with/without
   (`adb shell am start -W`). Could load the RLottieDrawable on a background queue.
 - **ActionBarLayout opaque underlay** (`ActionBar/ActionBarLayout.java:1308-1320`, a0416a8e7):

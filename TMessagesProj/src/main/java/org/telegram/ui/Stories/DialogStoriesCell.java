@@ -336,8 +336,8 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
         telegramLogoView = new ImageView(context);
         telegramLogoView.setContentDescription(getString(R.string.AppName));
         telegramLogoView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        // StaticGram: the stock telegram_logo_2 vector is the "Telegram" wordmark, so the collapsed
-        // stories header switched the "StaticGram" title to "Telegram". Draw the app name instead.
+        // ZevoGram: the stock telegram_logo_2 vector is the "Telegram" wordmark, so the collapsed
+        // stories header switched the "ZevoGram" title to "Telegram". Draw the app name instead.
         telegramLogoView.setImageDrawable(appNameLogoDrawable = new AppNameLogoDrawable());
         telegramLogoView.setColorFilter(getTextLogoColor(), PorterDuff.Mode.MULTIPLY);
         telegramLogoView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
@@ -1014,7 +1014,7 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
 
     private AppNameLogoDrawable appNameLogoDrawable;
 
-    // Same look as the DialogsActivity action bar title: red StaticGram logo + "StaticGram".
+    // Same look as the DialogsActivity action bar title: red ZevoGram logo + "ZevoGram".
     // The view's color filter only tints the text, the logo keeps its own colors.
     private static class AppNameLogoDrawable extends Drawable {
         private final android.text.TextPaint paint = new android.text.TextPaint(Paint.ANTI_ALIAS_FLAG);

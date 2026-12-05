@@ -200,7 +200,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
     public static final int LAYOUT_TYPE_EMOJI = 14;
     public static final int LAYOUT_TYPE_LINK = 15;
     public static final int LAYOUT_TYPE_RICH = 16;
-    public static final int LAYOUT_TYPE_MONEY = 17; // StaticGram: GRAM / Stars transfer (Telegram 13.1.1)
+    public static final int LAYOUT_TYPE_MONEY = 17; // ZevoGram: GRAM / Stars transfer (Telegram 13.1.1)
 
     private static final int ANIMATOR_ID_CAPTION_ABOVE = 0;
     private static final int ANIMATOR_ID_CAPTION_VISIBLE = 1;
@@ -1038,7 +1038,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
     private ChatAttachAlertEmojiLayout emojiLayout;
     private ChatAttachAlertEmojiLayout stickersLayout;
     private ChatAttachAlertRichLayout richLayout;
-    private ChatAttachAlertGramLayout gramLayout; // upstream TON wallet layout, unused in StaticGram
+    private ChatAttachAlertGramLayout gramLayout; // upstream TON wallet layout, unused in ZevoGram
     private boolean gramSendDismissalInProgress;
     private float gramSendExitTranslationY;
     private AttachAlertLayout[] layouts = new AttachAlertLayout[12];
@@ -1069,7 +1069,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
     public ImageView topCommentMoveButton;
 
     protected int avatarPicker;
-    /** StaticGram profile banner picker: the avatar-style gallery, but the editor crops freely (no square avatar crop). */
+    /** ZevoGram profile banner picker: the avatar-style gallery, but the editor crops freely (no square avatar crop). */
     public boolean sgBannerPicker;
     protected boolean avatarSearch;
     protected Utilities.Callback0Return<PhotoViewer.PlaceProviderObject> avatarWithBulletin;
@@ -4031,7 +4031,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
                 });
             }
             if (editingMessageObject == null && currentAttachLayout == documentLayout && documentLayout != null && documentLayout.sgCanSendAsArchive()) {
-                // StaticGram: several files (or a folder's files) as one zip document
+                // ZevoGram: several files (or a folder's files) as one zip document
                 options.add(R.drawable.msg_download, getString(R.string.SgSendAsArchive), () -> {
                     documentLayout.sgSendAsArchive();
                     if (messageSendPreview != null) {
@@ -4344,7 +4344,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
                 }
             }, resourcesProvider);
         } else {
-            // StaticGram: the send icon takes off, as in the chat input
+            // ZevoGram: the send icon takes off, as in the chat input
             if (writeButton != null) {
                 writeButton.flyAway();
             }
@@ -6930,7 +6930,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
                 final boolean paidUser = user != null && ((ChatActivity) baseFragment).getMessagesController().getSendPaidMessagesStars(user.id) > 0;
                 galleryButton = buttonsCount++;
                 documentButton = buttonsCount++;
-                // StaticGram: the money tab is ChatAttachAlertSGMoneyLayout (moneyButton below)
+                // ZevoGram: the money tab is ChatAttachAlertSGMoneyLayout (moneyButton below)
 
 
                 if (plainTextEnabled) {
@@ -6939,7 +6939,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
                 if (plainTextEnabled && MessagesController.getInstance(currentAccount).richEditorAvailable()) {
                     richButton = buttonsCount++;
                 }
-                // StaticGram: «Деньги» also with users who charge for messages: a transfer is its own
+                // ZevoGram: «Деньги» also with users who charge for messages: a transfer is its own
                 // request (sgcard.sendStars / gramwallet.send, comment inside), not a paid message.
                 if (plainTextEnabled && baseFragment instanceof ChatActivity && ((ChatActivity) baseFragment).getChatMode() == ChatActivity.MODE_DEFAULT
                         && !((ChatActivity) baseFragment).isInScheduleMode() && !((ChatActivity) baseFragment).isSecretChat()
@@ -7011,7 +7011,7 @@ public class ChatAttachAlert extends BottomSheet implements NotificationCenter.N
                 return true;
             }
         }
-        // StaticGram: the money tab flies a sent GRAM transfer into the chat the same way.
+        // ZevoGram: the money tab flies a sent GRAM transfer into the chat the same way.
         if (moneyLayout != null && currentAttachLayout == moneyLayout) {
             AnimatorSet animation = moneyLayout.createSendTransition(() -> {
                 currentSheetAnimation = null;

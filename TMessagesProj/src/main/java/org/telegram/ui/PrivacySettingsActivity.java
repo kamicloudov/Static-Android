@@ -109,7 +109,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
     private int musicRow;
     @Keep
     private int giftsRow;
-    private int moneyRow; // StaticGram: who can send me money (Stars and GRAM)
+    private int moneyRow; // ZevoGram: who can send me money (Stars and GRAM)
     @Keep
     private int birthdayRow;
     @Keep

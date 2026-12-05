@@ -605,7 +605,7 @@ public final class InstallPluginBottomSheet extends BottomSheetWithRecyclerListV
                     str = version2;
                 }
                 if (version.equals(str)) {
-                    // StaticGram: a reinstall of the same version is just «Версия 1.1.3», not «1.1.3 → 1.1.3»
+                    // ZevoGram: a reinstall of the same version is just «Версия 1.1.3», not «1.1.3 → 1.1.3»
                     spannableStringBuilderAppend.append((CharSequence) str);
                 } else {
                     spannableStringBuilderAppend.append((CharSequence) version).append((CharSequence) " -> ").append((CharSequence) str);
@@ -1060,7 +1060,7 @@ public final class InstallPluginBottomSheet extends BottomSheetWithRecyclerListV
         };
         this.delayedLoadingRunnable = runnable2;
         AndroidUtilities.runOnUIThread(runnable2, 250L);
-        // StaticGram antivirus: the server must clear the file before it is installed
+        // ZevoGram antivirus: the server must clear the file before it is installed
         final PluginsController.PluginsEngine engineToUse = pluginsEngine;
         com.exteragram.messenger.plugins.PluginGuard.checkBeforeInstall(this.params.getFilePath(), guardError -> {
             if (guardError != null || this.cancellationRequested) {
@@ -1280,7 +1280,7 @@ public final class InstallPluginBottomSheet extends BottomSheetWithRecyclerListV
         private Drawable iconDrawable;
         private List<RequiredPluginInfo> requiredPlugins;
         private boolean trusted;
-        // StaticGram: installs started outside the chat (dev server, bundled plugins) wait for the sheet
+        // ZevoGram: installs started outside the chat (dev server, bundled plugins) wait for the sheet
         private Utilities.Callback<String> resultCallback;
         private Boolean enableAfterInstall;
 
@@ -1371,7 +1371,7 @@ public final class InstallPluginBottomSheet extends BottomSheetWithRecyclerListV
 
             /**
              * A plugin is "trusted" when it comes from a trusted plugins channel (forwarded from it or posted there).
-             * exteraGram keeps that list on its API; StaticGram knows only exteraGram's default trusted channel.
+             * exteraGram keeps that list on its API; ZevoGram knows only exteraGram's default trusted channel.
              */
             public final PluginInstallParams of(MessageObject messageObject) {
                 String pathToMessage = ChatUtils.getInstance().getPathToMessage(messageObject);

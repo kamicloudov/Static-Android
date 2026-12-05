@@ -40,7 +40,7 @@ import org.telegram.ui.Components.RLottieDrawable;
 import java.util.ArrayList;
 
 /**
- * Stickers and the gift background of a StaticGram card, drawn on the card face like
+ * Stickers and the gift background of a ZevoGram card, drawn on the card face like
  * Telegram 13.1.1's WalletGiftStickers: white-outlined sticker art with a soft shadow and
  * a sheen that follows the tilt, the gift pattern behind them and the backdrop colours of
  * the background gift applied to the whole card (WalletGiftPalette).
@@ -704,7 +704,7 @@ public class SGCardStickers extends View {
     }
 
     /**
-     * StaticGram: a sticker never covers the balance, the holder name, the card number or the
+     * ZevoGram: a sticker never covers the balance, the holder name, the card number or the
      * QR chip. If it does, it moves to the nearest free spot (shrinking a little when the card
      * has none), animated from where it was dropped.
      */

@@ -205,7 +205,7 @@ public class FragmentUsernameBottomSheet {
             ButtonWithCounterView button2 = new ButtonWithCounterView(context, resourcesProvider).setRound().setNeutral();
             button2.setText(getString(type == TYPE_USERNAME ? R.string.FragmentUsernameCopy : R.string.FragmentPhoneCopy), false);
             button2.setOnClickListener(v -> {
-                // StaticGram: the bulletin used to be shown inside the sheet that is dismissed
+                // ZevoGram: the bulletin used to be shown inside the sheet that is dismissed
                 // on the same tap, so the copy looked like it did nothing.
                 AndroidUtilities.addToClipboard(link);
                 sheet.dismiss();

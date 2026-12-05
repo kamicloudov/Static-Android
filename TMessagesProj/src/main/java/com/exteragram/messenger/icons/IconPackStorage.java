@@ -38,7 +38,7 @@ import java.util.zip.ZipOutputStream;
  * Packs are shared as ".icons" ZIP archives.
  *
  * exteraGram reads archives with its own org.simplifiles library; the build it bundles is not published (no Maven
- * release matches its API) and needs java.nio desugaring, so StaticGram uses java.util.zip with the same
+ * release matches its API) and needs java.nio desugaring, so ZevoGram uses java.util.zip with the same
  * SecurityPolicy: at most 3000 entries, 100 MB uncompressed in total, 10 MB per file, compression ratio 250,
  * no absolute / traversing / duplicate paths, only STORED and DEFLATED entries; metadata.json is limited to 256 KB.
  * The coroutine functions of exteraGram are blocking here; callers run them off the main thread.

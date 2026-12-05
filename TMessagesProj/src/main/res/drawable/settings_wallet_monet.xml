@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- StaticGram: «Деньги» glyph for Monet themes (exteraGram look): the wallet gem as a monochrome glyph,
+<!-- ZevoGram: «Деньги» glyph for Monet themes (exteraGram look): the wallet gem as a monochrome glyph,
      the sparkle cut out so the accent tile shows through. Tinted by SettingCell like the other row glyphs. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"

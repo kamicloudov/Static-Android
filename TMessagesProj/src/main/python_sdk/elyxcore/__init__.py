@@ -1,4 +1,4 @@
-"""Elyx public API (StaticGram open SDK). Plugin code imports it as ``elyx``.
+"""Elyx public API (ZevoGram open SDK). Plugin code imports it as ``elyx``.
 
 Structured plugins (.elyx / .eaf archives) are installed by the Elyx engine
 (``elyxcore._engine`` + Java ``ElyxPluginsEngine``); their modules see a plugin-bound

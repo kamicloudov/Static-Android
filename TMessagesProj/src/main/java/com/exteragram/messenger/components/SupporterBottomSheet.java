@@ -40,7 +40,7 @@ import java.util.ArrayList;
 
 /**
  * exteraGram 12.10.6 SupporterBottomSheet layout (icon on a coloured circle, title, subtitle, three
- * FeatureCell steps, buttons), with StaticGram content: badges are sold by the shop bot
+ * FeatureCell steps, buttons), with ZevoGram content: badges are sold by the shop bot
  * (sg_badges_shop_url), prices come from sg_badges_price_* (with defaults).
  */
 public class SupporterBottomSheet extends BottomSheet {
@@ -255,7 +255,7 @@ public class SupporterBottomSheet extends BottomSheet {
      * exteraGram 13.1.1 SupporterBottomSheet.showAlert(fragment, peer, resourcesProvider, enterFrom):
      * no peer (or the own user) and the current account is a supporter: «Your Perks» (SupporterWelcomeSheet,
      * with the own custom emoji in place of the arrow); another peer: the read-only supporter sheet
-     * (SupporterPeerSheet); otherwise the StaticGram «support / buy» sheet.
+     * (SupporterPeerSheet); otherwise the ZevoGram «support / buy» sheet.
      */
     public static BottomSheet showAlert(BaseFragment fragment, org.telegram.tgnet.TLObject peer, Theme.ResourcesProvider resourcesProvider,
                                         com.exteragram.messenger.components.supporter.SupporterEnterFrom enterFrom) {

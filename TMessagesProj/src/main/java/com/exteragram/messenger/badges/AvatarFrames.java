@@ -23,7 +23,7 @@ import java.lang.ref.WeakReference;
 import java.util.Map;
 
 /**
- * StaticGram avatar frames v2 (frames-demo/CONTRACT.md): inferno, pixel, solitaire, cosmos and
+ * ZevoGram avatar frames v2 (frames-demo/CONTRACT.md): inferno, pixel, solitaire, cosmos and
  * frost with per-user settings ({@link FrameParams}), drawn by {@link FrameRenderer} around a badge
  * holder's avatar for every exteraStatic user.
  *

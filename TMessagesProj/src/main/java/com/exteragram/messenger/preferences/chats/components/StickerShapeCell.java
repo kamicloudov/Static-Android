@@ -36,7 +36,7 @@ public abstract class StickerShapeCell extends LinearLayout implements CustomPre
         setOrientation(0);
         setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
         setPadding(AndroidUtilities.dp(13.0f), AndroidUtilities.dp(10.0f), AndroidUtilities.dp(13.0f), 0);
-        // StaticGram: JADX turned the original for-loop into while(i < 3) with a final i -- an endless
+        // ZevoGram: JADX turned the original for-loop into while(i < 3) with a final i -- an endless
         // loop that froze the app on opening the Chats settings (or a staticSettings link).
         for (int i = 0; i < 3; i++) {
             boolean z = true;

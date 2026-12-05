@@ -33,7 +33,7 @@ import java.util.zip.ZipOutputStream;
  * exteraGram 13.1.1: Java heap limit watcher and heap dumper. While in the foreground it checks the used
  * heap every 5 s; above the limit (after a forced GC, at most every 30 s) it offers to dump the heap
  * (.hprof zipped) and share it. Off by default; when off nothing runs.
- * StaticGram addition: optional raw heap dump when the app dies with OutOfMemoryError
+ * ZevoGram addition: optional raw heap dump when the app dies with OutOfMemoryError
  * (called from SgCrashReporter), zipped on the next launch.
  */
 public final class HeapMonitor {
@@ -292,7 +292,7 @@ public final class HeapMonitor {
     }
 
     /**
-     * StaticGram: called from the uncaught exception handler when the app dies with OutOfMemoryError and
+     * ZevoGram: called from the uncaught exception handler when the app dies with OutOfMemoryError and
      * "Heap dump on OOM crash" is on. Writes a raw .hprof (no compression, the process is dying);
      * it is zipped on the next launch. Returns the file name or null.
      */

@@ -65,7 +65,7 @@ public final class PluginsActivity extends BasePreferencesActivity implements No
     private String query;
     private ActionBarMenuItem searchItem;
     private boolean searching;
-    // StaticGram: official plugin ids being installed right now
+    // ZevoGram: official plugin ids being installed right now
     private final java.util.HashSet<String> installingOfficial = new java.util.HashSet<>();
     // exteraGram 13.1.1 plugin catalog: floating "Plugin Catalog" button
     private static final float CATALOG_BUTTON_HEIGHT = 60.0f;
@@ -222,7 +222,7 @@ public final class PluginsActivity extends BasePreferencesActivity implements No
             uItemAsSpace2.transparent = true;
             items.add(uItemAsSpace2);
         } else if (!this.searching) {
-            // StaticGram: the Official block is visible with the engine off too; installing
+            // ZevoGram: the Official block is visible with the engine off too; installing
             // one turns the engine on first (installOfficial)
             UItem space = UItem.asSpace(AndroidUtilities.dp(8.0f));
             space.transparent = true;
@@ -231,7 +231,7 @@ public final class PluginsActivity extends BasePreferencesActivity implements No
         }
     }
 
-    /** StaticGram: "Official plugins" block with the bundled plugins that are not installed yet. */
+    /** ZevoGram: "Official plugins" block with the bundled plugins that are not installed yet. */
     private boolean fillOfficialItems(ArrayList<UItem> items) {
         java.util.List<OfficialPlugins.Entry> official = OfficialPlugins.getNotInstalled();
         if (this.searching && !TextUtils.isEmpty(this.query)) {
@@ -262,7 +262,7 @@ public final class PluginsActivity extends BasePreferencesActivity implements No
         installingOfficial.add(entry.id);
         getListView$TMessagesProj().adapter.update(true);
         if (!ExteraConfig.getPluginsEngine()) {
-            // StaticGram: an official plugin needs the engine; switch it on, then install
+            // ZevoGram: an official plugin needs the engine; switch it on, then install
             ExteraConfig.setPluginsEngine(true);
             ExteraConfig.getEditor().putBoolean("pluginsEngine", true).apply();
             PluginsController.Companion.getInstance().init(() -> AndroidUtilities.runOnUIThread(() -> {
@@ -497,7 +497,7 @@ public final class PluginsActivity extends BasePreferencesActivity implements No
         updateCatalogButtonPosition();
     }
 
-    // StaticGram: also shown while the list holds only the Official block (no empty view with its own button)
+    // ZevoGram: also shown while the list holds only the Official block (no empty view with its own button)
     private boolean hasCatalogButton() {
         return ExteraConfig.getPluginsEngine() && !this.searching && !emptyViewShown;
     }

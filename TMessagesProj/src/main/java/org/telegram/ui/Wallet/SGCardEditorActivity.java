@@ -823,7 +823,7 @@ public class SGCardEditorActivity extends BaseFragment implements NotificationCe
         StickerCell(Context context) {
             super(context);
             setWillNotDraw(false);
-            // StaticGram: the sticker lies on the screen background, no card plate under it
+            // ZevoGram: the sticker lies on the screen background, no card plate under it
             final FrameLayout card = new FrameLayout(context);
             addView(card, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
             image = new BackupImageView(context);

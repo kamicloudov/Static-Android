@@ -385,7 +385,7 @@ public class BotStarsActivity extends BaseFragment implements NotificationCenter
         });
 
         balanceButtonsLayout.addView(balanceButton, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, 1, Gravity.FILL));
-        // StaticGram: no ads platform, hide "Buy Ads" next to Withdraw.
+        // ZevoGram: no ads platform, hide "Buy Ads" next to Withdraw.
         if (false && !self) {
             balanceButtonsLayout.addView(new Space(context), LayoutHelper.createLinear(8, 48, 0, Gravity.FILL));
             balanceButtonsLayout.addView(adsButton, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, 1, Gravity.FILL));

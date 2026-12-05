@@ -21,13 +21,13 @@ import java.security.SecureRandom;
 import java.util.ArrayList;
 
 /**
- * StaticGram wallet cards (sgcard.*) and money transfers (gramwallet.send, sgcard.sendStars).
+ * ZevoGram wallet cards (sgcard.*) and money transfers (gramwallet.send, sgcard.sendStars).
  * Cards are cached per user in memory; {@link NotificationCenter#sgCardsUpdated} is posted
  * with the user id whenever a user's cards change.
  */
 public class SGCardsController {
 
-    public static final String BOT_URL = "https://t.me/StaticGramApp?start=wcard";
+    public static final String BOT_URL = "https://t.me/ZevoGramApp?start=wcard";
     public static final long NANO = 1_000_000_000L;
     public static final long MAX_STARS = 1_000_000L;
     public static final int MAX_COMMENT = 256;

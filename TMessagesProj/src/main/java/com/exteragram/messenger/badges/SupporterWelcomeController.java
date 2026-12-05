@@ -24,7 +24,7 @@ import java.util.Set;
  * exteraGram 13.1.1 SupporterWelcomeController: shows the «Thank You for Your Support!» sheet once per account
  * after it becomes a supporter (status SUPPORTER / DEVELOPER in the badges list), when the app is idle on that
  * account (no dialog, sheet, passcode or photo viewer; retried every 5 s otherwise).
- * StaticGram: exteraGram also remembers "shown" in the API bot's cloud storage (BotCloudStorage key
+ * ZevoGram: exteraGram also remembers "shown" in the API bot's cloud storage (BotCloudStorage key
  * "supporter_welcome", value = badge number) so it is not repeated on other devices; we have no bot cloud
  * storage, so only the local "supporterWelcomeShown" set is used.
  */

@@ -3987,7 +3987,7 @@ public class TLRPC {
         }
     }
 
-    // StaticGram: layer 229 inputStickerSetItem#32da9e9c (flags.1 keywords). The legacy
+    // ZevoGram: layer 229 inputStickerSetItem#32da9e9c (flags.1 keywords). The legacy
     // 0xffa0a496 constructor is rejected by gramsrv with CONNECTION_LAYER_INVALID.
     public static class TL_inputStickerSetItem extends TLObject {
         public static final int constructor = 0x32da9e9c;
@@ -65040,7 +65040,7 @@ public class TLRPC {
         }
     }
 
-    // StaticGram overlay: sgcard.messageActionStarsTransfer#ff0e4d1d flags:# outgoing:flags.1?true
+    // ZevoGram overlay: sgcard.messageActionStarsTransfer#ff0e4d1d flags:# outgoing:flags.1?true
     // stars:long transaction_id:string comment:flags.0?string = MessageAction;
     public static class TL_sgcard_messageActionStarsTransfer extends MessageAction {
         public static final int constructor = 0xff0e4d1d;

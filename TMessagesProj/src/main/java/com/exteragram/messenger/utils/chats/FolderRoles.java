@@ -21,8 +21,8 @@ import java.util.Map;
 /**
  * exteraGram: "My role" restriction of a chat folder. A folder that includes groups and/or
  * channels can be limited to chats where the current user is the owner or an admin.
- * StaticGram: modes are stored locally per account (exteraGram also mirrors them to the
- * cloud storage of its API bot, which does not exist on the StaticGram network).
+ * ZevoGram: modes are stored locally per account (exteraGram also mirrors them to the
+ * cloud storage of its API bot, which does not exist on the ZevoGram network).
  */
 public final class FolderRoles {
 

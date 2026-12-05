@@ -197,7 +197,7 @@ public class FeedActivity extends BaseFragment implements NotificationCenter.Not
             }
             updateFeedSubtitle();
         } else if (id == NotificationCenter.updateInterfaces) {
-            // StaticGram: ChatAvatarContainer.updateSubtitle hides the subtitle outside MODE_DEFAULT, show it again
+            // ZevoGram: ChatAvatarContainer.updateSubtitle hides the subtitle outside MODE_DEFAULT, show it again
             AndroidUtilities.cancelRunOnUIThread(reapplySubtitle);
             AndroidUtilities.runOnUIThread(reapplySubtitle);
         }
@@ -533,7 +533,7 @@ public class FeedActivity extends BaseFragment implements NotificationCenter.Not
             if (chatActivity.getActionBar() != null && chatActivity.getActionBar().isActionModeShowed()) {
                 chatActivity.clearSelectionMode();
             }
-            // StaticGram: one timeline (exteraGram keeps a cached timeline per category), so the feed reloads
+            // ZevoGram: one timeline (exteraGram keeps a cached timeline per category), so the feed reloads
             chatActivity.reloadFeed();
         }
         updateFeedSubtitle();

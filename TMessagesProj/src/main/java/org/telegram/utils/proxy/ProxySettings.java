@@ -168,7 +168,7 @@ public final class ProxySettings {
         final String proxyPassword = preferences.getString("proxy_pass", "");
         final String proxySecret = preferences.getString("proxy_secret", "");
         final int proxyPort = preferences.getInt("proxy_port", 1080);
-        // StaticGram: 12.10.x builds stored a WEB proxy as an MTProxy with port 0 and no proxy_type
+        // ZevoGram: 12.10.x builds stored a WEB proxy as an MTProxy with port 0 and no proxy_type
         final ProxySettings.Type proxyType = ProxySettings.intToType(preferences.getInt("proxy_type", ProxySettings.typeToInt(TextUtils.isEmpty(proxySecret)
                 ? ProxySettings.Type.SOCKS5
                 : (proxyPort == 0 ? ProxySettings.Type.WEB : ProxySettings.Type.MTPROTO))));
@@ -237,7 +237,7 @@ public final class ProxySettings {
                 }
 
                 host = host.toLowerCase();
-                // StaticGram: staticgram.top links (t.me kept for pasted Telegram links)
+                // ZevoGram: staticgram.top links (t.me kept for pasted Telegram links)
                 if (!host.equals("staticgram.top") && !host.equals("www.staticgram.top") && !host.equals("telegram.me") && !host.equals("t.me") && !host.equals("telegram.dog")) {
                     return null;
                 }
@@ -259,7 +259,7 @@ public final class ProxySettings {
             } else if (scheme.equalsIgnoreCase("tg") || scheme.equalsIgnoreCase("sg")) {
                 String url = uri.toString();
                 if (scheme.equalsIgnoreCase("sg")) {
-                    url = "tg" + url.substring(2); // StaticGram: sg:// scheme
+                    url = "tg" + url.substring(2); // ZevoGram: sg:// scheme
                 }
 
 

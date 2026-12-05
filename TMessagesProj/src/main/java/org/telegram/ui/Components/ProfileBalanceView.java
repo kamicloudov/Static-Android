@@ -16,7 +16,7 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Wallet.WalletCardComponent;
 
 /**
- * Telegram 13.1.1 profile balance pill, next to the music pill. StaticGram shows both card
+ * Telegram 13.1.1 profile balance pill, next to the music pill. ZevoGram shows both card
  * balances: GRAM and Stars. Tapping it opens the card sheet (SGCardSheet).
  */
 public class ProfileBalanceView extends ProfileMusicView {
@@ -71,7 +71,7 @@ public class ProfileBalanceView extends ProfileMusicView {
 
     @Override
     protected int getGlassPills(android.graphics.RectF rect, android.graphics.RectF out0, android.graphics.RectF out1) {
-        // StaticGram: two glass pills on the glass profile, the same split as buildPillPath
+        // ZevoGram: two glass pills on the glass profile, the same split as buildPillPath
         final float split = rect.left + dp(8) + gramPillEnd();
         out0.set(rect.left, rect.top, split, rect.bottom);
         out1.set(split + dp(GAP), rect.top, rect.right, rect.bottom);
@@ -80,7 +80,7 @@ public class ProfileBalanceView extends ProfileMusicView {
 
     private float lastTouchX = -1;
     private int downKind = -1;
-    // StaticGram: each pill has its own press bounce — pressing GRAM must not press Stars too.
+    // ZevoGram: each pill has its own press bounce — pressing GRAM must not press Stars too.
     private final ButtonBounce gramBounce = new ButtonBounce(this), starsBounce = new ButtonBounce(this);
 
     @Override
@@ -173,7 +173,7 @@ public class ProfileBalanceView extends ProfileMusicView {
     protected float getContentWidth(float maxWidth) {
         gramAmount.ellipsize(-1);
         starsAmount.ellipsize(-1);
-        // StaticGram: no "Balance:" label, each pill is just the icon and the amount.
+        // ZevoGram: no "Balance:" label, each pill is just the icon and the amount.
         final float icons = dp(13 + 2) + dp(CHEVRON_ROOM) + dp(PILL_PAD + GAP + PILL_PAD) + dp(13 + 2) + dp(CHEVRON_ROOM);
         return icons + gramAmount.getWidth() + starsAmount.getWidth();
     }
@@ -194,7 +194,7 @@ public class ProfileBalanceView extends ProfileMusicView {
         chevronPaint.setColor(Theme.multAlpha(textColor, 0.85f * alpha));
         canvas.drawPath(chevron, chevronPaint);
         canvas.restore();
-        // StaticGram: GRAM and Stars are two separate pills with a gap between them.
+        // ZevoGram: GRAM and Stars are two separate pills with a gap between them.
         canvas.translate(gramAmount.getWidth() + dp(CHEVRON_ROOM) + dp(PILL_PAD + GAP + PILL_PAD), 0);
         starIcon.setBounds(0, (int) cy - size / 2, size, (int) cy - size / 2 + size);
         starIcon.setAlpha((int) (255 * alpha));

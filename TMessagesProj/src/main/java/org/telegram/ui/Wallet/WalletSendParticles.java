@@ -10,7 +10,7 @@ import java.util.Random;
 
 final class WalletSendParticles {
     static final int[] COLORS = {0xFF0A3CE0, 0xFF0057FF, 0xFF1E7BFF, 0xFF34A8FF, 0xFF63D2FF, 0xFF9BE9FF};
-    /** StaticGram: the same sparks in gold for Stars transfers. */
+    /** ZevoGram: the same sparks in gold for Stars transfers. */
     static final int[] STARS_COLORS = {0xFFD9771F, 0xFFF29F1F, 0xFFF2B33D, 0xFFFFC94D, 0xFFFFDD7A, 0xFFFFF0B3};
     private final int[] colors;
     private final int sentColor;

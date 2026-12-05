@@ -23,7 +23,7 @@ import org.telegram.ui.Components.CubicBezierInterpolator;
 
 /**
  * The 13.1.1 "money thrown into the chat" transition (WalletChatSendTransition /
- * WalletSendTransition) for StaticGram transfers: the currency icon of the amount form flies
+ * WalletSendTransition) for ZevoGram transfers: the currency icon of the amount form flies
  * out of the sheet along the same curve, spinning, with the WalletSendParticles burst and trail,
  * while the sheet drops away with the same exit curve. It lands in the chat (above the input)
  * with a burst, or, outside a chat, rises and ends with the celebration sparks. The particles

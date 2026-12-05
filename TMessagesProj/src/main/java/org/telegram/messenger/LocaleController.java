@@ -422,7 +422,7 @@ public class LocaleController {
     private Locale systemDefaultLocale;
     private PluralRules currentPluralRules;
     private LocaleInfo currentLocaleInfo;
-    // StaticGram: the server language pack still says "Telegram" for the app name, which then
+    // ZevoGram: the server language pack still says "Telegram" for the app name, which then
     // shows up as the notification title / sender. Rebrand these keys on load.
     private static final String[] SG_BRANDED_KEYS = {
         "AppName", "AppNameBeta", "NotificationHiddenName", "NotificationHiddenChatName",
@@ -434,10 +434,10 @@ public class LocaleController {
         for (String key : SG_BRANDED_KEYS) {
             final String v = values.get(key);
             if (v != null && v.contains("Telegram")) {
-                values.put(key, v.replace("Telegram", "StaticGram"));
+                values.put(key, v.replace("Telegram", "ZevoGram"));
             }
         }
-        // StaticGram: the server language pack (and imported custom packs) still carry
+        // ZevoGram: the server language pack (and imported custom packs) still carry
         // telegram.org links (FAQ, privacy policy, ToS, ...). When the bundled string for the
         // same key points to our domains, drop the pack value so the bundled one is used.
         try {
@@ -446,7 +446,7 @@ public class LocaleController {
                 final String v = e.getValue();
                 if (v == null || !v.contains("telegram.org")) continue;
                 final String local = getLocalizedString(e.getKey());
-                if (local != null && !local.contains("telegram.org") && (local.contains("staticgram") || local.contains("StaticGram"))) {
+                if (local != null && !local.contains("telegram.org") && (local.contains("staticgram") || local.contains("ZevoGram"))) {
                     drop.add(e.getKey());
                 }
             }
@@ -1081,7 +1081,7 @@ public class LocaleController {
         return null;
     }
 
-    // StaticGram: returns {LanguageName, LanguageNameInEnglish, LanguageCode} when the file is a
+    // ZevoGram: returns {LanguageName, LanguageNameInEnglish, LanguageCode} when the file is a
     // valid localization file (same checks as applyLanguageFile), otherwise null. Any thread.
     public String[] peekLanguageFileInfo(File file) {
         String languageName = null, languageNameInEnglish = null, languageCode = null;
@@ -1979,7 +1979,7 @@ public class LocaleController {
         return (discount ? "-" : "") + String.format(Locale.US, type + customFormat, doubleAmount);
     }
 
-    // StaticGram: bot invoices in GRAM come with currency "TON" and the amount in nanotons.
+    // ZevoGram: bot invoices in GRAM come with currency "TON" and the amount in nanotons.
     public static final String TON_CURRENCY = "TON";
 
     public static boolean isTonCurrency(String type) {

@@ -68,8 +68,8 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 /**
- * "Деньги": Telegram 13.1.1's wallet screen (WalletActivity) for StaticGram. The earnings row,
- * the money card, one "Send" pill and the Transactions / Collectibles switch. StaticGram has two
+ * "Деньги": Telegram 13.1.1's wallet screen (WalletActivity) for ZevoGram. The earnings row,
+ * the money card, one "Send" pill and the Transactions / Collectibles switch. ZevoGram has two
  * cards, GRAM and Stars: they page left / right, and the balance, the button colour and the
  * list below follow the selected card.
  */
@@ -308,7 +308,7 @@ public class SGMoneyActivity extends BaseFragment implements NotificationCenter.
             }
         });
 
-        // One "Send" pill: 13.1.1 has "Add Funds" next to it, StaticGram tops up elsewhere.
+        // One "Send" pill: 13.1.1 has "Add Funds" next to it, ZevoGram tops up elsewhere.
         buttonContainer = new LinearLayout(context);
         buttonContainer.setOrientation(LinearLayout.HORIZONTAL);
         buttonContainer.setPadding(dp(16), dp(4), dp(16), dp(12));
@@ -932,14 +932,14 @@ public class SGMoneyActivity extends BaseFragment implements NotificationCenter.
 
     private void onClick(UItem item, View view, int position, float x, float y) {
         if (item.object instanceof TL_stars.StarsTransaction && ((TL_stars.StarsTransaction) item.object).amount instanceof TL_stars.TL_starsTonAmount) {
-            // StaticGram: GRAM rows open the upstream wallet receipt, not the Stars one
+            // ZevoGram: GRAM rows open the upstream wallet receipt, not the Stars one
             final org.telegram.tgnet.tl.TL_wallet.walletTransaction transaction = SgGramReceipt.fromStarsTransaction((TL_stars.StarsTransaction) item.object);
             if (transaction != null) {
                 WalletActivity.openTransactionSheet(getContext(), currentAccount, transaction, null, null, null, null, getResourceProvider());
             }
         } else if (item.object instanceof TL_stars.StarsTransaction
                 && SgGramReceipt.fromStarsTransferTransaction((TL_stars.StarsTransaction) item.object) != null) {
-            // StaticGram: Stars transfer rows open the 13.1 receipt in Stars mode, like the chat card
+            // ZevoGram: Stars transfer rows open the 13.1 receipt in Stars mode, like the chat card
             WalletActivity.openStarsTransferSheet(getContext(), currentAccount,
                     SgGramReceipt.fromStarsTransferTransaction((TL_stars.StarsTransaction) item.object), null, getResourceProvider());
         } else if (item.object instanceof TL_stars.StarsTransaction) {

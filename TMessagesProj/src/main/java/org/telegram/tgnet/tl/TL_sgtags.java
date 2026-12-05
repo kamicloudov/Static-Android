@@ -10,7 +10,7 @@ import org.telegram.tgnet.Vector;
 import java.util.ArrayList;
 
 /**
- * StaticGram private overlay (server _schema/sgtags.tl): member tag colors.
+ * ZevoGram private overlay (server _schema/sgtags.tl): member tag colors.
  * Official Telegram has no color for a participant tag (rank), so the color is
  * kept outside chatParticipant/channelParticipant and fetched per chat.
  */

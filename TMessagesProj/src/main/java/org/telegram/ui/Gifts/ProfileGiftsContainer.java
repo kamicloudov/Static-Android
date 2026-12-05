@@ -353,7 +353,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                     }
                     final int fromPosition = viewHolder.getAdapterPosition();
                     final int toPosition = target.getAdapterPosition();
-                    // StaticGram: adapter positions include the leading spacer item(s); the list
+                    // ZevoGram: adapter positions include the leading spacer item(s); the list
                     // works with indices into list.gifts, so map the dragged/target gifts directly.
                     final int fromIndex = list.gifts.indexOf(getSavedGift(viewHolder));
                     final int toIndex = list.gifts.indexOf(getSavedGift(target));
@@ -395,7 +395,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                         }
                         if (viewHolder != null) {
                             viewHolder.itemView.setPressed(true);
-                            // StaticGram: the long-press menu is off in reorder mode, so confirm the pick-up
+                            // ZevoGram: the long-press menu is off in reorder mode, so confirm the pick-up
                             if (actionState == ItemTouchHelper.ACTION_STATE_DRAG) {
                                 try {
                                     viewHolder.itemView.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS);
@@ -457,7 +457,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
             setVisibleHeight(visibleHeight);
         }
 
-        // StaticGram: in the profile the outer page often does the scrolling while this
+        // ZevoGram: in the profile the outer page often does the scrolling while this
         // list stays put, so its own onScrolled never fired and only the first page of
         // gifts was ever shown. Load the next page whenever the end of the list is on screen.
         private final android.graphics.Rect sgVisibleRect = new android.graphics.Rect();
@@ -664,7 +664,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         /** The top of the first row in this page: the collection tabs ride on it. */
         public float getTabsHeight() {
             final float listTop = listView.getY();
-            // StaticGram (bug 107): an empty collection has no first row to carry the
+            // ZevoGram (bug 107): an empty collection has no first row to carry the
             // collection tabs. Once its list was scrolled (or emptied) the tabs went
             // away and nothing could bring them back, so pin them at the top.
             if (isCollection && list != null && list.gifts.isEmpty() && list.endReached && !list.loading) {
@@ -772,7 +772,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                         listView.scrollToPosition(0);
                     }
                 } else {
-                    // StaticGram: two taps at once (or a tap while a long-press menu / another
+                    // ZevoGram: two taps at once (or a tap while a long-press menu / another
                     // gift card is opening) opened several cards on top of each other
                     if (!org.telegram.ui.Components.SheetOpenGuard.tryOpen()) return;
                     final StarGiftSheet giftSheet = new StarGiftSheet(getContext(), currentAccount, parent.dialogId, resourcesProvider);
@@ -800,7 +800,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                             }
                         })
                         .set(userGift, list);
-                    // StaticGram: tie the card to the profile so leaving it right after the tap closes the card
+                    // ZevoGram: tie the card to the profile so leaving it right after the tap closes the card
                     if (parent.fragment instanceof ProfileActivity) {
                         ((ProfileActivity) parent.fragment).showOwnedSheet(giftSheet);
                     } else {
@@ -814,10 +814,10 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         public boolean onItemLongPress(UItem item, View view, int position, float x, float y) {
             if (list == null) return false;
             if (view instanceof GiftSheet.GiftCell && item.object instanceof TL_stars.SavedStarGift) {
-                // StaticGram: in "Reorder" mode a long press picks the gift up for dragging
+                // ZevoGram: in "Reorder" mode a long press picks the gift up for dragging
                 // (ItemTouchHelper); the context menu used to pop up on top of the drag.
                 if (reordering) return false;
-                // StaticGram: no menu over a gift card that is opening / open, and vice versa
+                // ZevoGram: no menu over a gift card that is opening / open, and vice versa
                 if (!org.telegram.ui.Components.SheetOpenGuard.tryOpen()) return true;
                 final GiftSheet.GiftCell cell = (GiftSheet.GiftCell) view;
                 final TL_stars.SavedStarGift savedStarGift = (TL_stars.SavedStarGift) item.object;
@@ -875,7 +875,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                     }
                     for (final TL_stars.TL_starGiftCollection collection : parent.collections.getCollections()) {
                         final StarsController.GiftsList list = parent.collections.getListById(collection.collection_id);
-                        // StaticGram: a collection tab that was never opened (or only its first
+                        // ZevoGram: a collection tab that was never opened (or only its first
                         // page) has no gifts loaded, so list.contains() said "not in collection"
                         // and the menu showed it unchecked. savedStarGift.collection_id from the
                         // server (kept in sync by updateGiftsCollections) is authoritative.
@@ -964,7 +964,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                             ((GiftSheet.GiftCell) view).setPinned(newPinned, true);
                             listView.scrollToPosition(0);
                         });
-                        // StaticGram: "Reorder" (Изменить порядок) only where pinned gifts are listed on top in pin order,
+                        // ZevoGram: "Reorder" (Изменить порядок) only where pinned gifts are listed on top in pin order,
                         // i.e. not while the profile is sorted by value
                         o.addIf(savedStarGift.pinned_to_top && list.sort_by_date, R.drawable.tabs_reorder, getString(R.string.Gift2Reorder), () -> {
                             setReordering(true);
@@ -1484,7 +1484,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         button2.addView(button, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.MATCH_PARENT, Gravity.CENTER));
         button2.setOnClickListener(v -> {
             if (!collections.isMine() || viewPager.getCurrentPosition() == 0) {
-                // StaticGram: "Send a gift" together with a tap on a gift opened two sheets
+                // ZevoGram: "Send a gift" together with a tap on a gift opened two sheets
                 if (!org.telegram.ui.Components.SheetOpenGuard.tryOpen()) return;
                 if (sendToSpecificDialog) {
                     final GiftSheet giftSheet = new GiftSheet(getContext(), currentAccount, dialogId, null, null)
@@ -1644,7 +1644,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
     }
 
     private boolean shouldHideButton(int page) {
-        // StaticGram: hide "Send a gift to X" when X accepts no gifts (privacy "Nobody")
+        // ZevoGram: hide "Send a gift to X" when X accepts no gifts (privacy "Nobody")
         if (dialogId > 0 && dialogId != UserConfig.getInstance(currentAccount).getClientUserId() && UserObject.areGiftsDisabled(MessagesController.getInstance(currentAccount).getUserFull(dialogId))) return true;
         if (page == 0) return false;
         final int index = page - 1;
@@ -2294,7 +2294,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         });
     }
 
-    // StaticGram: a long name pushed the gift icon out of the wrap-content button;
+    // ZevoGram: a long name pushed the gift icon out of the wrap-content button;
     // the icon keeps its place and the name is cut with an ellipsis instead.
     private static final int SG_BUTTON_NAME_MAX = 16;
 

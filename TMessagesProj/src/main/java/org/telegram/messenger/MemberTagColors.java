@@ -12,7 +12,7 @@ import org.telegram.tgnet.tl.TL_sgtags;
 import org.telegram.ui.ActionBar.Theme;
 
 /**
- * StaticGram member tag colors.
+ * ZevoGram member tag colors.
  *
  * Default rule (no color picked): the tag of a participant with admin rights
  * (admin or owner) is red, the tag of a plain member is green. A color picked

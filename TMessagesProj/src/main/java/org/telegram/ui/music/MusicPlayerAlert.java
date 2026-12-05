@@ -148,7 +148,7 @@ public class MusicPlayerAlert extends BottomSheet implements NotificationCenter.
         return null;
     }
 
-    /** Turns the StaticGram player on from a classic player and opens it in place of {@code current}, no restart. */
+    /** Turns the ZevoGram player on from a classic player and opens it in place of {@code current}, no restart. */
     public static void switchFrom(BottomSheet current, Context context) {
         MusicPlayerConfig.setPlayerEnabled(true);
         final Context activity = context instanceof LaunchActivity ? context : LaunchActivity.instance;

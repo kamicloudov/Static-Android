@@ -2967,7 +2967,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                                 if (!allowReadPhoneNumbers && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                                     permissionsItems.add(Manifest.permission.READ_PHONE_NUMBERS);
                                 }
-                                permissionsItems.clear(); // StaticGram: never ask for phone/call-log permissions (codes come via our bot)
+                                permissionsItems.clear(); // ZevoGram: never ask for phone/call-log permissions (codes come via our bot)
                                 if (!permissionsItems.isEmpty()) {
                                     SharedPreferences preferences = MessagesController.getGlobalMainSettings();
                                     if (preferences.getBoolean("firstlogin", true) || getParentActivity().shouldShowRequestPermissionRationale(Manifest.permission.READ_PHONE_STATE) || getParentActivity().shouldShowRequestPermissionRationale(Manifest.permission.READ_CALL_LOG)) {
@@ -3045,7 +3045,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     if (!allowReadPhoneNumbers && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         permissionsItems.add(Manifest.permission.READ_PHONE_NUMBERS);
                     }
-                    permissionsItems.clear(); // StaticGram: never ask for phone/call-log permissions (codes come via our bot)
+                    permissionsItems.clear(); // ZevoGram: never ask for phone/call-log permissions (codes come via our bot)
                     if (!permissionsItems.isEmpty()) {
                         SharedPreferences preferences = MessagesController.getGlobalMainSettings();
                         if (preferences.getBoolean("firstlogin", true) || getParentActivity().shouldShowRequestPermissionRationale(Manifest.permission.READ_PHONE_STATE) || getParentActivity().shouldShowRequestPermissionRationale(Manifest.permission.READ_CALL_LOG)) {
@@ -3307,7 +3307,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                             if (!allowReadPhoneNumbers && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                                 permissionsShowItems.add(Manifest.permission.READ_PHONE_NUMBERS);
                             }
-                            permissionsShowItems.clear(); // StaticGram: never ask for phone/call-log permissions (codes come via our bot)
+                            permissionsShowItems.clear(); // ZevoGram: never ask for phone/call-log permissions (codes come via our bot)
                             if (!permissionsShowItems.isEmpty()) {
                                 List<String> callbackPermissionItems = new ArrayList<>(permissionsShowItems);
                                 Runnable r = () -> {

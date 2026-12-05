@@ -6045,7 +6045,7 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
         return menuItemsContainer;
     }
 
-    // StaticGram: a tap that arrives while the renderers container is still animating used to be
+    // ZevoGram: a tap that arrives while the renderers container is still animating used to be
     // dropped (screen share needed several taps); remember the last one and apply it afterwards.
     private ChatObject.VideoParticipant pendingFullscreenParticipant;
     private boolean hasPendingFullscreen;

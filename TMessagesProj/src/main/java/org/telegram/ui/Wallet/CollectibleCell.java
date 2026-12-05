@@ -136,7 +136,7 @@ public class CollectibleCell extends FrameLayout implements Theme.Colorable {
         final Drawable thumbBackground = Theme.createRoundRectDrawable(dp(grid ? 12 : 8), Theme.multAlpha(thumbColor, 0.10f));
         final Drawable thumb;
         if (SGTonDns.isDomain(item)) {
-            // StaticGram: .ton domains show the vector card (same look as the server PNG) until it loads
+            // ZevoGram: .ton domains show the vector card (same look as the server PNG) until it loads
             thumb = new SGDomainCardDrawable(item.name).setRadiusFraction(grid ? .1f : .17f);
         } else {
             thumb = new CombinedDrawable(

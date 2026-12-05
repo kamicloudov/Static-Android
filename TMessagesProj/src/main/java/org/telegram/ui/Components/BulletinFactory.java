@@ -98,7 +98,7 @@ public final class BulletinFactory {
         }
     }
 
-    // StaticGram: server error codes with a readable explanation instead of
+    // ZevoGram: server error codes with a readable explanation instead of
     // "Unknown error: CODE".
     public static String errorText(String code) {
         if ("STARGIFT_UPGRADE_SOLD_OUT".equals(code)) {
@@ -284,7 +284,7 @@ public final class BulletinFactory {
         return new Bulletin.EmptyBulletin();
     }
 
-    // StaticGram: gift models and other animated stickers carry only an inline path
+    // ZevoGram: gift models and other animated stickers carry only an inline path
     // thumb ("j"), so the static-thumb image below drew nothing in "gift added to
     // collection" / "gift bought" bulletins. Play the sticker itself, like the
     // sticker-set bulletin does; the path thumb stays as the placeholder.

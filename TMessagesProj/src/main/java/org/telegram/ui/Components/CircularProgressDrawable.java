@@ -71,7 +71,7 @@ public class CircularProgressDrawable extends Drawable implements Drawable.Callb
     }
 
     private static int defaultStyle() {
-        // exteraGram uses the M3 loading indicator by default; StaticGram keeps the legacy arc when "New loading style" is off
+        // exteraGram uses the M3 loading indicator by default; ZevoGram keeps the legacy arc when "New loading style" is off
         return ExteraConfig.getNewLoadingStyle() ? STYLE_LOADING_INDICATOR : STYLE_DEFAULT;
     }
 

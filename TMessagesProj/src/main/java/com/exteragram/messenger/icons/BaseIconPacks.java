@@ -7,7 +7,7 @@ import org.telegram.messenger.R;
 
 /**
  * Built-in icon packs of exteraGram (BaseIconPacks.kt): Telegram drawable id -> Solar / Remix replacement.
- * Generated from the exteraGram 12.10.6 map; pairs whose source drawable does not exist in StaticGram
+ * Generated from the exteraGram 12.10.6 map; pairs whose source drawable does not exist in ZevoGram
  * (exteraGram-only icons such as filter_*, plugins_filled ...) are skipped: 58 (solar), 17 (remix).
  * "base.default" carries exteraGram's three popup_fixed_alert* -> popup_fixed_alert4 pairs (shadowless popup
  * background), so like in exteraGram the activity resources are always wrapped by {@link ExteraResources}.

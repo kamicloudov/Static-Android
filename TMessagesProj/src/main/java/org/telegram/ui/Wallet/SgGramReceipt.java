@@ -9,7 +9,7 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_wallet;
 
 /**
- * StaticGram: GRAM receipts open the upstream wallet transaction sheet
+ * ZevoGram: GRAM receipts open the upstream wallet transaction sheet
  * ({@link WalletActivity#openTransactionSheet}) instead of the Stars one. On gramsrv the wallet
  * transaction list is often empty ({@link GramWallet#findTransaction} returns null), so the
  * transaction is built from the data the message action / money history row already carries.

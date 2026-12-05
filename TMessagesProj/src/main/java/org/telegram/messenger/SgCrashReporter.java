@@ -25,7 +25,7 @@ import java.util.Locale;
 import java.util.TimeZone;
 
 /**
- * StaticGram: saves the stack trace of an uncaught Java crash and offers to send it on the next start.
+ * ZevoGram: saves the stack trace of an uncaught Java crash and offers to send it on the next start.
  * The report lives in files/temp/ (exposed through the existing FileProvider "temp" path).
  */
 public class SgCrashReporter {
@@ -85,7 +85,7 @@ public class SgCrashReporter {
         StringBuilder sb = new StringBuilder();
         SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", Locale.US);
         fmt.setTimeZone(TimeZone.getDefault());
-        sb.append("StaticGram crash report\n");
+        sb.append("ZevoGram crash report\n");
         sb.append("time: ").append(fmt.format(new Date())).append('\n');
         try {
             Context ctx = ApplicationLoader.applicationContext;
@@ -215,7 +215,7 @@ public class SgCrashReporter {
 
     private static void share(Activity activity, File f, String text) {
         try {
-            File out = new File(f.getParentFile(), "StaticGram-crash-" + (System.currentTimeMillis() / 1000) + ".txt");
+            File out = new File(f.getParentFile(), "ZevoGram-crash-" + (System.currentTimeMillis() / 1000) + ".txt");
             if (!f.renameTo(out)) {
                 out = f;
             }

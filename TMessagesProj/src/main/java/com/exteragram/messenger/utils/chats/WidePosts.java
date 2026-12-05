@@ -34,7 +34,7 @@ public abstract class WidePosts {
     private static final int SEARCH_FEED = 4;
     /**
      * exteraGram also embeds the header into round videos / stickers (a separate "media profile header"
-     * drawn over the media). StaticGram does not port that layout yet: such messages keep the regular avatar.
+     * drawn over the media). ZevoGram does not port that layout yet: such messages keep the regular avatar.
      */
     private static final boolean MEDIA_PROFILE_HEADER = false;
 

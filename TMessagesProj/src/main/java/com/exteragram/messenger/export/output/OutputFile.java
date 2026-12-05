@@ -98,7 +98,7 @@ public class OutputFile {
     public AbstractWriter.Result writeBlockAttempt(byte[] bytes) {
         countFile();
         if (bytes.length == 0) {
-            Log.e("StaticGram", "export: size of block to write was zero!");
+            Log.e("ZevoGram", "export: size of block to write was zero!");
             return AbstractWriter.Result.Success();
         }
         try (FileOutputStream out = new FileOutputStream(_file, true)) {
@@ -118,7 +118,7 @@ public class OutputFile {
         countFile();
         int limit = buffer.buffer.limit();
         if (limit == 0) {
-            Log.e("StaticGram", "export: size of block to write was zero!");
+            Log.e("ZevoGram", "export: size of block to write was zero!");
             return AbstractWriter.Result.Success();
         }
         try (RandomAccessFile file = new RandomAccessFile(_file, "rw"); FileChannel channel = file.getChannel()) {

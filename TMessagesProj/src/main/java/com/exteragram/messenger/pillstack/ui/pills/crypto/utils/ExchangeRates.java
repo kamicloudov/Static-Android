@@ -154,7 +154,7 @@ public final class ExchangeRates {
             if (currency == null || usdRates == null) {
                 return null;
             }
-            // StaticGram: the cached State is read back by Gson; after R8 the map's generic type is
+            // ZevoGram: the cached State is read back by Gson; after R8 the map's generic type is
             // erased, so values come back as Double/String instead of BigDecimal (ClassCastException).
             Object value = ((Map<String, ?>) usdRates).get(normalize(currency));
             if (value == null || value instanceof BigDecimal) {

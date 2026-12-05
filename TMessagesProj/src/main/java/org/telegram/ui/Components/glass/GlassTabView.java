@@ -618,13 +618,13 @@ public class GlassTabView extends FrameLayout implements MainTabsLayout.Tab, Fac
     private int additionalWidth;
     private int forcedMeasureWidth;
 
-    /** StaticGram: width set by MainTabsLayout for the Material 3 bar, wins over a rewritten measure spec (0 = off). */
+    /** ZevoGram: width set by MainTabsLayout for the Material 3 bar, wins over a rewritten measure spec (0 = off). */
     public void setForcedMeasureWidth(int width) {
         forcedMeasureWidth = width;
     }
 
     /**
-     * StaticGram: restores the Material 3 main-tab layout if a plugin (Compact Bottom Nav) hid the label and
+     * ZevoGram: restores the Material 3 main-tab layout if a plugin (Compact Bottom Nav) hid the label and
      * re-centered the icon. Does not go through setMainTabStyle(), which such plugins hook.
      */
     public void ensureMaterial3MainTabStyle() {

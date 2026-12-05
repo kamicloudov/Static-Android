@@ -1183,7 +1183,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
         default String getAdminRank(long uid) {
             return null;
         }
-        /** StaticGram: tag color override (opaque ARGB, 0 = default rule), -1 = use the stored chat colors. */
+        /** ZevoGram: tag color override (opaque ARGB, 0 = default rule), -1 = use the stored chat colors. */
         default int getAdminRankColor(long uid) {
             return -1;
         }
@@ -9659,7 +9659,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                         photoImage.setImage(null, null, thumb, null, messageObject, 0);
                     }
                     if (messageObject.useCustomPhoto) {
-                        // StaticGram: settings preview (sticker size) without a real sticker -> bundled lottie
+                        // ZevoGram: settings preview (sticker size) without a real sticker -> bundled lottie
                         photoImage.setImageBitmap(new RLottieDrawable(R.raw.utyan_newborn, "sg_sticker_preview", dp(160), dp(160)));
                     }
                     if (!reactionsLayoutInBubble.isSmall) {
@@ -17528,7 +17528,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                 if (isReplyQuote) {
                     maxWidth -= dp(24);
                 }
-                // StaticGram: resolve the reply colors (and the collectible gift sticker) before
+                // ZevoGram: resolve the reply colors (and the collectible gift sticker) before
                 // ellipsizing the name, so the space reserved for the sticker is taken into account
                 // and the name stays on a single line instead of wrapping over the reply text.
                 boolean replyHasSticker = false;
@@ -20579,7 +20579,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
                     color = getThemedColor(isDrawSelectionBackground() ? Theme.key_chat_outAdminSelectedText : Theme.key_chat_outAdminText);
                 } else {
                     if (adminLayoutIsTag) {
-                        // StaticGram: picked color, else red for admin rights (owner included), green for a member tag
+                        // ZevoGram: picked color, else red for admin rights (owner included), green for a member tag
                         color = adminLayoutTagColor != 0 ? adminLayoutTagColor : MemberTagColors.getDefaultColor(adminLayoutIsOwner, adminLayoutIsAdmin, adminLayoutWithoutRights, resourcesProvider);
                     } else {
                         color = getThemedColor(isDrawSelectionBackground() ? Theme.key_chat_inAdminSelectedText : Theme.key_chat_inAdminText);

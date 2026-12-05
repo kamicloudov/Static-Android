@@ -58,7 +58,7 @@ import java.util.HashMap;
 import java.util.Locale;
 
 /**
- * StaticGram «Домены .ton» (from «Деньги»), a Fragment-like search screen in Telegram 13.1 style:
+ * ZevoGram «Домены .ton» (from «Деньги»), a Fragment-like search screen in Telegram 13.1 style:
  * the live domain card on top (it follows what is typed), the big rounded «имя [.ton]» field, a
  * state chip that crossfades between «Проверяем…», «Доступен · 💎 40», «Занят», «Уже ваш» and
  * «Недопустимое имя» (live tondns.checkDomain), the «Купить за 💎 N» button, the confirmation

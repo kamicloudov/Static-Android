@@ -119,7 +119,7 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
             TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
             tL_message.media = tL_messageMediaDocument;
             tL_messageMediaDocument.flags = 1;
-            // StaticGram: official demo sticker sets are absent on our server, so use a real
+            // ZevoGram: official demo sticker sets are absent on our server, so use a real
             // sticker the user already has (recent / installed); otherwise ChatMessageCell
             // falls back to a bundled lottie (useCustomPhoto).
             TLRPC.Document previewSticker = findPreviewSticker();
@@ -313,7 +313,7 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
 
     @Override // android.widget.LinearLayout, android.view.View
     public void onDraw(Canvas canvas) {
-        // StaticGram: show the real chat wallpaper on Monet themes too; the flat Monet colour is only a fallback
+        // ZevoGram: show the real chat wallpaper on Monet themes too; the flat Monet colour is only a fallback
         Drawable cachedWallpaperNonBlocking = Theme.getCachedWallpaperNonBlocking();
         if (cachedWallpaperNonBlocking == null && Theme.isCurrentThemeMonet()) {
             cachedWallpaperNonBlocking = this.monetBackgroundDrawable;

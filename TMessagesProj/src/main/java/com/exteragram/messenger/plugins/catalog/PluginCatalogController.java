@@ -38,10 +38,10 @@ import java.util.concurrent.Executors;
 import okhttp3.HttpUrl;
 
 /**
- * Plugin catalog (exteraGram 13.1.1 catalog/PluginCatalogController), StaticGram edition.
+ * Plugin catalog (exteraGram 13.1.1 catalog/PluginCatalogController), ZevoGram edition.
  *
  * exteraGram builds its catalog from the Telegram channels of a trusted chat folder plus channels and Git
- * repositories the user adds. StaticGram ships one built-in repository instead: the @PluginsBot index at the
+ * repositories the user adds. ZevoGram ships one built-in repository instead: the @PluginsBot index at the
  * app config key {@code sg_plugins_catalog_url} (default {@link #DEFAULT_CATALOG_URL}), shown in the
  * "Verified" section and installed as a trusted source. Users can add other index (Git) repositories exactly
  * like in exteraGram; those stay unknown sources. Channel repositories are not ported (no folder, no message
@@ -68,7 +68,7 @@ public final class PluginCatalogController {
 
     public static final String DEFAULT_CATALOG_URL = "https://plugins.staticgram.top/catalog/index.json";
     public static final String DEFAULT_CATALOG_CHANNEL = "StaticPlugins";
-    /** The built-in StaticGram repository (index repositories have negative ids). */
+    /** The built-in ZevoGram repository (index repositories have negative ids). */
     public static final long DEFAULT_REPOSITORY_ID = -1;
 
     private static final long SYNC_INTERVAL = 10 * 60 * 1000L;
@@ -841,7 +841,7 @@ public final class PluginCatalogController {
 
     /**
      * Plugins queue. exteraGram compares the id and version parsed from the file with the index entry.
-     * StaticGram does the same for .plugin files when the Python engine is running; Elyx archives and an
+     * ZevoGram does the same for .plugin files when the Python engine is running; Elyx archives and an
      * engine that is off are left to the install sheet, which parses the file itself (the bytes are already
      * pinned by the SHA-256 of the index).
      */

@@ -59,7 +59,7 @@ public abstract class CacheFetcher<Args, R> {
         final Pair<Integer, Args> key = new Pair<>(currentAccount, arguments);
 
         if (isLoading(key)) {
-            // StaticGram: a request whose answer never came (lost while the connection was
+            // ZevoGram: a request whose answer never came (lost while the connection was
             // being rebuilt) used to block this key forever: every later fetch only queued
             // its callback, so e.g. help.getAppConfig was never asked again and a lifted
             // account freeze stayed on screen. After STALE_LOADING_MS ask again.

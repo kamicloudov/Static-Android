@@ -4,8 +4,8 @@ import java.util.Objects;
 
 /**
  * A plugin repository (exteraGram 13.1.1 catalog/db/PluginRepositoryEntity, Room entity "repositories").
- * StaticGram keeps only index (Git / HTTPS JSON) repositories: their ids are negative, like exteraGram's
- * Git repositories. {@link #SOURCE_FOLDER} is reused for the built-in StaticGram catalog (it cannot be
+ * ZevoGram keeps only index (Git / HTTPS JSON) repositories: their ids are negative, like exteraGram's
+ * Git repositories. {@link #SOURCE_FOLDER} is reused for the built-in ZevoGram catalog (it cannot be
  * removed), {@link #SOURCE_USER} for repositories the user added.
  */
 public final class PluginRepositoryEntity {

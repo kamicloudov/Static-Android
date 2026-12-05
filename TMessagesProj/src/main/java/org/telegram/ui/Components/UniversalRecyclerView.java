@@ -442,7 +442,7 @@ public class UniversalRecyclerView extends RecyclerListView {
         super.setSections(
             view -> {
                 if (view.getParent() != this) return false;
-                // StaticGram: views tagged TAG_NOT_SECTION (grid tiles) get no section card, as in RecyclerListView
+                // ZevoGram: views tagged TAG_NOT_SECTION (grid tiles) get no section card, as in RecyclerListView
                 if (java.util.Objects.equals(view.getTag(), RecyclerListView.TAG_NOT_SECTION)) return false;
                 final ViewHolder viewHolder = getChildViewHolder(view);
                 if (com.exteragram.messenger.ExteraConfig.getSectionsSeparatedHeaders() && UniversalAdapter.isHeader(viewHolder.getItemViewType())) return false; // exteraGram

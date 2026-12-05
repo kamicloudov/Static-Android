@@ -36,7 +36,7 @@ import java.util.HashSet;
  */
 public class FeedController implements NotificationCenter.NotificationCenterDelegate {
 
-    /** StaticGram: NotificationCenter ids of exteraGram's feedNeedReload / feedTabVisibleToggled (arbitrary ids are fine, observers live in a SparseArray). */
+    /** ZevoGram: NotificationCenter ids of exteraGram's feedNeedReload / feedTabVisibleToggled (arbitrary ids are fine, observers live in a SparseArray). */
     public static final int feedNeedReload = 0x7FEED001;
     private int badgeConfigGeneration = -1;
     public static final int feedTabVisibleToggled = 0x7FEED002;

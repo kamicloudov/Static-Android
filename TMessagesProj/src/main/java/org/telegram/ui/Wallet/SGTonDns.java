@@ -21,7 +21,7 @@ import java.util.HashSet;
 import java.util.Locale;
 
 /**
- * StaticGram: .ton domains of the StaticGram chain (server docs/ton-dns.md, tondns.*).
+ * ZevoGram: .ton domains of the ZevoGram chain (server docs/ton-dns.md, tondns.*).
  * Per account: the domains the user bought (getMyDomains), a batched in-memory cache of
  * address → primary domain (getDomainsForAddresses) for showing «justi.ton» in place of UQ…,
  * and name → address resolution (tondns.resolve) for sending to «name.ton».
@@ -33,7 +33,7 @@ public class SGTonDns {
     /** Media of a live domain: 1000×1000 card rendered by the server. */
     private static final String MEDIA_URL = "https://fragment.staticgram.top/api/nft/item/domain/%s/media.png?v=v3";
     private static final int MAX_BATCH = 200;
-    private static final long NEGATIVE_TTL_MS = 60 * 1000L; // StaticGram: a freshly set primary domain shows up within a minute
+    private static final long NEGATIVE_TTL_MS = 60 * 1000L; // ZevoGram: a freshly set primary domain shows up within a minute
 
     private static final SGTonDns[] instances = new SGTonDns[UserConfig.MAX_ACCOUNT_COUNT];
 

@@ -34,7 +34,7 @@ import java.util.HashSet;
 import java.util.List;
 
 /**
- * Plugin catalog home (exteraGram 13.1.1 catalog/ui/PluginRepositoriesActivity): the built-in StaticGram
+ * Plugin catalog home (exteraGram 13.1.1 catalog/ui/PluginRepositoriesActivity): the built-in ZevoGram
  * catalog under "Verified" (its channel repositories from sources.json, see PluginCatalogController) and the
  * index repositories the user added under "Your Repositories".
  * exteraGram's channel picker / channel link options are not ported (no channel repositories).

@@ -82,7 +82,7 @@ private:
     TLObject *getCurrentHandshakeRequest(bool media);
     ByteArray *getAuthKey(ConnectionType connectionType, bool perm, int64_t *authKeyId, int32_t allowPendingKey);
 
-    // StaticGram: MTProto is served on this single port only (443 is Caddy/HTTPS,
+    // ZevoGram: MTProto is served on this single port only (443 is Caddy/HTTPS,
     // 5222 is not ours). Every non-proxy address is dialed on SG_SERVER_PORT.
     static const int32_t SG_SERVER_PORT = 2398;
     const int32_t *defaultPorts = new int32_t[4] {-1, -1, -1, -1};
@@ -145,7 +145,7 @@ private:
     void beginHandshake(HandshakeType handshakeType, bool reconnect);
 
     bool exportingAuthorization = false;
-    // StaticGram: exponential backoff for failed auth.exportAuthorization /
+    // ZevoGram: exponential backoff for failed auth.exportAuthorization /
     // importAuthorization (1s, 2s, 4s ... capped at 5 min), so a server that keeps
     // rejecting the export (e.g. DC_ID_INVALID) is not hammered several times a second.
     int32_t exportAuthorizationFailCount = 0;

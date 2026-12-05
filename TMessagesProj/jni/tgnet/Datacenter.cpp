@@ -192,7 +192,7 @@ Datacenter::Datacenter(int32_t instance, NativeByteBuffer *data) {
         currentPortNumIpv6Download = 0;
         currentAddressNumIpv6Download = 0;
     }
-    // StaticGram migration: ports are no longer rotated (always SG_SERVER_PORT),
+    // ZevoGram migration: ports are no longer rotated (always SG_SERVER_PORT),
     // so a port index saved by older builds (443/5222 probing) is meaningless.
     // Reset it so the index counter starts clean. Address indexes are kept.
     currentPortNumIpv4 = 0;
@@ -346,7 +346,7 @@ int32_t Datacenter::getCurrentPort(uint32_t flags) {
         // MTProxy-style addresses keep the port they were configured with.
         return address->port;
     }
-    // StaticGram: whatever port the server or a stale config carries, a plain
+    // ZevoGram: whatever port the server or a stale config carries, a plain
     // address is always dialed on SG_SERVER_PORT.
     return SG_SERVER_PORT;
 }

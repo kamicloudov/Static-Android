@@ -24,7 +24,7 @@ final class GramWalletDns {
     }
 
     static int resolve(int account, String domain, Utilities.Callback<String> callback) {
-        // StaticGram: our own .ton domains resolve through tondns.resolve (docs/ton-dns.md)
+        // ZevoGram: our own .ton domains resolve through tondns.resolve (docs/ton-dns.md)
         final String sgName = SGTonDns.looksLikeDomain(domain) ? SGTonDns.normalize(domain) : null;
         if (sgName != null) {
             return SGTonDns.getInstance(account).resolve(sgName, (address, error) -> {

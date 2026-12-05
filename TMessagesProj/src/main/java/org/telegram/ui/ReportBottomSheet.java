@@ -352,7 +352,7 @@ public class ReportBottomSheet extends BottomSheet {
                     }
                 } else if (error != null) {
                     if (!sponsored && "MESSAGE_ID_REQUIRED".equals(error.text)) {
-                        // StaticGram: a peer (user/channel) report has no messages yet; the server asks to
+                        // ZevoGram: a peer (user/channel) report has no messages yet; the server asks to
                         // pick them. Open the selector only after this sheet is gone and never let a
                         // failure here take the app down.
                         final String title = optionText != null ? optionText.toString() : LocaleController.getString(R.string.Report2);
@@ -531,7 +531,7 @@ public class ReportBottomSheet extends BottomSheet {
                 View child = listView.getChildAt(i);
                 int position = listView.layoutManager.getPosition(child);
                 UItem uItem = listView.adapter.getItem(position);
-                // StaticGram: children being animated out may have no adapter item any more
+                // ZevoGram: children being animated out may have no adapter item any more
                 if (uItem != null && uItem.viewType == UniversalAdapter.VIEW_TYPE_SPACE) {
                     top = contentView.getPaddingTop() + child.getY();
                     break;

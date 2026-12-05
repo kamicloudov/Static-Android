@@ -28,7 +28,7 @@ import androidx.core.widget.TextViewOnReceiveContentListener;
  * exteraGram: an EditText that routes keyboard content, paste and drag & drop through
  * {@link ViewCompat#setOnReceiveContentListener} on every API level (AppCompatEditText-like
  * backport for a plain EditText). Without a listener it behaves like a regular EditText.
- * StaticGram: inline math stays in EditTextBoldCursor.
+ * ZevoGram: inline math stays in EditTextBoldCursor.
  */
 @SuppressLint({"RestrictedApi", "AppCompatCustomView"})
 public abstract class ReceiveContentEditText extends EditText implements OnReceiveContentViewBehavior {

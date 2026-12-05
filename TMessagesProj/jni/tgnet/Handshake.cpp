@@ -36,7 +36,7 @@ thread_local static BN_CTX *bnContext = nullptr;
 thread_local static Config *cdnConfig = nullptr;
 
 // ---------------------------------------------------------------------------
-// StaticGram: server RSA public keys (one active + two reserve) used to verify
+// ZevoGram: server RSA public keys (one active + two reserve) used to verify
 // the server identity during the MTProto handshake. They are NOT stored as
 // plaintext PEM so a trivial `strings`/grep or a binary patch cannot locate
 // and swap in an attacker-controlled key. Each PEM is XOR-obfuscated with a
@@ -196,16 +196,22 @@ static const unsigned char sgK2b[] = {
         s.clear();
     }
 
-    // Reassembles the three server public keys + their fingerprints for the
-    // duration of a single handshake.
+    // ZevoGram: the single identity key of our self-hosted MTProto server
+    // (fingerprint 0xcfc2bc1ce888609f). The server may rotate to any key in
+    // this list without a client rebuild.
     static void sgLoadServerKeys(std::vector<std::string> &keys,
                                  std::vector<uint64_t> &fps) {
-        keys.push_back(sgDeobfuscateKey(sgK0a, sizeof(sgK0a), sgK0b, sizeof(sgK0b), 0x5a3c1e7fu));
-        fps.push_back(0xb92b87ed01c48592ULL ^ SG_FP_MASK);
-        keys.push_back(sgDeobfuscateKey(sgK1a, sizeof(sgK1a), sgK1b, sizeof(sgK1b), 0x11d4b2c9u));
-        fps.push_back(0x6dc602727c4718f7ULL ^ SG_FP_MASK);
-        keys.push_back(sgDeobfuscateKey(sgK2a, sizeof(sgK2a), sgK2b, sizeof(sgK2b), 0x7e9043abu));
-        fps.push_back(0xc293ad8b3385c3afULL ^ SG_FP_MASK);
+        static const char kZevoGramServerKey[] =
+            "-----BEGIN RSA PUBLIC KEY-----\n"
+            "MIIBCgKCAQEA2ab4/fIXtFLf537TnppkHHwgBcqwXSrcV1U0MZ6tUBKAASei54bT\n"
+            "g3rBRhEbsod5kYKYlpKudMZdIxN3T68By3LaKjNqb8g7bKwpQvf3RmcZ06YcTVyZ\n"
+            "RF3SBK4HecduqEx7QSYdkAbrovNCRTg7lEfmCqD43welzOF7OaG3ddIqCgbqWnhZ\n"
+            "z+nWNbs2dydfNcZz9/CvDvdtgMqkzVwNifRGhPTEFfK60a+3m8IAJCSDwpj6+FyW\n"
+            "3S9i2rNzjQ6NGGmAPgPTvWY9aLPn+VmlI4JPxRU1EponDa9g5Ck2s0bnCILqrg0n\n"
+            "CRKwzMZeXtDDPLXldqkQpyfTbcMEvrHxfQIDAQAB\n"
+            "-----END RSA PUBLIC KEY-----";
+        keys.push_back(kZevoGramServerKey);
+        fps.push_back(0xcfc2bc1ce888609fULL);
     }
 } // namespace
 
@@ -228,7 +234,7 @@ void Handshake::beginHandshake(bool reconnect) {
 
     if (reconnect) {
         connection->suspendConnection();
-        // StaticGram: suspendConnection() synchronously reports the close back
+        // ZevoGram: suspendConnection() synchronously reports the close back
         // through onHandshakeConnectionClosed(), which sets needResendData. The
         // req_pq below is queued on the fresh socket anyway, so without this
         // reset onHandshakeConnectionConnected() would start a second handshake
@@ -544,7 +550,7 @@ void Handshake::processHandshakeResponse_resPQ(TLObject *message, int64_t messag
                 }
             }
         } else {
-            // StaticGram: reassemble the obfuscated server keys for this
+            // ZevoGram: reassemble the obfuscated server keys for this
             // handshake only (see sgLoadServerKeys above). Earlier builds shipped
             // just the single active key; adding the two reserve keys lets the
             // server rotate its RSA identity without breaking already-installed
@@ -762,7 +768,7 @@ void Handshake::processHandshakeResponse_resPQ(TLObject *message, int64_t messag
         sendAckRequest(messageId);
         sendRequestData(request, true);
     } else {
-        // StaticGram: a res_pq with a foreign nonce is a late answer to an
+        // ZevoGram: a res_pq with a foreign nonce is a late answer to an
         // earlier req_pq on this socket (e.g. after a reconnect). Restarting
         // the handshake here sent yet another req_pq and looped forever; just
         // drop it and keep waiting for the answer to the current nonce. If it

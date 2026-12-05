@@ -622,7 +622,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private final static int delete_group = 45;
     private final static int enable_no_forwards = 46;
     private final static int disable_no_forwards = 47;
-    private final static int sg_cards = 48; // StaticGram: own wallet cards screen
+    private final static int sg_cards = 48; // ZevoGram: own wallet cards screen
     private final static int add_to_folder = 99; // exteraGram
     private final static int send_money = 948; // upstream TON wallet action (moved off 48, used by sg_cards)
 
@@ -743,7 +743,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int blockedUsersRow;
     private int membersSectionRow;
     private boolean hasMusic;
-    // StaticGram wallet cards: balance pill next to the music pill (Telegram 13.1.1 ProfileBalanceView)
+    // ZevoGram wallet cards: balance pill next to the music pill (Telegram 13.1.1 ProfileBalanceView)
     private boolean hasBalance;
     // exteraGram: now playing card (profile music as a card, iTunes cover)
     private com.exteragram.messenger.nowplaying.ui.components.NowPlayingCardData nowPlayingCardData;
@@ -948,7 +948,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         ProfileGalleryView avatarsViewPager;
         public boolean hasStories;
         private float progressToInsets = 1f;
-        /** StaticGram: the user whose avatar frame is drawn while no story ring is shown (0 = none). */
+        /** ZevoGram: the user whose avatar frame is drawn while no story ring is shown (0 = none). */
         public long frameDialogId;
 
         public void setAvatarsViewPager(ProfileGalleryView avatarsViewPager) {
@@ -1105,7 +1105,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             ImageReceiver imageReceiver = animatedEmojiDrawable != null ? animatedEmojiDrawable.getImageReceiver() : this.imageReceiver;
 
             int r = /*isMetaballWorking && !hasStories ? roundRadiusCollapse : */roundRadiusExpand;
-            // StaticGram: the avatar clip is saved apart so the frame can be drawn outside it
+            // ZevoGram: the avatar clip is saved apart so the frame can be drawn outside it
             final int frameClipSave = canvas.save();
             if (r > 0) {
                 clipPath.rewind();
@@ -1182,7 +1182,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
 
         /**
-         * StaticGram avatar frame. Drawn by the parent container (after this view), because this view
+         * ZevoGram avatar frame. Drawn by the parent container (after this view), because this view
          * has a hardware layer of its own bounds that would clip the frame to a square.
          */
         public int frameBackdropColor;
@@ -1202,7 +1202,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             float frameAlpha = alpha * (1f - progressToExpand) * (1f - (drawForeground ? foregroundAlpha : 0f));
             if (frameAlpha > 0.01f) {
                 canvas.save();
-                // StaticGram: map exactly like the view itself (left/top + its matrix: translation, scale
+                // ZevoGram: map exactly like the view itself (left/top + its matrix: translation, scale
                 // around its pivot). translate(getX)+scale(0,0) ignored the pivot, so while the header
                 // animated the frame briefly drifted off the avatar.
                 canvas.translate(getLeft(), getTop());
@@ -1212,7 +1212,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 // frame drawn before the avatar redraws (e.g. right after the photo changed) is not stale
                 receiver.setImageCoords(0, 0, getMeasuredWidth(), getMeasuredHeight());
                 if (frameBackdropColor != 0) {
-                    // StaticGram: over a profile banner the frame (dark nebula/metal tones) melted into the
+                    // ZevoGram: over a profile banner the frame (dark nebula/metal tones) melted into the
                     // picture; a soft disc of the header colour behind it gives it the same backing as without one
                     final float cx = getMeasuredWidth() / 2f, cy = getMeasuredHeight() / 2f;
                     final float r = Math.min(cx, cy), outer = r * 1.42f;
@@ -1302,7 +1302,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-    // StaticGram profile banner (ProfileBanners): a badge holder's picture or silent looping video
+    // ZevoGram profile banner (ProfileBanners): a badge holder's picture or silent looping video
     // drawn behind the header, center-cropped, with a scrim that keeps the name and buttons readable.
     private String sgBannerId;
     private boolean sgBannerVideo;
@@ -2349,7 +2349,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             getNotificationCenter().addWeakObserver(this, NotificationCenter.botInfoDidLoad);
             getNotificationCenter().addWeakObserver(this, NotificationCenter.userInfoDidLoad);
             getNotificationCenter().addWeakObserver(this, NotificationCenter.sgCardsUpdated);
-            if (!user.bot) org.telegram.ui.Wallet.SGCardsController.getInstance(currentAccount).load(userId, true, null); // StaticGram: opening a profile always refreshes its cards (the 30 s cache showed stale ones)
+            if (!user.bot) org.telegram.ui.Wallet.SGCardsController.getInstance(currentAccount).load(userId, true, null); // ZevoGram: opening a profile always refreshes its cards (the 30 s cache showed stale ones)
             getNotificationCenter().addWeakObserver(this, NotificationCenter.privacyRulesUpdated);
             NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.reloadInterface);
 
@@ -3007,7 +3007,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 } else if (id == gift_premium) {
                     onGiftPermiumClicked();
                 } else if (id == send_money) {
-                    // StaticGram: off-chain «Деньги» send, not the self-custody wallet screen
+                    // ZevoGram: off-chain «Деньги» send, not the self-custody wallet screen
                     org.telegram.ui.Wallet.SGCards.sendGram(ProfileActivity.this, getMessagesController().getUser(userId), null, null);
                 } else if (id == channel_stories) {
                     Bundle args = new Bundle();
@@ -4367,7 +4367,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             @Override
             public boolean dispatchTouchEvent(MotionEvent e) {
                 if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
-                    // StaticGram: a drag that starts on the personal channel plate scrolls the list,
+                    // ZevoGram: a drag that starts on the personal channel plate scrolls the list,
                     // it must not pull down and open the avatar.
                     final View child = findChildViewUnder(e.getX(), e.getY());
                     touchStartedOnChannelCell = child instanceof ProfileChannelCell;
@@ -5274,7 +5274,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     return true;
                 } else {
                     if (editRow(view, position)) return true;
-                    return processOnClickOrPress(position, view, view.getWidth() / 2f, (int) (view.getHeight() * .75f), position == usernameRow); // StaticGram: long-press copies NFT usernames too
+                    return processOnClickOrPress(position, view, view.getWidth() / 2f, (int) (view.getHeight() * .75f), position == usernameRow); // ZevoGram: long-press copies NFT usernames too
                 }
             }
         });
@@ -5643,7 +5643,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         avatarImage.setPivotX(0);
         avatarImage.setPivotY(0);
         avatarContainer.addView(avatarImage, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
-        // StaticGram: the avatar frame is drawn outside the avatar bounds
+        // ZevoGram: the avatar frame is drawn outside the avatar bounds
         avatarContainer.setClipChildren(false);
         avatarGooey.setClipChildren(false);
         avatarContainer2.setClipChildren(false);
@@ -5730,7 +5730,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         communityItem.setScaleType(ImageView.ScaleType.CENTER);
         communityItem.setAlpha(0f);
         communityItem.setImageDrawable(communityArrowDrawable = new CommunityArrowDrawable().withCircle());
-        // StaticGram: hidden until updateCommunityArrowItem() finds a linked community; otherwise the open
+        // ZevoGram: hidden until updateCommunityArrowItem() finds a linked community; otherwise the open
         // transition (alpha 1) left a stray chevron badge on the avatar when not opened from a chat
         communityItem.setVisibility(View.GONE);
         frameLayout.addView(communityItem, LayoutHelper.createFrame(16, 16, Gravity.TOP | Gravity.LEFT));
@@ -5928,7 +5928,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 } else if (chatInfo != null && chatInfo.stories != null && !chatInfo.stories.stories.isEmpty()) {
                     getOrCreateStoryViewer().open(context, chatInfo.stories, provider);
                 } else if (!expandAvatar()) {
-                    // StaticGram (bug 92): the stories layer covers the avatar and takes every tap; when the
+                    // ZevoGram (bug 92): the stories layer covers the avatar and takes every tap; when the
                     // avatar cannot expand in place (big photo not decoded yet) open it in the viewer instead
                     // of swallowing the tap.
                     openAvatar(true);
@@ -6047,7 +6047,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 if (dy != 0) {
                     dismissRowOptions();
-                    // StaticGram (bug 94): the status picker is anchored to where the
+                    // ZevoGram (bug 94): the status picker is anchored to where the
                     // name was when it was tapped; scrolling the profile away left
                     // the picker and a scrim copy of the status floating over the
                     // collapsed header. Close it as soon as the profile moves.
@@ -7366,7 +7366,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         TLRPC.Photo carouselPhoto = avatarsViewPager != null ? avatarsViewPager.getPhoto(carouselPosition) : null;
         if (userId != 0) {
             TLRPC.User user = getMessagesController().getUser(userId);
-            // StaticGram (bug 92): an account that only has a public (fallback) photo shows it in its
+            // ZevoGram (bug 92): an account that only has a public (fallback) photo shows it in its
             // own profile but has no user.photo, so the viewer never opened. Open the public photo.
             if ((user == null || user.photo == null || user.photo.photo_big == null) && userInfo != null && userInfo.fallback_photo instanceof TLRPC.TL_photo) {
                 final TLRPC.Photo fallback = userInfo.fallback_photo;
@@ -7938,7 +7938,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 if (editRow(view, position)) return true;
 
-                // StaticGram: a collectible (NFT) username used to open only the Fragment
+                // ZevoGram: a collectible (NFT) username used to open only the Fragment
                 // info sheet on tap AND long-press, so it could never be copied (and on a
                 // getCollectibleInfo error nothing happened at all). Now tap copies like a
                 // normal username; long-press shows Copy / Copy link / collectible info.
@@ -7984,7 +7984,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (res instanceof TL_fragment.TL_collectibleInfo) {
                         FragmentUsernameBottomSheet.open(getContext(), FragmentUsernameBottomSheet.TYPE_PHONE, phone, user, (TL_fragment.TL_collectibleInfo) res, getResourceProvider());
                     } else {
-                        // StaticGram: not a collectible on the server (e.g. COLLECTIBLE_NOT_FOUND) -> regular phone options
+                        // ZevoGram: not a collectible on the server (e.g. COLLECTIBLE_NOT_FOUND) -> regular phone options
                         if (getParentActivity() == null || isFinishing() || view == null || !view.isAttachedToWindow()) return;
                         if (editRow(view, position)) return;
                         showPhoneOptions(view, position, user);
@@ -8000,7 +8000,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (position == bioRow && (userInfo == null || TextUtils.isEmpty(userInfo.about))) {
                 return false;
             }
-            // StaticGram: a collapsed long bio expands on tap ("more") before the own-profile
+            // ZevoGram: a collapsed long bio expands on tap ("more") before the own-profile
             // edit/copy menu; otherwise "more" never worked in your own profile. Long press
             // opens editRow before reaching here.
             if (view instanceof AboutLinkCell && ((AboutLinkCell) view).onClick()) {
@@ -8667,7 +8667,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private boolean touchStartedOnChannelCell;
 
-    // StaticGram: the row menus draw a copy of the tapped row (scrim) at the position it had when
+    // ZevoGram: the row menus draw a copy of the tapped row (scrim) at the position it had when
     // the menu opened. If the list keeps moving (fling, or a second finger still dragging), that copy
     // stayed behind as a "clone" over the profile (and over the birthday effect). Stop the list
     // before showing, and close the menu as soon as the list scrolls.
@@ -8752,7 +8752,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         o.show();
     }
 
-    // StaticGram: sheets opened from this profile (gift card) are plain windows; if the profile was
+    // ZevoGram: sheets opened from this profile (gift card) are plain windows; if the profile was
     // closed right after the tap they stayed over the previous screen. Track and close them with it.
     private final ArrayList<java.lang.ref.WeakReference<Dialog>> ownedSheets = new ArrayList<>();
 
@@ -8797,7 +8797,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-    // StaticGram: expanding a long bio ("more") with the list at its top could leave the header
+    // ZevoGram: expanding a long bio ("more") with the list at its top could leave the header
     // stretched past its normal height, so the small avatar was drawn upscaled (pixelated) until
     // the list was moved. Snap the header back once the bio resize animation ends.
     private void fixHeaderAfterBioResize() {
@@ -10203,7 +10203,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         } else if (id == NotificationCenter.memberTagColorsUpdated) {
             final long chatId = (long) args[0];
             if (currentChat == null || currentChat.id != chatId) return;
-            // StaticGram: rebind, the tag color is applied in onBind (updateVisibleRows left the old color)
+            // ZevoGram: rebind, the tag color is applied in onBind (updateVisibleRows left the old color)
             if (listView != null && listView.getAdapter() != null) {
                 listView.getAdapter().notifyDataSetChanged();
             }
@@ -10569,7 +10569,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
             return false;
         }
-        // StaticGram: Back ends the gift "Reorder" mode (saves the order, like the Save button)
+        // ZevoGram: Back ends the gift "Reorder" mode (saves the order, like the Save button)
         // instead of closing the profile in the middle of it.
         if (sharedMediaLayout != null && sharedMediaLayout.giftsContainer != null && sharedMediaLayout.giftsContainer.isReordering()) {
             sharedMediaLayout.giftsContainer.resetReordering();
@@ -10625,7 +10625,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         super.onTransitionAnimationStart(isOpen, backward);
         isFragmentOpened = isOpen;
         if (!isOpen && backward) {
-            // StaticGram: the profile is being closed
+            // ZevoGram: the profile is being closed
             dismissRowOptions();
             dismissOwnedSheets();
             dismissCurrentDialog();
@@ -10732,7 +10732,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private boolean sgFadeLongName;
 
-    // StaticGram: true when the previous screen is a chat whose header title is cut off
+    // ZevoGram: true when the previous screen is a chat whose header title is cut off
     private boolean sgNameTruncatedInChatHeader() {
         try {
             if (parentLayout == null || parentLayout.getFragmentStack().size() < 2) {
@@ -12122,7 +12122,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     }
 
     /**
-     * StaticGram badge order: name [emoji status / premium star] [badge] [verified / scam / mute].
+     * ZevoGram badge order: name [emoji status / premium star] [badge] [verified / scam / mute].
      * The caller has just filled rightDrawable (status / star) and rightDrawable2 (verified, scam or mute);
      * with a badge the second-slot icon moves to the third slot and the badge takes the second one, so nothing
      * is dropped and the premium star stays. Without a badge the third slot is cleared (stock layout).
@@ -12453,7 +12453,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     nameTextView.setRightDrawable2(null);
                     nameTextViewRightDrawable2ContentDescription = null;
                 }
-                // StaticGram: a deleted account never shows an emoji status / premium star, even if a
+                // ZevoGram: a deleted account never shows an emoji status / premium star, even if a
                 // stale user object (e.g. loaded through a gift owner widget) still carries one
                 final boolean sgDeleted = UserObject.isDeleted(user);
                 if (user != null && !sgDeleted && !MessagesController.isSupportUser(user) && DialogObject.getEmojiStatusDocumentId(user.emoji_status) != 0) {
@@ -13101,7 +13101,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     otherItem.addSubItem(delete_contact, R.drawable.msg_delete, LocaleController.getString(R.string.DeleteContact));
                 }
                 if (!UserObject.isDeleted(user) && !isBot && currentEncryptedChat == null && !userBlocked && userId != 333000 && userId != 777000 && userId != 42777) {
-                    // StaticGram: no "Send a gift" when the user accepts no gifts at all (privacy "Nobody")
+                    // ZevoGram: no "Send a gift" when the user accepts no gifts at all (privacy "Nobody")
                     if (!BuildVars.IS_BILLING_UNAVAILABLE && !user.self && !user.bot && !MessagesController.isSupportUser(user) && !getMessagesController().premiumPurchaseBlocked() && !UserObject.areGiftsDisabled(userInfo)) {
                         StarsController.getInstance(currentAccount).loadStarGifts();
                         otherItem.addSubItem(gift_premium, R.drawable.msg_gift_premium, LocaleController.getString(R.string.ProfileSendAGift));
@@ -14455,7 +14455,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             text = LocaleController.getString(R.string.PhoneHidden);
                             phoneNumber = null;
                         }
-                        isFragmentPhoneNumber = phoneNumber != null && phoneNumber.matches("888\\d{1,12}"); // StaticGram: short +888 numbers too
+                        isFragmentPhoneNumber = phoneNumber != null && phoneNumber.matches("888\\d{1,12}"); // ZevoGram: short +888 numbers too
                         detailCell.setTextAndValue(text, LocaleController.getString(isFragmentPhoneNumber ? R.string.AnonymousNumber : R.string.PhoneMobile), false);
                     } else if (position == idDcRow) { // exteraGram: showIdAndDc
                         long shownId = 0;
@@ -15203,7 +15203,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (span != null) return span;
 
             final String usernameRaw = usernameObj.username;
-            // StaticGram: collectible (NFT) usernames are copied on tap like the others;
+            // ZevoGram: collectible (NFT) usernames are copied on tap like the others;
             // the Fragment info sheet moved to the long-press menu.
             span = new UsernameLinkSpan() {
                 @Override
@@ -16430,7 +16430,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         BulletinFactory.of(this).createCopyBulletin(getString(R.string.UsernameCopied), resourcesProvider).show();
     }
 
-    // StaticGram: long-press menu for a username (main or "also"), collectible ones included.
+    // ZevoGram: long-press menu for a username (main or "also"), collectible ones included.
     private ItemOptions usernameOptions;
 
     private void showUsernameOptions(View anchor, String username, TLRPC.TL_username usernameObj) {
@@ -17266,7 +17266,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     }
 
     // exteraGram: now playing card. Profile music (saved_music) as a card with an iTunes cover; the live
-    // Last.fm/stats.fm track of exteraGram (api.exteragram.app) is off on StaticGram.
+    // Last.fm/stats.fm track of exteraGram (api.exteragram.app) is off on ZevoGram.
     private void checkNowPlaying(boolean force) {
         if ((userId == getUserConfig().getClientUserId() && !myProfile) || userId == 0) {
             return;
@@ -17499,7 +17499,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             itemOptions.add(R.drawable.msg_edit, getString(R.string.ProfileUsernameEdit), () -> {
                 presentFragment(new ChangeUsernameActivity());
             });
-            // StaticGram: own collectible username shows its price like on other profiles
+            // ZevoGram: own collectible username shows its price like on other profiles
             final String ownUsername = UserObject.getPublicUsername(user);
             final TLRPC.TL_username ownUsernameObj = ownUsername == null ? null : DialogObject.findUsername(ownUsername, user);
             if (ownUsernameObj != null && !ownUsernameObj.editable) {
@@ -17932,7 +17932,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             linearLayout.addView(button, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, 16, 10, 16, 8));
         }
         b.setCustomView(linearLayout);
-        // StaticGram: shown through the fragment so it is not opened after the profile was left and is
+        // ZevoGram: shown through the fragment so it is not opened after the profile was left and is
         // dismissed together with it (b.show() left the sheet over the previous screen).
         if (isFinishing() || getParentActivity() == null) {
             return;

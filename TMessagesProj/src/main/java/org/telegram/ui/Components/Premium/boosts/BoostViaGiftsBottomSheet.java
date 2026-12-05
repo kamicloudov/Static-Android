@@ -114,7 +114,7 @@ public class BoostViaGiftsBottomSheet extends BottomSheetWithRecyclerListView im
         updateTitle();
         ((ViewGroup.MarginLayoutParams) actionBar.getLayoutParams()).leftMargin = 0;
         ((ViewGroup.MarginLayoutParams) actionBar.getLayoutParams()).rightMargin = 0;
-        // StaticGram: gramsrv supports only Stars giveaways, so the Premium option is hidden and
+        // ZevoGram: gramsrv supports only Stars giveaways, so the Premium option is hidden and
         // Stars is the default (a prepaid Premium giveaway still opens as Premium).
         if (prepaidGiveaway == null || prepaidGiveaway instanceof TL_stories.TL_prepaidStarsGiveaway) {
             selectedBoostType = BoostTypeCell.TYPE_STARS;

@@ -110,7 +110,7 @@ public class PlayerSettingsSheet extends BottomSheetWithRecyclerListView {
             return;
         }
         if (isDismissed() || this.recyclerListView == null || this.adapter == null) {
-            // StaticGram: the sheet is closing/closed - only remember the palette, do not rebuild the list.
+            // ZevoGram: the sheet is closing/closed - only remember the palette, do not rebuild the list.
             this.colors.current = resourcesProvider;
             return;
         }

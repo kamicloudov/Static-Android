@@ -40,7 +40,7 @@ import org.telegram.ui.Components.spoilers.SpoilersTextView;
 
 public class TextDetailCell extends FrameLayout implements Theme.Colorable {
 
-    // StaticGram: a span that wants its own long-press action instead of onClick.
+    // ZevoGram: a span that wants its own long-press action instead of onClick.
     public interface LongPressableSpan {
         void onLongPress(View view);
     }
@@ -79,7 +79,7 @@ public class TextDetailCell extends FrameLayout implements Theme.Colorable {
                 try {
                     performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
                 } catch (Exception ignore) {};
-                if (span instanceof LongPressableSpan) ((LongPressableSpan) span).onLongPress(textView); else // StaticGram
+                if (span instanceof LongPressableSpan) ((LongPressableSpan) span).onLongPress(textView); else // ZevoGram
                 span.onClick(textView);
             }
         });
@@ -112,7 +112,7 @@ public class TextDetailCell extends FrameLayout implements Theme.Colorable {
                 try {
                     performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
                 } catch (Exception ignore) {};
-                if (span instanceof LongPressableSpan) ((LongPressableSpan) span).onLongPress(valueTextView); else // StaticGram
+                if (span instanceof LongPressableSpan) ((LongPressableSpan) span).onLongPress(valueTextView); else // ZevoGram
                 span.onClick(valueTextView);
             }
         });
@@ -148,7 +148,7 @@ public class TextDetailCell extends FrameLayout implements Theme.Colorable {
                 try {
                     performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
                 } catch (Exception ignore) {};
-                if (span instanceof LongPressableSpan) ((LongPressableSpan) span).onLongPress(valueTextView); else // StaticGram
+                if (span instanceof LongPressableSpan) ((LongPressableSpan) span).onLongPress(valueTextView); else // ZevoGram
                 span.onClick(valueTextView);
             }
         });

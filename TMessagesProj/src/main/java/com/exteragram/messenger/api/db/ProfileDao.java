@@ -9,7 +9,7 @@ import java.util.List;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;
 
-/** exteraGram 12.10.6 profiles DAO (Room in exteraGram, plain SQLite in StaticGram; results are returned directly). */
+/** exteraGram 12.10.6 profiles DAO (Room in exteraGram, plain SQLite in ZevoGram; results are returned directly). */
 public interface ProfileDao {
 
     Object deleteProfiles(List<Long> ids, Continuation<? super Integer> continuation);

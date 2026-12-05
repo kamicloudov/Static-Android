@@ -442,7 +442,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
                 AccountFrozenAlert.show(currentAccount);
                 return;
             }
-            // StaticGram: "Buy" + "Gift" (or spam taps) opened several sheets at once
+            // ZevoGram: "Buy" + "Gift" (or spam taps) opened several sheets at once
             if (!org.telegram.ui.Components.SheetOpenGuard.tryOpen()) return;
             final StarsOptionsSheet sheet = new StarsOptionsSheet(context, resourceProvider);
             sheet.show();
@@ -908,7 +908,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
             presentFragment(new ChannelAffiliateProgramsFragment(getUserConfig().getClientUserId()));
         } else if (item.instanceOf(StarTierView.Factory.class)) {
             if (item.object instanceof TL_stars.TL_starsTopupOption) {
-                // StaticGram: spam taps on a tier opened several payment forms
+                // ZevoGram: spam taps on a tier opened several payment forms
                 if (!org.telegram.ui.Components.SheetOpenGuard.tryOpen()) return;
                 StarsController.getInstance(currentAccount).buy(getParentActivity(), (TL_stars.TL_starsTopupOption) item.object, (success, error) -> {
                     if (getContext() == null) return;
@@ -1101,7 +1101,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
 
         @Override
         protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-            // StaticGram: the balance never takes more than half of the bar, so the title on the left keeps priority
+            // ZevoGram: the balance never takes more than half of the bar, so the title on the left keeps priority
             final int max = (int) (AndroidUtilities.displaySize.x * 0.5f);
             if (MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.UNSPECIFIED || MeasureSpec.getSize(widthMeasureSpec) > max) {
                 widthMeasureSpec = MeasureSpec.makeMeasureSpec(max, MeasureSpec.AT_MOST);
@@ -2337,7 +2337,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         return openConfirmPurchaseSheet(context, resourcesProvider, currentAccount, messageObject, userId, purchase, stars, false, photo, subscription_period, whenConfirmed, whenDismissed);
     }
 
-    // StaticGram: GRAM (TON) helpers for bot invoices paid from the GRAM balance.
+    // ZevoGram: GRAM (TON) helpers for bot invoices paid from the GRAM balance.
     public static boolean isRussianUi() {
         try {
             final java.util.Locale locale = LocaleController.getInstance().getCurrentLocale();
@@ -2347,7 +2347,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         }
     }
 
-    // StaticGram: ton == true -> amount is in nanotons (GRAM / TON), shown as "1.5 GRAM" with the GRAM icon.
+    // ZevoGram: ton == true -> amount is in nanotons (GRAM / TON), shown as "1.5 GRAM" with the GRAM icon.
     public static BottomSheet openConfirmPurchaseSheet(
         Context context,
         Theme.ResourcesProvider resourcesProvider,
@@ -2812,7 +2812,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
                     chatActivity.getChatActivityEnterView().closeKeyboard();
                 }
             }
-            // StaticGram: the sheet is often shown from a posted callback after the activity it was
+            // ZevoGram: the sheet is often shown from a posted callback after the activity it was
             // built for is gone (BadTokenException: token null is not valid) — skip instead of crashing.
             final android.app.Activity owner = AndroidUtilities.findActivity(getContext());
             if (owner != null && (owner.isFinishing() || owner.isDestroyed())) {
@@ -3015,7 +3015,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
                     chatActivity.getChatActivityEnterView().closeKeyboard();
                 }
             }
-            // StaticGram: the sheet is often shown from a posted callback after the activity it was
+            // ZevoGram: the sheet is often shown from a posted callback after the activity it was
             // built for is gone (BadTokenException: token null is not valid) — skip instead of crashing.
             final android.app.Activity owner = AndroidUtilities.findActivity(getContext());
             if (owner != null && (owner.isFinishing() || owner.isDestroyed())) {
@@ -3875,7 +3875,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         }
         if (t.gift) {
             if (t.sent_by == null && t.amount != null && t.amount.amount < 0) {
-                // StaticGram: outgoing Stars transfer/gift without sent_by is ours, not "a gift to you"
+                // ZevoGram: outgoing Stars transfer/gift without sent_by is ours, not "a gift to you"
                 return getString(R.string.StarsGiftSent);
             }
             if (t.sent_by != null) {
@@ -3965,7 +3965,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         t.peer = new TL_stars.TL_starsTransactionPeer();
         t.peer.peer = action.peer;
         t.date = date;
-        // StaticGram: GRAM (TON) refunds carry nanotons, not stars
+        // ZevoGram: GRAM (TON) refunds carry nanotons, not stars
         if ("TON".equalsIgnoreCase(action.currency)) {
             t.amount = new TL_stars.TL_starsTonAmount();
             t.amount.amount = action.total_amount;
@@ -3985,7 +3985,7 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
         t.peer = new TL_stars.TL_starsTransactionPeer();
         t.peer.peer = MessagesController.getInstance(currentAccount).getPeer(receipt.bot_id);
         t.date = receipt.date;
-        // StaticGram: receipts paid with GRAM (TON) carry nanotons, not stars
+        // ZevoGram: receipts paid with GRAM (TON) carry nanotons, not stars
         if ("TON".equalsIgnoreCase(receipt.currency)) {
             t.amount = new TL_stars.TL_starsTonAmount();
             t.amount.amount = -receipt.total_amount;

@@ -31,7 +31,7 @@ import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.Premium.boosts.UserSelectorBottomSheet;
 
 /**
- * StaticGram: a collectible username / number held by the chain wallet, laid out as Telegram
+ * ZevoGram: a collectible username / number held by the chain wallet, laid out as Telegram
  * 13.1's wallet collectible sheet (SGCollectibleSheetUi): the server's 1000×1000 card, the name
  * with its kind chip, the «Передать» (to a user only: external addresses are refused for
  * usernames and numbers) · «Эксплорер» · «Ещё» tiles and the Владелец / Коллекция / Адрес table.

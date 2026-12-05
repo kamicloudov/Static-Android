@@ -1073,9 +1073,9 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
     }
 
     /**
-     * exteraGram: title with a badge. StaticGram order: name [emoji status / premium star] [badge]
+     * exteraGram: title with a badge. ZevoGram order: name [emoji status / premium star] [badge]
      * [verified / scam / mute] - the badge is the second right drawable and the verified check, scam / fake
-     * mark or mute icon the third one, so nothing is dropped. Without a badge the original StaticGram
+     * mark or mute icon the third one, so nothing is dropped. Without a badge the original ZevoGram
      * behaviour is used.
      */
     public void setTitle(CharSequence value, boolean scam, boolean fake, boolean verified, boolean premium, com.exteragram.messenger.api.dto.BadgeDTO badge, TLRPC.EmojiStatus emojiStatus, boolean animated) {

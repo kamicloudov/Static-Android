@@ -384,7 +384,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
 
             @Override
             public boolean onInterceptTouchEvent(MotionEvent ev) {
-                if (ev.getAction() == MotionEvent.ACTION_DOWN && scrollOffsetY != 0 && (isProfilePlaylist ? actionBar.getTag() == null : actionBar.getAlpha() == 0.0f)) { // StaticGram: the profile playlist slides its action bar instead of fading it, so its alpha stays 1
+                if (ev.getAction() == MotionEvent.ACTION_DOWN && scrollOffsetY != 0 && (isProfilePlaylist ? actionBar.getTag() == null : actionBar.getAlpha() == 0.0f)) { // ZevoGram: the profile playlist slides its action bar instead of fading it, so its alpha stays 1
                     boolean dismiss;
                     if (listAdapter.getItemCount() > 0) {
                         dismiss = ev.getY() < scrollOffsetY + dp(12);
@@ -2871,7 +2871,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
             o.dismiss();
             onSubItemClick(7);
         });
-        if (messageObject.isMusic()) { // StaticGram: way back to the cover-colored player
+        if (messageObject.isMusic()) { // ZevoGram: way back to the cover-colored player
             o.addGap();
             o.add(R.drawable.msg_media, getString(R.string.SgMusicNewPlayer), () -> {
                 o.dismiss();

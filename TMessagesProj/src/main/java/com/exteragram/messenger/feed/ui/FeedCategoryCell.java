@@ -30,7 +30,7 @@ import java.util.Objects;
 
 /**
  * exteraGram 13.1.1: a feed category row in feed settings: emoji icon, title, eye button (show / hide the tab)
- * and a reorder handle. StaticGram: our TextCell has no "icon + value drawable" mode, so the reorder handle
+ * and a reorder handle. ZevoGram: our TextCell has no "icon + value drawable" mode, so the reorder handle
  * is a separate view laid out by this cell.
  */
 @SuppressLint("ViewConstructor")

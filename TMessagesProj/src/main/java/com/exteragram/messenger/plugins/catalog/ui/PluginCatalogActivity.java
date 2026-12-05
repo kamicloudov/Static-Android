@@ -205,7 +205,7 @@ public final class PluginCatalogActivity extends BasePreferencesActivity impleme
         return false;
     }
 
-    // exteraGram hides "Most Viewed" for Git repositories (no views); a StaticGram index may send "downloads"
+    // exteraGram hides "Most Viewed" for Git repositories (no views); a ZevoGram index may send "downloads"
     private int getEffectiveSortOrder() {
         return sortOrder == SORT_POPULAR && !hasViews() ? SORT_UPDATED : sortOrder;
     }
@@ -706,7 +706,7 @@ public final class PluginCatalogActivity extends BasePreferencesActivity impleme
                 return;
             }
             // the regular install sheet: PluginGuard server check, local blocklist, static analysis,
-            // unknown-sources gate (only the built-in StaticGram catalog counts as a trusted source)
+            // unknown-sources gate (only the built-in ZevoGram catalog counts as a trusted source)
             PluginsController.getInstance().showInstallDialog(this, file.getAbsolutePath(), trusted);
         });
     }

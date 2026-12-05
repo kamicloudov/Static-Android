@@ -329,7 +329,7 @@ public class SharedConfig {
     public static int fontSize = 16;
     public static boolean fontSizeIsDefault;
     public static int bubbleRadius = 17;
-    // StaticGram: message bubble outline (on/off + color preset: 0 = theme key, 1 = accent, 2 = white)
+    // ZevoGram: message bubble outline (on/off + color preset: 0 = theme key, 1 = accent, 2 = white)
     public static boolean bubbleStrokeEnabled = true;
     public static int bubbleStrokeMode = 0;
     public static int ivFontSize = 16;
@@ -422,7 +422,7 @@ public class SharedConfig {
             if (version >= PROXY_SCHEMA_V3) {
                 builder.setType(ProxySettings.intToType(data.readInt32(false)));
             } else {
-                // StaticGram: 12.10.x builds stored a WEB proxy as an MTProxy with port 0
+                // ZevoGram: 12.10.x builds stored a WEB proxy as an MTProxy with port 0
                 builder.setType(TextUtils.isEmpty(secret) ? ProxySettings.Type.SOCKS5 : (port == 0 ? ProxySettings.Type.WEB : ProxySettings.Type.MTPROTO));
 
             }
@@ -601,7 +601,7 @@ public class SharedConfig {
                     if (updateVersionString == null) {
                         updateVersionString = BuildVars.BUILD_VERSION_STRING;
                     }
-                    // StaticGram: help.appUpdate.id is the new build's versionCode. Upstream compared the
+                    // ZevoGram: help.appUpdate.id is the new build's versionCode. Upstream compared the
                     // version names as plain strings ("12.10.9" >= "12.10.15"), which dropped a pending
                     // (even mandatory) update on every cold start.
                     boolean stale;
@@ -840,7 +840,7 @@ public class SharedConfig {
         if (updateVersionString == null) {
             updateVersionString = BuildVars.BUILD_VERSION_STRING;
         }
-        // StaticGram: the server advertises the new build's versionCode in
+        // ZevoGram: the server advertises the new build's versionCode in
         // help.appUpdate.id. Prefer a numeric versionCode comparison (robust
         // against versionName formatting); fall back to the versionName check
         // only when the server leaves id == 0.

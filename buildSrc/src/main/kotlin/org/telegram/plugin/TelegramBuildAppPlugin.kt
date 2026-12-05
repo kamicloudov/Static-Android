@@ -26,10 +26,10 @@ class TelegramBuildAppPlugin : Plugin<Project> {
             ) {
                 stringsXml.from(
                     telegramModule.fileTree("src/main/res/values") {
-                        include("strings.xml", "strings_extera.xml") // StaticGram: extera strings are packed too
+                        include("strings.xml", "strings_extera.xml") // ZevoGram: extera strings are packed too
                     },
                     project.fileTree("src/main/res/values") {
-                        include("strings.xml", "strings_extera.xml") // StaticGram: extera strings are packed too
+                        include("strings.xml", "strings_extera.xml") // ZevoGram: extera strings are packed too
                     }
                 )
 

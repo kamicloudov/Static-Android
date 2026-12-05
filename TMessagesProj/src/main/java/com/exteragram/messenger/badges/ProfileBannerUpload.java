@@ -23,7 +23,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 /**
- * StaticGram profile banner upload: a picture from the gallery is re-encoded to a JPEG of at most
+ * ZevoGram profile banner upload: a picture from the gallery is re-encoded to a JPEG of at most
  * 1920 px width (and 5 MB), a video is checked against the limits (MP4, 15 s, 10 MB) and sent as
  * is; the file is uploaded as a document to the badge bot's peer (messages.uploadMedia, nothing is
  * sent to the chat) and set with {@link BadgesController#updateBanner}.

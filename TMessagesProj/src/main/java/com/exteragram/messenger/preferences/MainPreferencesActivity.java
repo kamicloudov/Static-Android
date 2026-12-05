@@ -93,7 +93,7 @@ public final class MainPreferencesActivity extends BasePreferencesActivity {
         FORUM,
         CROWDIN,
         WEBSITE,
-        BADGE; // StaticGram: «exteraStatic бейдж» (appended so the other ids keep their values)
+        BADGE; // ZevoGram: «exteraStatic бейдж» (appended so the other ids keep their values)
 
         public static java.util.List<PreferenceItem> getEntries() {
             return java.util.Arrays.asList(values());
@@ -128,21 +128,21 @@ public final class MainPreferencesActivity extends BasePreferencesActivity {
         if (headerSettingsCell == null) {
             headerSettingsCell = null;
         }
-        items.add(UItem.asCustomShadow(headerSettingsCell, 224 /* StaticGram: 52+96+16+title+28 */).setId(PreferenceItem.HEADER_CELL.getId()));
+        items.add(UItem.asCustomShadow(headerSettingsCell, 224 /* ZevoGram: 52+96+16+title+28 */).setId(PreferenceItem.HEADER_CELL.getId()));
         items.add(UItem.asHeader(LocaleController.getString(R.string.Categories)));
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.GENERAL_CATEGORY, (CharSequence) LocaleController.getString(R.string.General), R.drawable.msg_media, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "general", false, false, (Boolean) null, 1912, (Object) null));
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.APPEARANCE_CATEGORY, (CharSequence) LocaleController.getString(R.string.Appearance), R.drawable.msg_theme, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "appearance", false, false, (Boolean) null, 1912, (Object) null));
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.CHATS_CATEGORY, (CharSequence) LocaleController.getString(R.string.SearchAllChatsShort), R.drawable.msg_discussion, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "chats", false, false, (Boolean) null, 1912, (Object) null));
-        // StaticGram: the Plugins entry is always shown (exteraGram hides it on ABIs without the plugin SDK)
+        // ZevoGram: the Plugins entry is always shown (exteraGram hides it on ABIs without the plugin SDK)
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.PLUGINS_CATEGORY, (CharSequence) LocaleController.getString(R.string.Plugins), R.drawable.msg_plugins, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "plugins", false, false, (Boolean) null, 1912, (Object) null));
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.OTHER_CATEGORY, (CharSequence) LocaleController.getString(R.string.LocalOther), R.drawable.msg_fave, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "other", false, false, (Boolean) null, 1912, (Object) null));
-        // StaticGram: exteraStatic badge (preview, custom emoji/text, buy/upgrade)
+        // ZevoGram: exteraStatic badge (preview, custom emoji/text, buy/upgrade)
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.BADGE, (CharSequence) LocaleController.getString(R.string.ExteraBadge), R.drawable.ic_sg_badge, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "badge", false, false, (Boolean) null, 1912, (Object) null));
         items.add(UItem.asShadow());
         items.add(UItem.asHeader(LocaleController.getString(R.string.Links)));
-        items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.CHANNEL, (CharSequence) LocaleController.getString(R.string.ProfileChannel), R.drawable.msg_channel, (CharSequence) "StaticGram новости", (CharSequence) null, (Boolean) null, false, "channel", false, false, (Boolean) null, 1904, (Object) null));
+        items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.CHANNEL, (CharSequence) LocaleController.getString(R.string.ProfileChannel), R.drawable.msg_channel, (CharSequence) "ZevoGram новости", (CharSequence) null, (Boolean) null, false, "channel", false, false, (Boolean) null, 1904, (Object) null));
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.FORUM, (CharSequence) LocaleController.getString(R.string.SearchAllChatsShort), R.drawable.msg_groups, (CharSequence) "@staticgramchat", (CharSequence) null, (Boolean) null, false, "chat", false, false, (Boolean) null, 1904, (Object) null));
-        // StaticGram: exteraGram's Crowdin entry is hidden (no translation project of our own)
+        // ZevoGram: exteraGram's Crowdin entry is hidden (no translation project of our own)
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.WEBSITE, (CharSequence) LocaleController.getString(R.string.Website), R.drawable.msg_language, (CharSequence) "docs.staticgram.top", (CharSequence) null, Boolean.FALSE, false, "website", false, false, (Boolean) null, 1872, (Object) null));
         items.add(UItem.asShadow());
     }
@@ -180,14 +180,14 @@ public final class MainPreferencesActivity extends BasePreferencesActivity {
                 presentFragment(new OtherPreferencesActivity());
                 break;
             case 7:
-                { // StaticGram: our news channel on our own server (channel id 2); @staticgrams belongs to someone else here
+                { // ZevoGram: our news channel on our own server (channel id 2); @staticgrams belongs to someone else here
                     android.os.Bundle args = new android.os.Bundle();
                     args.putLong("chat_id", 2L);
                     presentFragment(new org.telegram.ui.ChatActivity(args));
                 }
                 break;
             case 8:
-                com.exteragram.messenger.utils.ExternalTelegram.open(getParentActivity(), "https://t.me/staticgramchat"); // StaticGram: our chat in Telegram
+                com.exteragram.messenger.utils.ExternalTelegram.open(getParentActivity(), "https://t.me/staticgramchat"); // ZevoGram: our chat in Telegram
                 break;
             case 9:
                 break;

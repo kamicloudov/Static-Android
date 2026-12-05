@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
 /**
- * StaticGram private overlay (server _schema/gramwallet.tl): the "Деньги" GRAM wallet.
+ * ZevoGram private overlay (server _schema/gramwallet.tl): the "Деньги" GRAM wallet.
  * Amounts are in nanoton (1 GRAM = 1e9).
  */
 public class TL_gramwallet {

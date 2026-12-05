@@ -221,7 +221,7 @@ public class LiteMode {
             return true;
         }
         if (flag == FLAG_LIQUID_GLASS && !isLiquidGlassSupported()) {
-            // StaticGram: same rule as the power-saving screen, so no screen can force liquid glass
+            // ZevoGram: same rule as the power-saving screen, so no screen can force liquid glass
             // where the switch is not offered (e.g. the call bar in "All topics")
             return false;
         }

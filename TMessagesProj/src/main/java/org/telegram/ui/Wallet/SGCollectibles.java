@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 
 /**
- * StaticGram: live refresh of everything that shows gifts / NFTs / domains after a chain action,
+ * ZevoGram: live refresh of everything that shows gifts / NFTs / domains after a chain action,
  * without re-entering the app. {@link #changed} reloads the profile gifts and the wallet NFTs and
  * posts {@link NotificationCenter#sgCollectiblesChanged}. Chain moves (mint to the wallet, return
  * to the profile, transfers) land asynchronously: {@link #watch} polls wallet.getNfts every 3 s for

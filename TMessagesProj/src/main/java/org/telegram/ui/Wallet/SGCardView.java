@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_sgcard;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.LayoutHelper;
 
-/** A StaticGram card: the 13.1.1 2D card face with the card's background gift and stickers. */
+/** A ZevoGram card: the 13.1.1 2D card face with the card's background gift and stickers. */
 @SuppressLint("ViewConstructor")
 public class SGCardView extends FrameLayout {
 

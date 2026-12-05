@@ -3,7 +3,7 @@ package org.telegram.messenger;
 import org.telegram.tgnet.tl.TL_stars;
 
 /**
- * StaticGram: the number shown after "#" for a collectible (unique) gift.
+ * ZevoGram: the number shown after "#" for a collectible (unique) gift.
  *
  * Operator-minted collectibles may carry a letter "number" ("#VIP", "#ЛЕВ").
  * StarGiftUnique.num is a TL int, so the server puts the label into the slug

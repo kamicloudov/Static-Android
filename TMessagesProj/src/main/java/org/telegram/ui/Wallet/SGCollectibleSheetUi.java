@@ -29,7 +29,7 @@ import org.telegram.ui.Components.TableView;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 /**
- * StaticGram: the skeleton of Telegram 13.1's wallet collectible sheet
+ * ZevoGram: the skeleton of Telegram 13.1's wallet collectible sheet
  * (WalletActivity.openCollectibleSheet), shared by usernames, numbers and .ton domains:
  * gray BottomSheet, the rounded image, the bold title, a row of subtitle chips, the white
  * action tiles (icon over a 12sp label), the rounded TableView and the «Готово» button.

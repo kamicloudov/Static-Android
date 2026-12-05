@@ -11,7 +11,7 @@ import org.telegram.tgnet.Vector;
 import java.util.ArrayList;
 
 /**
- * StaticGram private overlay (server _schema/sgcard.tl): profile wallet cards.
+ * ZevoGram private overlay (server _schema/sgcard.tl): profile wallet cards.
  * Kind 0 is the GRAM card (balance in nanoton), kind 1 the Stars card (balance in Stars).
  */
 public class TL_sgcard {

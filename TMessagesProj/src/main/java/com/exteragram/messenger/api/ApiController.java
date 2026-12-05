@@ -40,7 +40,7 @@ import kotlin.coroutines.EmptyCoroutineContext;
  * Same protocol as exteraGram: GET profiles (If-None-Match/ETag) for the first sync, then
  * GET profiles/updates?since=&lt;X-Sync-Timestamp&gt; deltas with deleted=true tombstones;
  * same throttling (profiles every 10 min, 5 min back-off after a failure).
- * StaticGram: the base URL is the app config key sg_badges_api_url; without it nothing is requested.
+ * ZevoGram: the base URL is the app config key sg_badges_api_url; without it nothing is requested.
  */
 public final class ApiController {
 

@@ -1,4 +1,4 @@
-# Port of Telegram Android 13.2.1 into StaticGram (exteraGram 13.1.1 fork)
+# Port of Telegram Android 13.2.1 into ZevoGram (exteraGram 13.1.1 fork)
 
 Branch `feat/tg-13.2` (worktree `/root/sgx-wt-132`), base `feat/extera-13.1.1` @ 6061df9be (versionCode 7177).
 Upstream range: `3de37c8c` (13.1.1, 7237) .. `7be672ea` (13.2.1, 7291), 983 Java files, layer 232 -> 233.
@@ -14,7 +14,7 @@ Excluded from the patch: `TMessagesProj_AppTests` (our copy is the old 12.x tree
 
 ## Native
 
-- jni diff applied cleanly (StaticGram tgnet patches kept: gramsrv addresses/keys, resolver, failover, 16 accounts).
+- jni diff applied cleanly (ZevoGram tgnet patches kept: gramsrv addresses/keys, resolver, failover, 16 accounts).
 - New `jni/twidget` (QuickJS + LiteHTML widget engine) compiled into libtmessages via `twidget.cmake`.
 - Prisma built from source now (prebuilt libprisma.a removed upstream).
 - Vendored: tgcalls 1398c164 -> 545f5ae5, libprisma 31a5d6fb -> 94640c63 (our copies were pristine upstream).
@@ -22,7 +22,7 @@ Excluded from the patch: `TMessagesProj_AppTests` (our copy is the old 12.x tree
 
 ## Conflicts and resolutions (76 files, ~230 hunks)
 
-General rule: StaticGram/exteraGram behaviour kept, upstream changes adopted around it. Upstream's theme-binding
+General rule: ZevoGram/exteraGram behaviour kept, upstream changes adopted around it. Upstream's theme-binding
 refactor (`ThemeBind.*` instead of `setTextColor/setBackground`) taken wherever our line only differed in a string
 or a corner radius; our strings/links (`staticgram.top`, `sg://`, Sg* strings) and exteraGram corner settings kept.
 
@@ -52,7 +52,7 @@ or a corner radius; our strings/links (`staticgram.top`, `sg://`, Sg* strings) a
 - **LaunchActivity** - resizable tablet split kept inside upstream's new checkLayout() flow; plugin app events and
   SgCrashReporter kept next to the new PipCoordinator calls; Battery Saver receiver moved into
   `LiteMode.registerBatteryReceiver` (upstream removed the activity receiver).
-- **DialogsActivity** - StaticGram logo title kept; blur bounds via `MainTabsUiHelper` and `getSearchFieldHeight()`
+- **DialogsActivity** - ZevoGram logo title kept; blur bounds via `MainTabsUiHelper` and `getSearchFieldHeight()`
   kept in the new glass invalidation; the archive anchor offset follows upstream (`scrollYOffset`).
 - **Settings/Contacts/CallLog/MediaActivity** - upstream simple-glass screens taken; exteraGram
   `MainTabsUiHelper.setBlurBounds` in their old blur code dropped with it (see TODO). Debug menu moved upstream to
@@ -62,8 +62,8 @@ or a corner radius; our strings/links (`staticgram.top`, `sg://`, Sg* strings) a
   playlist direction keeps `getNextTrackDirection()` (shuffle).
 - **PhotoViewer** - audio focus listener, subtitles and overlay ordering kept; re-applied in the new PiP
   `restorePrimary`. **PipVideoOverlay** deleted upstream (PiP rewritten).
-- **BlockingUpdateView** - StaticGram mandatory update screen kept as is.
-- **UserCell** - StaticGram member tag colors kept (explicit colors, no ThemeBind keys).
+- **BlockingUpdateView** - ZevoGram mandatory update screen kept as is.
+- **UserCell** - ZevoGram member tag colors kept (explicit colors, no ThemeBind keys).
 - **LiteMode** - Battery Saver follow + upstream battery receiver.
 - **RoundVideoCodecRecorder** - constructor takes both upstream `segmentRejectedListener` and our amplitude listener.
 - Small ones: Browser (sg language/real-Telegram links before token stripping), FileUploadOperation (upload speed

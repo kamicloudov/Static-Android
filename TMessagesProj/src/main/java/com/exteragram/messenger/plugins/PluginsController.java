@@ -672,7 +672,7 @@ public final class PluginsController implements PluginsHooks {
             return;
         }
         if (z) {
-            // StaticGram: a plugin that was never analysed (or changed since) is reviewed before it runs
+            // ZevoGram: a plugin that was never analysed (or changed since) is reviewed before it runs
             com.exteragram.messenger.plugins.analyzer.PluginAnalysisGate.confirmEnable(str, () -> {
                 pluginEngine.setPluginEnabled(str, true, callback);
                 pluginsController.interestedPluginsCache.clear();
@@ -727,7 +727,7 @@ public final class PluginsController implements PluginsHooks {
     }
 
     /**
-     * exteraGram 13.1.1 adds a channel as a plugin repository here. StaticGram has no channel repositories,
+     * exteraGram 13.1.1 adds a channel as a plugin repository here. ZevoGram has no channel repositories,
      * so the link opens the channel itself.
      */
     public final void openRepositoryLink(BaseFragment fragment, String username) {

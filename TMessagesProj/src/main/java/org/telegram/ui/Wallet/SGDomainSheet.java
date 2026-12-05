@@ -29,7 +29,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.LayoutHelper;
 
 /**
- * StaticGram: one .ton domain as Telegram 13.1's wallet collectible sheet (SGCollectibleSheetUi):
+ * ZevoGram: one .ton domain as Telegram 13.1's wallet collectible sheet (SGCollectibleSheetUi):
  * the card (server media.png over the vector render), the «Домен .ton» / «Минтится…» / «Основной»
  * chips, the «Основной» · «Передать» · «Эксплорер» tiles and the Владелец / Статус / Кошелёк
  * («Изменить»: own wallet by default) / Куплен / Адрес table.

@@ -51,7 +51,7 @@ import java.util.Locale;
 
 public class ApplicationLoader extends Application {
 
-    // StaticGram: plugins (Chaquopy dynamic proxies) register ActivityLifecycleCallbacks
+    // ZevoGram: plugins (Chaquopy dynamic proxies) register ActivityLifecycleCallbacks
     // that implement only the classic methods. Android 16 calls the newer default methods
     // too (onActivityConfigurationChanged), the proxy throws AttributeError and the whole
     // app crashes on rotation. Proxies are wrapped: every callback is forwarded in try/catch.
@@ -414,7 +414,7 @@ public class ApplicationLoader extends Application {
         }
         installPluginCrashMarker();
         com.exteragram.messenger.security.SensitiveRequestSwitch.init(this); // exteraGram 13.1.1: plugin action confirmations
-        SgCrashReporter.install(); // StaticGram: save uncaught crash trace, offer to send on next start
+        SgCrashReporter.install(); // ZevoGram: save uncaught crash trace, offer to send on next start
         new ForegroundDetector(this) {
             @Override
             public void onActivityStarted(Activity activity) {

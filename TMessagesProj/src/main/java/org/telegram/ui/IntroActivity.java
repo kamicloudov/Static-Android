@@ -94,7 +94,7 @@ import javax.microedition.khronos.egl.EGLSurface;
 import javax.microedition.khronos.opengles.GL10;
 
 public class IntroActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
-    // StaticGram: intro logo x1.4 (was 200x150); x1.2 on short screens (< 640dp), see updateIconSize()
+    // ZevoGram: intro logo x1.4 (was 200x150); x1.2 on short screens (< 640dp), see updateIconSize()
     private static int ICON_WIDTH_DP = 280, ICON_HEIGHT_DP = 210;
 
     private static void updateIconSize() {
@@ -163,8 +163,8 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
 
     @Override
     public View createView(Context context) {
-        updateIconSize(); // StaticGram
-        // StaticGram: keep logoDrawable alive (updateColors() still recolors it on theme
+        updateIconSize(); // ZevoGram
+        // ZevoGram: keep logoDrawable alive (updateColors() still recolors it on theme
         // change) but no longer draw the "Telegram" wordmark image as the page title --
         // show the plain, themed app name text instead.
         logoDrawable = context.getResources().getDrawable(R.drawable.telegram_logo).mutate();
@@ -192,7 +192,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
 
                 int oneFourth = (bottom - top) / 4;
 
-                int y = (oneFourth * 3 - dp(275 + ICON_HEIGHT_DP - 150)) / 2; // StaticGram: keep the block centered with the bigger logo
+                int y = (oneFourth * 3 - dp(275 + ICON_HEIGHT_DP - 150)) / 2; // ZevoGram: keep the block centered with the bigger logo
                 frameLayout2.layout(0, y, frameLayout2.getMeasuredWidth(), y + frameLayout2.getMeasuredHeight());
                 y += dp(ICON_HEIGHT_DP);
                 y += dp(122 + 17);
@@ -403,7 +403,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
         });
 
         bottomPages = new BottomPagesView(context, viewPager, 6);
-        bottomPages.setColor(-1, Theme.key_chats_actionBackground); // StaticGram: indicator follows theme accent
+        bottomPages.setColor(-1, Theme.key_chats_actionBackground); // ZevoGram: indicator follows theme accent
         frameContainerView.addView(bottomPages, LayoutHelper.createFrame(66, 5, Gravity.TOP | Gravity.CENTER_HORIZONTAL, 0, ICON_HEIGHT_DP + 200, 0, 0));
 
         switchLanguageTextView = new TextView(context);
@@ -590,7 +590,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
                 @Override
                 protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
                     int oneFourth = (bottom - top) / 4;
-                    int y = (oneFourth * 3 - dp(275 + ICON_HEIGHT_DP - 150)) / 2; // StaticGram: same as frameContainerView.onLayout
+                    int y = (oneFourth * 3 - dp(275 + ICON_HEIGHT_DP - 150)) / 2; // ZevoGram: same as frameContainerView.onLayout
                     y += dp(ICON_HEIGHT_DP);
                     y += dp(16 + 9);
                     int x = dp(18);
@@ -680,13 +680,13 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             c.drawColor(Theme.getColor(Theme.key_windowBackgroundWhite));
             Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
             paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-            // StaticGram: centered 150x150 (texture units) square cut-out instead of the r=75 circle,
+            // ZevoGram: centered 150x150 (texture units) square cut-out instead of the r=75 circle,
             // so the corners of the (bigger) gem are not clipped
             c.drawRect((bm.getWidth() - size) / 2f, 0, (bm.getWidth() + size) / 2f, size, paint);
             return bm;
         };
 
-        // StaticGram: our red diamond logo instead of the blue Telegram circle. The stock sphere
+        // ZevoGram: our red diamond logo instead of the blue Telegram circle. The stock sphere
         // was an opaque circle hiding the speedometer body (fast_body) drawn under it on page 0,
         // so fill the square with the window background before drawing the transparent logo.
         private final GenericProvider<Void, Bitmap> telegramSphereProvider = v -> {
@@ -824,10 +824,10 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             loadTexture(R.drawable.intro_powerful_star, 18);
             loadTexture(R.drawable.intro_private_door, 19);
             loadTexture(R.drawable.intro_private_screw, 20);
-            // StaticGram: intro_tg_plane.webp (all densities) replaced with the paper-plane
+            // ZevoGram: intro_tg_plane.webp (all densities) replaced with the paper-plane
             // cutout traced from our own logo; the GL "welcome" bouncing icon on the "Telegram"
             // intro page is otherwise left untouched (native renderer, see jni/intro).
-            // StaticGram: the plane is already cut out of our diamond logo (texture 22),
+            // ZevoGram: the plane is already cut out of our diamond logo (texture 22),
             // so the separate plane texture is fully transparent.
             loadTexture(v -> Bitmap.createBitmap(dp(ICON_HEIGHT_DP), dp(ICON_HEIGHT_DP), Bitmap.Config.ARGB_8888), 21);
             loadTexture(telegramSphereProvider, 22);

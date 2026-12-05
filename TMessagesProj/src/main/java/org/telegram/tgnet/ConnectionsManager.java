@@ -714,7 +714,7 @@ public class ConnectionsManager extends BaseController {
         }
         native_setIpStrategy(currentAccount, selectedStrategy);
         native_setNetworkAvailable(currentAccount, ApplicationLoader.isNetworkOnline(), ApplicationLoader.getCurrentNetworkType(), ApplicationLoader.isConnectionSlow());
-        // StaticGram: (re)resolve the server address on start and network change (background, debounced).
+        // ZevoGram: (re)resolve the server address on start and network change (background, debounced).
         SgServerResolver.request(false);
     }
 
@@ -765,7 +765,7 @@ public class ConnectionsManager extends BaseController {
             packageId = "";
         }
 
-        // StaticGram: device/install ids for initConnection.params, set once for all accounts.
+        // ZevoGram: device/install ids for initConnection.params, set once for all accounts.
         SgHwid.pushToNative();
         native_init(currentAccount, version, layer, apiId, deviceModel, systemVersion, appVersion, langCode, systemLangCode, configPath, logPath, regId, cFingerprint, installer, packageId, timezoneOffset, userId, userPremium, enablePushConnection, ApplicationLoader.isNetworkOnline(), ApplicationLoader.getCurrentNetworkType(), SharedConfig.measureDevicePerformanceClass());
         checkConnection();
@@ -954,7 +954,7 @@ public class ConnectionsManager extends BaseController {
 
     // Must match SG_RESOLVE_REQUEST in tgnet ConnectionsManager.cpp.
     public static final int SG_RESOLVE_REQUEST = 100;
-    // StaticGram (security): Telegram's own DNS-config fallback (Google/Mozilla DoH of
+    // ZevoGram (security): Telegram's own DNS-config fallback (Google/Mozilla DoH of
     // dcDomainName, default apv3.stel.com) returns a config signed by Telegram's key that
     // native_applyDnsConfig accepts and that points our datacenters at real Telegram IPs:
     // useless for gramsrv (pinned keys), breaks connectivity and leaks the user's IP to
@@ -963,7 +963,7 @@ public class ConnectionsManager extends BaseController {
 
     public static void onRequestNewServerIpAndPort(final int second, final int currentAccount) {
         if (second == SG_RESOLVE_REQUEST) {
-            // StaticGram: the server stopped answering, re-resolve its address.
+            // ZevoGram: the server stopped answering, re-resolve its address.
             SgServerResolver.request(true);
             return;
         }
@@ -1133,7 +1133,7 @@ public class ConnectionsManager extends BaseController {
     public static native void native_receivedIntegrityCheckClassic(int currentAccount, int requestToken, String nonce, String token);
     public static native void native_receivedCaptchaResult(int currentAccount, int requestToken, int generation, String token);
     public static native boolean native_isGoodPrime(byte[] prime, int g);
-    // StaticGram dynamic server address, see SgServerResolver / tgnet ConnectionsManager.cpp.
+    // ZevoGram dynamic server address, see SgServerResolver / tgnet ConnectionsManager.cpp.
     public static native String native_sgVerifyCfgTxt(String txt);
     public static native void native_sgApplyServerCandidates(String[] ips, boolean failover);
     public static native void native_sgSetHwid(String hwid, String src, String inst);

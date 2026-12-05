@@ -156,7 +156,7 @@ public class LinkManager {
             return handleAiStyle(second);
 
         if ("oauth".equalsIgnoreCase(first)) {
-            // StaticGram: https://staticgram.top/oauth?token=… (web apps call
+            // ZevoGram: https://staticgram.top/oauth?token=… (web apps call
             // Telegram.WebApp.openTelegramLink('/oauth?token=…')) is the same login as
             // sg://oauth?token=…, which is the form the server knows.
             final String token = uri.getQueryParameter("token");
@@ -204,14 +204,14 @@ public class LinkManager {
         if ("sendgrams".equalsIgnoreCase(first))
             return handleSendGrams(uri);
 
-        // StaticGram: sg://update checks our update channel (download / install popup), or says
+        // ZevoGram: sg://update checks our update channel (download / install popup), or says
         // «Your version is up to date» when there is nothing newer.
         if ("update".equalsIgnoreCase(first)) {
             activity.checkAppUpdate(true, new Browser.Progress());
             return true;
         }
 
-        // StaticGram: sg://money opens «Деньги»; sg://money/stars and sg://money/gram open that card
+        // ZevoGram: sg://money opens «Деньги»; sg://money/stars and sg://money/gram open that card
         if ("money".equalsIgnoreCase(first)) {
             final int kind = "stars".equalsIgnoreCase(second) ? org.telegram.tgnet.tl.TL_sgcard.KIND_STARS
                     : "gram".equalsIgnoreCase(second) ? org.telegram.tgnet.tl.TL_sgcard.KIND_GRAM : -1;
@@ -231,7 +231,7 @@ public class LinkManager {
         if ("oauth".equalsIgnoreCase(first))
             return handleOAuth(uri, uri.getQueryParameter("token"));
 
-        // StaticGram: sg://card?id=<user id>&kind=<0|1> opens that user's wallet card sheet.
+        // ZevoGram: sg://card?id=<user id>&kind=<0|1> opens that user's wallet card sheet.
         if ("card".equalsIgnoreCase(first))
             return handleCard(uri);
 
@@ -356,7 +356,7 @@ public class LinkManager {
         final String fourth = segments.size() > 3 ? segments.get(3) : null;
         final String fifth  = segments.size() > 4 ? segments.get(4) : null;
 
-        if ("extera".equalsIgnoreCase(first)) { // StaticGram: sg://settings/extera[/badge]
+        if ("extera".equalsIgnoreCase(first)) { // ZevoGram: sg://settings/extera[/badge]
             if ("badge".equalsIgnoreCase(second)) {
                 presentFragment(new com.exteragram.messenger.preferences.BadgePreferencesActivity());
             } else {
@@ -1388,7 +1388,7 @@ public class LinkManager {
     }
 
     private boolean handleOAuth(Uri uri, String token) {
-        // StaticGram: sg://oauth is also opened from inside the app (Fragment in the
+        // ZevoGram: sg://oauth is also opened from inside the app (Fragment in the
         // in-app browser, links in chats). The sheet still asks for confirmation.
         if (isEmpty(token)) return false;
 

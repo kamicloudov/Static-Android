@@ -31,7 +31,7 @@ import java.util.List;
 
 /**
  * List of the user's AI services (port of exteraGram's ServicesActivity).
- * The on-device (Gemini Nano) entry of exteraGram is never shown: on-device AI is unavailable in StaticGram.
+ * The on-device (Gemini Nano) entry of exteraGram is never shown: on-device AI is unavailable in ZevoGram.
  */
 public final class ServicesActivity extends BasePreferencesActivity implements NotificationCenter.NotificationCenterDelegate {
     private Drawable newServiceCircle;

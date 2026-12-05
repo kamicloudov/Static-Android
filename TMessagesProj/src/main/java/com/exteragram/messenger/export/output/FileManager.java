@@ -18,12 +18,12 @@ import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
 
 public abstract class FileManager {
-    // StaticGram: exteraGram used a fixed Downloads/exteraStatic/DataExport_<class load time> here, which did not match
+    // ZevoGram: exteraGram used a fixed Downloads/exteraStatic/DataExport_<class load time> here, which did not match
     // the folder the files were downloaded to; now it is the current export folder (ExportSettings.path)
     public static volatile String savePath;
 
     public static File getSavePath() {
-        return new File(savePath != null ? savePath : new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "StaticGram").getAbsolutePath());
+        return new File(savePath != null ? savePath : new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "ZevoGram").getAbsolutePath());
     }
 
     public static void copyAssets() {

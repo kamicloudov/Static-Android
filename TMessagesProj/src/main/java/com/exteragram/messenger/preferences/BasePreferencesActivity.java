@@ -169,7 +169,7 @@ public abstract class BasePreferencesActivity extends BaseFragment {
         final UniversalRecyclerView list = new UniversalRecyclerView(this, this::fillItems, this::onClick, this::onLongClick);
         list.setSections();
         if (needHideTitle()) {
-            actionBar.setAdaptiveBackground(list, true, -1, -1); // StaticGram: no solid fill, the glass bar (as on other settings pages) shows when scrolled; only the title fades
+            actionBar.setAdaptiveBackground(list, true, -1, -1); // ZevoGram: no solid fill, the glass bar (as on other settings pages) shows when scrolled; only the title fades
         }
         list.adapter.setApplyBackground(false);
         list.setClipToPadding(false);

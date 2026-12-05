@@ -152,14 +152,14 @@ public class TONIntroActivity extends GradientHeaderActivity implements Notifica
         NotificationCenter.getInstance(currentAccount).removeObserver(this, NotificationCenter.botStarsUpdated);
     }
 
-    // StaticGram: GRAM (TON) top-up is handled by our purchase bot in the official
-    // Telegram (@StaticGramAuthBot, start=gram; Stars use start=stars).
+    // ZevoGram: GRAM (TON) top-up is handled by our purchase bot in the official
+    // Telegram (@ZevoGramAuthBot, start=gram; Stars use start=stars).
     // Previously this opened https://staticgram.top/gram-topup, but staticgram.top is
     // our own internal link domain (Browser.isInternalUri + manifest app link), so the
-    // page was resolved inside StaticGram as username "gram-topup" and nothing opened.
-    // A t.me link is a real-Telegram URI that StaticGram never registers, so the system
+    // page was resolved inside ZevoGram as username "gram-topup" and nothing opened.
+    // A t.me link is a real-Telegram URI that ZevoGram never registers, so the system
     // hands it to the official Telegram app (or a browser).
-    public static final String TOP_UP_BOT = "StaticGramAuthBot";
+    public static final String TOP_UP_BOT = "ZevoGramAuthBot";
 
     public static void openTopUpBot(Context context) {
         if (context == null) {

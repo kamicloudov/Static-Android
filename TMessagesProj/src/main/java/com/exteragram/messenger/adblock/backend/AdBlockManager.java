@@ -13,7 +13,7 @@ import java.util.ArrayList;
 
 /**
  * Ad blocker lifecycle for the in-app browser (WebView pages opened from links / ArticleViewer; not bot mini apps).
- * exteraGram gates the whole feature with the remote-config flag "use_adblock" (default false); StaticGram has no
+ * exteraGram gates the whole feature with the remote-config flag "use_adblock" (default false); ZevoGram has no
  * exteraGram remote config, so the flag defaults to true here and can still be switched off through the same key.
  */
 public abstract class AdBlockManager {
@@ -65,7 +65,7 @@ public abstract class AdBlockManager {
 
     /**
      * exteraGram calls this from ExteraConfig.init() (engine warm-up 10 s after start, downloads filter lists).
-     * Not wired on StaticGram yet, so no network traffic happens until the user opens the in-app browser.
+     * Not wired on ZevoGram yet, so no network traffic happens until the user opens the in-app browser.
      */
     public static void preload() {
         if (ExteraConfig.getEnableAdBlock()) {

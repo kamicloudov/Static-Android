@@ -44,7 +44,7 @@ import java.util.Objects;
 import java.util.TreeMap;
 
 /**
- * StaticGram: avatar frame picker used by «Avatar frame» (AvatarFramePreferencesActivity).
+ * ZevoGram: avatar frame picker used by «Avatar frame» (AvatarFramePreferencesActivity).
  * Holds the frame and settings being chosen, the horizontal style row drawn on the user's own
  * avatar, the «Settings» section of the selected style and the save through the badge bot
  * ("frame &lt;style&gt; key=value ..."). All styles come with any badge or a frame grant; without one

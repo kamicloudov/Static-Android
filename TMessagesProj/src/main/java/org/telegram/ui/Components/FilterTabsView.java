@@ -195,7 +195,7 @@ public class FilterTabsView extends FrameLayout {
         // exteraGram: folder icon
         private android.graphics.drawable.Drawable icon;
         private String currentEmoticon;
-        private int iconFilterColor; // StaticGram (perf): the folder icon tint is rebuilt only when the colour changes
+        private int iconFilterColor; // ZevoGram (perf): the folder icon tint is rebuilt only when the colour changes
         private boolean iconFilterSet;
         private Tab currentTab;
         private int textHeight;

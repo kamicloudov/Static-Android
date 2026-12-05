@@ -142,7 +142,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     private final SparseArray<TLRPC.Message> editingMessages = new SparseArray<>();
     private final SparseArray<TLRPC.Message> uploadMessages = new SparseArray<>();
     private final LongSparseArray<Integer> sendingMessagesIdDialogs = new LongSparseArray<>();
-    // StaticGram: server time when the latest message of a dialog was put into sending.
+    // ZevoGram: server time when the latest message of a dialog was put into sending.
     // The slow mode "sending" countdown is anchored to it, so it neither restarts on every
     // refresh nor appears for a message that has been stuck in sending for a long time.
     private final LongSparseArray<Integer> sendingStartDates = new LongSparseArray<>();
@@ -11008,7 +11008,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 for (int a = 0; a < count; a++) {
                     final SendingMediaInfo info = media.get(a);
                     if (info.searchImage == null && !info.isVideo && info.videoEditedInfo == null) {
-                        if (info.originalPhotoEntry != null && info.highQuality && !(info.path != null && info.path.toLowerCase(java.util.Locale.ROOT).endsWith(".gif") && info.originalPhotoEntry.cropState == null && !info.originalPhotoEntry.isPainted && !info.originalPhotoEntry.isFiltered)) { // StaticGram: HD rebuild re-encodes a GIF to JPEG
+                        if (info.originalPhotoEntry != null && info.highQuality && !(info.path != null && info.path.toLowerCase(java.util.Locale.ROOT).endsWith(".gif") && info.originalPhotoEntry.cropState == null && !info.originalPhotoEntry.isPainted && !info.originalPhotoEntry.isFiltered)) { // ZevoGram: HD rebuild re-encodes a GIF to JPEG
                             info.originalPhotoEntry.rebuildPhoto(true);
                             if (info.originalPhotoEntry.imagePath != null) {
                                 info.path = info.originalPhotoEntry.imagePath;
@@ -11024,7 +11024,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
                         boolean isWebP = false;
                         if (tempPath != null && info.ttl <= 0 && (tempPath.endsWith(".gif") || (isWebP = tempPath.endsWith(".webp")))) {
-                            if (media.size() <= 1 && (!isWebP || shouldSendWebPAsSticker(tempPath, null) && TextUtils.isEmpty(info.caption))) { // StaticGram: a single GIF keeps its animation with a caption
+                            if (media.size() <= 1 && (!isWebP || shouldSendWebPAsSticker(tempPath, null) && TextUtils.isEmpty(info.caption))) { // ZevoGram: a single GIF keeps its animation with a caption
                                 continue;
                             } else {
                                 info.forceImage = true;
@@ -11033,7 +11033,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                             continue;
                         } else if (tempPath == null && info.uri != null) {
                             if (MediaController.isGif(info.uri) || (isWebP = MediaController.isWebp(info.uri))) {
-                                if (media.size() <= 1 && (!isWebP || shouldSendWebPAsSticker(null, info.uri) && TextUtils.isEmpty(info.caption))) { // StaticGram: a single GIF keeps its animation with a caption
+                                if (media.size() <= 1 && (!isWebP || shouldSendWebPAsSticker(null, info.uri) && TextUtils.isEmpty(info.caption))) { // ZevoGram: a single GIF keeps its animation with a caption
                                     continue;
                                 } else {
                                     info.forceImage = true;

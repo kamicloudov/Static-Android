@@ -85,7 +85,7 @@
 
     <queries>
         <package android:name="com.google.android.apps.maps"/>
-        <!-- StaticGram: t.me links of exteraGram/our Telegram channels open in a real Telegram client -->
+        <!-- ZevoGram: t.me links of exteraGram/our Telegram channels open in a real Telegram client -->
         <package android:name="org.telegram.messenger"/>
         <package android:name="org.telegram.messenger.web"/>
         <package android:name="org.telegram.messenger.beta"/>
@@ -216,7 +216,7 @@
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity-alias>
 
-        <!-- exteraGram app icons (StaticGram mark only); see com.exteragram.messenger.appicons.GeneratedAppIcons -->
+        <!-- exteraGram app icons (ZevoGram mark only); see com.exteragram.messenger.appicons.GeneratedAppIcons -->
         <activity-alias
             android:enabled="false"
             android:name="org.telegram.messenger.StaticLightIcon"
@@ -795,7 +795,7 @@
                 <data android:pathPattern=".*\\.eaf\\.zip"/>
                 <data android:mimeType="application/*"/>
             </intent-filter>
-            <!-- StaticGram links only. t.me/telegram.me/telegram.dog and tg:// are
+            <!-- ZevoGram links only. t.me/telegram.me/telegram.dog and tg:// are
                  deliberately NOT handled: they belong to real Telegram and open there. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>

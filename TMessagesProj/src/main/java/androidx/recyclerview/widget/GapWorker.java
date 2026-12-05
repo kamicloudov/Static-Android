@@ -316,7 +316,7 @@ final class GapWorker implements Runnable {
     }
 
     /**
-     * StaticGram: the rebind after a failed prefetch. notifyDataSetChanged
+     * ZevoGram: the rebind after a failed prefetch. notifyDataSetChanged
      * throws while the list is computing a layout or scrolling (crash in
      * ProfileActivity, 13.1.1 71759), so it waits for the layout to finish
      * and gives up after a few frames instead of crashing.

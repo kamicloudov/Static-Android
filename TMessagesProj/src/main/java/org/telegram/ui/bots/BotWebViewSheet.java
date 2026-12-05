@@ -2211,7 +2211,7 @@ public class BotWebViewSheet extends Dialog implements NotificationCenter.Notifi
             swipeContainer.stickTo(swipeContainer.getHeight() + (botButtons != null ? botButtons.getTotalHeight() : 0) + insets.top + insets.bottom + windowView.measureKeyboardHeight() + (isFullSize() ? dp(200) : 0), true, () -> {
                 if (!superDismissed) {
                     superDismissed = true;
-                    try { // StaticGram: the window can already be gone (activity destroyed during the swipe-out)
+                    try { // ZevoGram: the window can already be gone (activity destroyed during the swipe-out)
                         super.dismiss();
                     } catch (IllegalArgumentException e) {
                         FileLog.e(e);

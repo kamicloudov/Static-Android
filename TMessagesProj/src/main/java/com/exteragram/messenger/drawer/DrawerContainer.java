@@ -417,7 +417,7 @@ public class DrawerContainer extends FrameLayout implements NotificationCenter.N
         com.exteragram.messenger.badges.BadgesController.INSTANCE.showBadgeBulletin(fragment, user, null, UserConfig.selectedAccount, this.bulletinContainer, Boolean.FALSE);
     }
 
-    // StaticGram: exteraGram opens a preview of the other account (12.10.6 fragment preview); here a long
+    // ZevoGram: exteraGram opens a preview of the other account (12.10.6 fragment preview); here a long
     // press simply switches to that account.
     private void showAccountPreview(final int i) {
         closeDrawer(true);

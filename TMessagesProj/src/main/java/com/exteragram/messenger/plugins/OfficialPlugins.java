@@ -22,7 +22,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * StaticGram: official plugins bundled in assets/official_plugins (index.json + plugin files).
+ * ZevoGram: official plugins bundled in assets/official_plugins (index.json + plugin files).
  * They are not preinstalled: the Plugins screen lists the ones that are not installed yet
  * and installs one on tap through the engine's normal install path, then enables it
  * (through the static analysis install sheet while the analysis is on).

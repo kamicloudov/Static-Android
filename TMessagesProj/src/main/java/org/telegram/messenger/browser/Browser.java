@@ -780,7 +780,7 @@ public class Browser {
 
     private static final java.util.regex.Pattern SET_LANGUAGE_CODE = java.util.regex.Pattern.compile("^[A-Za-z0-9_-]{1,64}$");
 
-    // StaticGram: language links of real Telegram (t.me / telegram.me /
+    // ZevoGram: language links of real Telegram (t.me / telegram.me /
     // telegram.dog /setlanguage/<code>, tg://setlanguage?lang=<code>) open the
     // language sheet here, as staticgram.top/setlanguage/<code>; the server
     // imports languages it does not have from Telegram's translations platform.
@@ -851,7 +851,7 @@ public class Browser {
     }
 
     // Hands a real-Telegram link (t.me, tg://, ...) to the system, so it opens in
-    // the official Telegram app (or a browser). StaticGram does not register these.
+    // the official Telegram app (or a browser). ZevoGram does not register these.
     public static boolean openRealTelegramUri(Context context, Uri uri) {
         try {
             if (uri.getScheme() == null) {
@@ -887,7 +887,7 @@ public class Browser {
             return true;
         }
         // t.me/telegram.me/telegram.dog (and *.t.me) and tg:// belong to real
-        // Telegram: StaticGram never handles them internally (except the
+        // Telegram: ZevoGram never handles them internally (except the
         // setlanguage links above).
         if (isRealTelegramUri(uri)) {
             return false;

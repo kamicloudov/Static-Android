@@ -168,7 +168,7 @@ public class BotStarsController {
         if (update == null) return;
         long dialogId = DialogObject.getPeerDialogId(update.peer);
         if (dialogId < 0) {
-            // StaticGram: keep the cached channel stats in step with the pushed status.
+            // ZevoGram: keep the cached channel stats in step with the pushed status.
             final TLRPC.TL_payments_starsRevenueStats cached = (update.status.current_balance instanceof TL_stars.TL_starsTonAmount ? tonStats : botStarsStats).get(dialogId);
             if (cached != null) cached.status = update.status;
             if (ChannelMonetizationLayout.instance != null && ChannelMonetizationLayout.instance.dialogId == DialogObject.getPeerDialogId(update.peer)) {

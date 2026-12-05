@@ -133,7 +133,7 @@ public class WalletActionLayout {
     private ValueAnimator receiveAnimator;
     private Runnable onReceiveAnimationEnd;
     private TLRPC.TL_messageActionGramTransfer action;
-    // StaticGram: a Stars transfer (sgcard.messageActionStarsTransfer) uses the same card in gold,
+    // ZevoGram: a Stars transfer (sgcard.messageActionStarsTransfer) uses the same card in gold,
     // with the Stars icon instead of the diamond and no wallet address.
     private boolean stars;
     private Drawable starDrawable;
@@ -490,7 +490,7 @@ public class WalletActionLayout {
             AndroidUtilities.getTypeface("fonts/rmono.ttf")
         ).multiline(2);
         addressText.setText(formattedAddress);
-        // StaticGram: the primary .ton domain of the address replaces the two address lines
+        // ZevoGram: the primary .ton domain of the address replaces the two address lines
         if (!TextUtils.isEmpty(action.peer_address)) {
             final SGTonDns dns = SGTonDns.getInstance(org.telegram.messenger.UserConfig.selectedAccount);
             final String domain = dns.getCachedDomain(action.peer_address);
@@ -589,7 +589,7 @@ public class WalletActionLayout {
         ribbon.setText(10, LocaleController.getString(out ? R.string.WalletTransferStatusSent : R.string.WalletTransferStatusReceived), true);
 
         final long count = Math.abs(starsAction.stars);
-        // StaticGram: golden Stars icon span instead of the star emoji, "2 000 Stars"
+        // ZevoGram: golden Stars icon span instead of the star emoji, "2 000 Stars"
         final String formatted = LocaleController.formatPluralStringSpaced("SgStarsAmount", (int) Math.min(Integer.MAX_VALUE, count));
         final SpannableStringBuilder amount = StarsIntroActivity.replaceStarsWithPlain(
             new SpannableStringBuilder(out ? "–" : "+").append("\u2B50 ").append(formatted), .85f);

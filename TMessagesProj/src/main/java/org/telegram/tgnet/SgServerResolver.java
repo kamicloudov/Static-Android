@@ -22,7 +22,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 /**
- * StaticGram: discovers the current gramsrv address so the server can move to a
+ * ZevoGram: discovers the current gramsrv address so the server can move to a
  * new IP without a client rebuild. Runs only on its own background threads,
  * never on the UI or tgnet network thread.
  *
@@ -36,8 +36,8 @@ import java.util.concurrent.TimeUnit;
  */
 public final class SgServerResolver {
 
-    private static final String DOMAIN = "dc.staticgram.top";
-    private static final String CFG_DOMAIN = "_cfg.staticgram.top";
+    private static final String DOMAIN = "dc.zevo.me";
+    private static final String CFG_DOMAIN = "_cfg.zevo.me";
     private static final String[] DOH_ENDPOINTS = {
             "https://cloudflare-dns.com/dns-query",
             "https://dns.google/resolve",

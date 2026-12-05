@@ -486,7 +486,7 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
         });
 
         starsBalanceButtonsLayout.addView(starsBalanceButton, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48, 1, Gravity.FILL));
-        // StaticGram: there is no ads platform (payments.getStarsRevenueAdsAccountUrl has no
+        // ZevoGram: there is no ads platform (payments.getStarsRevenueAdsAccountUrl has no
         // working target), so the "Buy Ads" button next to Withdraw is not shown.
         if (false && ChatObject.isChannelAndNotMegaGroup(chat)) {
             starsBalanceButtonsLayout.addView(new Space(context), LayoutHelper.createLinear(8, 48, 0, Gravity.FILL));
@@ -781,7 +781,7 @@ public class ChannelMonetizationLayout extends SiblingRecyclerPagerLayout implem
     private void loadStarsStats(boolean force) {
         if (!starsRevenueAvailable) return;
 
-        // StaticGram: a forced reload (after a withdrawal) must not first re-apply the cached
+        // ZevoGram: a forced reload (after a withdrawal) must not first re-apply the cached
         // pre-withdrawal stats — they overwrote the fresh updateStarsRevenueStatus and nothing
         // here listens for the background refresh, so the old balance stayed until reopening.
         TLRPC.TL_payments_starsRevenueStats cachedStats = force ? null : BotStarsController.getInstance(currentAccount).getStarsRevenueStats(dialogId, false);

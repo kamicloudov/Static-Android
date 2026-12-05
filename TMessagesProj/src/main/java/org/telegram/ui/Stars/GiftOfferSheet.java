@@ -768,7 +768,7 @@ public class GiftOfferSheet extends BottomSheetWithRecyclerListView {
                                         .ignoreDetach()
                                         .show();
                             } else if (err != null && err.text != null && err.text.startsWith("STARGIFT_RESELL_TOO_CHEAP_")) {
-                                // StaticGram: name the collection floor instead of a raw error code
+                                // ZevoGram: name the collection floor instead of a raw error code
                                 final String min = err.text.substring("STARGIFT_RESELL_TOO_CHEAP_".length());
                                 BulletinFactory.of(lastFragment).createSimpleBulletin(R.raw.error,
                                     "Слишком маленький оффер", "Минимальная сумма для этого подарка — " + min + " ⭐").ignoreDetach().show();

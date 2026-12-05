@@ -17,7 +17,7 @@ import java.util.LinkedHashMap;
 
 /**
  * Storage of the plugin catalog. exteraGram 13.1.1 uses a Room database ("plugin-catalog", schema 4);
- * StaticGram has no Room/KSP in the build, and the catalog is a cache of downloaded indexes, so it is kept
+ * ZevoGram has no Room/KSP in the build, and the catalog is a cache of downloaded indexes, so it is kept
  * in small JSON files instead: files/plugin_catalog/repositories.json and one entries_<id>.json per
  * repository (entries with their metadata). Writes go to a temp file and are renamed, so a crash never
  * leaves a half-written file; an unreadable file is treated as empty (the next sync rebuilds it).

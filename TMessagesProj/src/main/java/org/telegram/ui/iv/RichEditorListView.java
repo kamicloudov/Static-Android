@@ -7473,7 +7473,7 @@ public class RichEditorListView extends UniversalRecyclerView {
         int finalCell;
         int finalOffset;
 
-        // StaticGram: keep styles and custom emoji of the untouched parts. Rebuilding the block
+        // ZevoGram: keep styles and custom emoji of the untouched parts. Rebuilding the block
         // from plain text turned premium emoji in the same line into regular ones.
         final CharSequence startStyled = RichTextCell.readStyledText(startRow.block);
         final CharSequence endStyled = sCell == eCell ? startStyled : RichTextCell.readStyledText(endRow.block);

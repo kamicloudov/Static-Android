@@ -132,7 +132,7 @@ public final class SGCards {
 
     /**
      * "Send GRAM" from the upstream 13.1.1 wallet entry points (transaction sheet, profile menu,
-     * profile wallet card). StaticGram has no self-custody wallet engine (no local key,
+     * profile wallet card). ZevoGram has no self-custody wallet engine (no local key,
      * toncenter.performApiRequest is not served): its WalletSendEnterAmount shows the empty
      * wallet.getState balance and a network fee that never loads. GRAM is sent off-chain from
      * the «Деньги» balance (gramwallet.send / sendToAddress) instead.

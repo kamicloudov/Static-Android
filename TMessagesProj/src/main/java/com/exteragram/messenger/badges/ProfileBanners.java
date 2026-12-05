@@ -19,7 +19,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 /**
- * StaticGram profile banners: a picture or a short silent video a badge holder shows behind their
+ * ZevoGram profile banners: a picture or a short silent video a badge holder shows behind their
  * profile header. The public profile list carries {@code banner_id} / {@code banner_type}; the file
  * is {@code <sg_badges_api_url>banners/<id>} (the URL ends in api/v1/). Files are cached by document id (an id never
  * changes its bytes) under the cache dir; a removed banner simply stops being listed.

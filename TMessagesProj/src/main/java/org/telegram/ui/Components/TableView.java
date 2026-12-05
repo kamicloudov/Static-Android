@@ -152,7 +152,7 @@ public class TableView extends TableLayout implements Theme.Colorable {
     }
 
     /**
-     * StaticGram: a custodial wallet address row that shows the account's primary «name.ton»
+     * ZevoGram: a custodial wallet address row that shows the account's primary «name.ton»
      * (tondns.getDomainsForAddresses, cached in SGTonDns) in place of UQ… once known; a tap still
      * copies the address itself.
      */

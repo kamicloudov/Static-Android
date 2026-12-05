@@ -2850,7 +2850,7 @@ public class ImageLoader {
         }
         WebInstantView.cancelLoadPhoto(imageReceiver);
         if (BuildVars.LOGS_ENABLED && imageReceiver.getTag(ImageReceiver.TYPE_IMAGE) != 0) {
-            // StaticGram: who detaches/clears image receivers with a load in flight (the async
+            // ZevoGram: who detaches/clears image receivers with a load in flight (the async
             // cancel below loses the caller; weak-network loads were cancelled and restarted in loops).
             StackTraceElement[] st = new Throwable().getStackTrace();
             StringBuilder sb = new StringBuilder("sg_cancel_receiver all=").append(cancelAll).append(" key=").append(imageReceiver.getImageKey()).append(" at");

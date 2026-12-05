@@ -33,7 +33,7 @@ import org.telegram.ui.ProfileActivity;
  * <li>{@link #MODE_PERKS}: tapping the own badge (profile, chat, drawer) or «Your Perks» on the «exteraStatic badge»
  * screen: «Your Perks», «Badge #N — here's what you get:», «Transfer to Another Account».</li>
  * </ul>
- * StaticGram: the perks come from {@link SupporterPerks}; «Early Builds Channel» is app config
+ * ZevoGram: the perks come from {@link SupporterPerks}; «Early Builds Channel» is app config
  * sg_badges_early_builds_url (exteraGram: remote config supporters_channel_link), «Now Playing» is not offered.
  */
 public class SupporterWelcomeSheet extends SupporterSheet {

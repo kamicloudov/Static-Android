@@ -21,17 +21,17 @@ import kotlin.coroutines.Continuation;
  * exteraGram 12.10.6 badge source: in-memory cache over the profiles table.
  * Field names (cache, profileDao) and method signatures are kept 1:1 because Mandre modules
  * (glow_suite, local_user_arrow) read the cache and hook these methods by reflection.
- * StaticGram: the DAO is plain SQLite and completes synchronously, so the "suspend" methods
+ * ZevoGram: the DAO is plain SQLite and completes synchronously, so the "suspend" methods
  * return their result immediately (never COROUTINE_SUSPENDED) and ignore the continuation.
  */
 public final class ApiBadgeSource {
 
     private final ConcurrentHashMap<Long, BadgeInfo> cache = new ConcurrentHashMap<>();
-    /** StaticGram avatar frames by profile id (kept apart from BadgeInfo, whose shape modules rely on). */
+    /** ZevoGram avatar frames by profile id (kept apart from BadgeInfo, whose shape modules rely on). */
     private final ConcurrentHashMap<Long, String> frames = new ConcurrentHashMap<>();
     /** Avatar frame settings by profile id (only for ids with a frame and non-empty settings). */
     private final ConcurrentHashMap<Long, Map<String, String>> frameParams = new ConcurrentHashMap<>();
-    /** StaticGram profile banners by profile id: {documentId, kind}. */
+    /** ZevoGram profile banners by profile id: {documentId, kind}. */
     private final ConcurrentHashMap<Long, String[]> banners = new ConcurrentHashMap<>();
     /**
      * exteraGram 13.1.1 supporter badge numbers by profile id (exteraGram keeps it in BadgeInfo.number;

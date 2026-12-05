@@ -73,7 +73,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * ExteraConfig.iconPacksLayout: the first custom pack in the list wins, the single "base.*" id is the base pack.
  *
  * exteraGram runs this on coroutines (IO scope, single-thread mutation dispatcher, 2-thread decode dispatcher,
- * single-thread prewarm); StaticGram uses executors with the same roles. Unlike exteraGram the active packs are
+ * single-thread prewarm); ZevoGram uses executors with the same roles. Unlike exteraGram the active packs are
  * loaded synchronously by {@link #initialize}: the first load happens in ApplicationLoader.postInitApplication
  * ({@link #onPostInitApplication}); before that a plain initialize(false) (ExteraResources constructor during
  * Activity attach, Application.getResources from AndroidUtilities.&lt;clinit&gt; inside Application.onCreate, ...) is a

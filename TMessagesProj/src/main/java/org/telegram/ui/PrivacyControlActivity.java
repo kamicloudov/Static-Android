@@ -174,7 +174,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
     @Keep
     private int priceRow;
     private int priceButtonRow;
-    private int sgFreeLinkRow; // StaticGram: Layer 232 free messages link
+    private int sgFreeLinkRow; // ZevoGram: Layer 232 free messages link
     private int priceInfoRow;
     @Keep
     private int showGiftIconRow;
@@ -1467,7 +1467,7 @@ public class PrivacyControlActivity extends BaseFragment implements Notification
         return false;
     }
 
-    // StaticGram (Layer 232): contacts.exportNoPaidMessagesToken. People who open the
+    // ZevoGram (Layer 232): contacts.exportNoPaidMessagesToken. People who open the
     // link may write for free even though messages from non-contacts cost Stars.
     private void sgShowFreeMessagesLink(boolean revoke, boolean temporary) {
         final TLRPC.TL_contacts_exportNoPaidMessagesToken req = new TLRPC.TL_contacts_exportNoPaidMessagesToken();

@@ -189,7 +189,7 @@ public class MessageDrawable extends Drawable {
         return Theme.getColor(key);
     }
 
-    // StaticGram: outline color honoring the "Message outline" setting (0 = none)
+    // ZevoGram: outline color honoring the "Message outline" setting (0 = none)
     private int getBubbleStrokeColor() {
         if (!SharedConfig.bubbleStrokeEnabled) {
             return 0;
@@ -457,7 +457,7 @@ public class MessageDrawable extends Drawable {
                     int strokeWidth = Math.max(1, dp(1));
                     strokePaint.setStrokeWidth(strokeWidth);
                     strokePaint.setColor(strokeColor);
-                    // StaticGram: inset by half the stroke so the outline isn't clipped by the bitmap edge
+                    // ZevoGram: inset by half the stroke so the outline isn't clipped by the bitmap edge
                     int strokeInset = (strokeWidth + 1) / 2;
                     setBounds(strokeInset, strokeInset, bitmap.getWidth() - strokeInset, bitmap.getHeight() - strokeInset);
                     draw(canvas, strokePaint);
@@ -712,7 +712,7 @@ public class MessageDrawable extends Drawable {
             selectedPaint.setColor(ColorUtils.setAlphaComponent(color, (int) (Color.alpha(color) * alpha / 255f)));
             canvas.drawPath(path, selectedPaint);
         }
-        // StaticGram: the "Message outline" was only baked into the cached nine-patch, which is skipped
+        // ZevoGram: the "Message outline" was only baked into the cached nine-patch, which is skipped
         // when message tails are removed (exteraStatic → Chats) — draw it on the path route as well.
         if (paintToUse == null && p.getStyle() == Paint.Style.FILL) {
             final int strokeColor = getBubbleStrokeColor();

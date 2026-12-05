@@ -37,7 +37,7 @@ public final class IconObserver {
         }
         Activity activity = fragment.getParentActivity();
         if (activity instanceof LaunchActivity && !IconPickerController.isActive()) {
-            // StaticGram: drawables are also requested off the main thread and during layout; attach the picker later
+            // ZevoGram: drawables are also requested off the main thread and during layout; attach the picker later
             LaunchActivity launchActivity = (LaunchActivity) activity;
             AndroidUtilities.runOnUIThread(() -> IconPickerController.setActive(launchActivity, true));
         }

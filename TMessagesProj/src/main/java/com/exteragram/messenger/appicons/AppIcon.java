@@ -74,7 +74,7 @@ public final class AppIcon {
         if (!isMonet()) {
             return true;
         }
-        // exteraGram limits Monet icons to API 31-32; StaticGram allows every Android 12+ (system_accent colors)
+        // exteraGram limits Monet icons to API 31-32; ZevoGram allows every Android 12+ (system_accent colors)
         return Build.VERSION.SDK_INT >= 31;
     }
 

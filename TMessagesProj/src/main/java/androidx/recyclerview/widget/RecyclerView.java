@@ -1919,7 +1919,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView,
 
         int consumedX = 0;
         int consumedY = 0;
-        // StaticGram: an exception from a bind during the scroll (swallowed up
+        // ZevoGram: an exception from a bind during the scroll (swallowed up
         // the stack by ActionBarLayout.dispatchTouchEvent) must not leave the
         // list "computing a layout" forever: every later notifyDataSetChanged
         // (GapWorker recovery) then crashed with IllegalStateException.
@@ -1974,7 +1974,7 @@ public class RecyclerView extends ViewGroup implements ScrollingView,
             TraceCompat.beginSection(TRACE_HANDLE_ADAPTER_UPDATES_TAG);
             startInterceptRequestLayout();
             onEnterLayoutOrScroll();
-            try { // StaticGram: keep the layout counter balanced on exceptions (see scrollStep)
+            try { // ZevoGram: keep the layout counter balanced on exceptions (see scrollStep)
                 mAdapterHelper.preProcess();
                 if (!mLayoutWasDefered) {
                     if (hasUpdatedView()) {

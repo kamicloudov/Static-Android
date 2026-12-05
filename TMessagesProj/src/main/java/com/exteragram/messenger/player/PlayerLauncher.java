@@ -11,7 +11,7 @@ import org.telegram.ui.Components.AudioPlayerAlert;
 public abstract class PlayerLauncher {
     public static BottomSheet create(Context context, Theme.ResourcesProvider resourcesProvider) {
         MessageObject playingMessageObject = MediaController.getInstance().getPlayingMessageObject();
-        if (playingMessageObject == null || playingMessageObject.isMusic()) { // StaticGram cover-colored music player
+        if (playingMessageObject == null || playingMessageObject.isMusic()) { // ZevoGram cover-colored music player
             BottomSheet musicPlayer = org.telegram.ui.music.MusicPlayerAlert.createIfEnabled(context);
             if (musicPlayer != null) {
                 return musicPlayer;

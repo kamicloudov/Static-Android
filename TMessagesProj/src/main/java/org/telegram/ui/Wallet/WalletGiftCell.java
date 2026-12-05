@@ -30,7 +30,7 @@ class WalletGiftCell extends GiftSheet.GiftCell {
         setStateListAnimator(null);
         // Without a background the hardware path calls dispatchDraw() directly and the drawn scale is never applied.
         setWillNotDraw(false);
-        // StaticGram: a square tile like the other collectibles, without the section backdrop.
+        // ZevoGram: a square tile like the other collectibles, without the section backdrop.
         setTag(RecyclerListView.TAG_NOT_SECTION);
     }
 

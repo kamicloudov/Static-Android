@@ -86,7 +86,7 @@ public abstract class LocaleUtils {
     public static String getActionBarTitle(int i) {
         int titleText = ExteraConfig.getTitleText();
         if (titleText == 0) {
-            return LocaleController.getString(R.string.AppName); // StaticGram: app name
+            return LocaleController.getString(R.string.AppName); // ZevoGram: app name
         }
         if (titleText == 3) {
             return LocaleController.getString(R.string.FilterChats);
@@ -126,7 +126,7 @@ public abstract class LocaleUtils {
                                     runnable2.run();
                                 }
                                 if (com.exteragram.messenger.utils.ExternalTelegram.isExternalUsername(string)) {
-                                    // StaticGram: exteraGram's channels (@exteraPlugins...) exist only in Telegram
+                                    // ZevoGram: exteraGram's channels (@exteraPlugins...) exist only in Telegram
                                     com.exteragram.messenger.utils.ExternalTelegram.openUsername(view.getContext(), string);
                                     return;
                                 }

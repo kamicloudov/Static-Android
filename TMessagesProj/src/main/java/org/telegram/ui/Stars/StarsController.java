@@ -1276,7 +1276,7 @@ public class StarsController {
 
     private boolean paymentFormOpened;
 
-    // StaticGram: bot invoices priced in GRAM come as paymentFormStars with currency "TON" (amount in nanotons).
+    // ZevoGram: bot invoices priced in GRAM come as paymentFormStars with currency "TON" (amount in nanotons).
     public static boolean isTonForm(TLRPC.TL_payments_paymentFormStars form) {
         return form != null && form.invoice != null && LocaleController.isTonCurrency(form.invoice.currency);
     }
@@ -3399,7 +3399,7 @@ public class StarsController {
             if (gifts.isEmpty()) return;
             final GiftsList list = getListById(id);
             if (list != null && insert) {
-                // StaticGram: never insert a gift twice into the cached collection list
+                // ZevoGram: never insert a gift twice into the cached collection list
                 final ArrayList<TL_stars.SavedStarGift> fresh = new ArrayList<>();
                 for (TL_stars.SavedStarGift gift : gifts) {
                     if (!list.contains(gift)) fresh.add(gift);
@@ -3984,7 +3984,7 @@ public class StarsController {
             toPosition = Utilities.clamp(toPosition, gifts.size() - 1, 0);
             if (fromPosition == toPosition) return;
 
-            // StaticGram: after remove() the old clamp to size-1 made the last slot unreachable
+            // ZevoGram: after remove() the old clamp to size-1 made the last slot unreachable
             // and an early return there dropped the gift from the list.
             final TL_stars.SavedStarGift g = gifts.remove(fromPosition);
             gifts.add(toPosition, g);
@@ -3993,7 +3993,7 @@ public class StarsController {
             }
         }
 
-        // StaticGram: gifts dragged inside a collection were never saved — reorderDone() only
+        // ZevoGram: gifts dragged inside a collection were never saved — reorderDone() only
         // handled the pinned order of the main list.
         private boolean collectionOrderChanged;
 
@@ -4420,7 +4420,7 @@ public class StarsController {
     private final ConcurrentHashMap<Integer, Runnable> postponedPaidMessages = new ConcurrentHashMap<>();
 
     private boolean needsUndoButton(MessageObject msg, long payStars) {
-        // StaticGram: paid messages are sent immediately, without the 3-second
+        // ZevoGram: paid messages are sent immediately, without the 3-second
         // "Undo" countdown. To take a paid message back the sender deletes it;
         // the server refunds the Stars while the recipient has not read it yet.
         if (STATICGRAM_SEND_PAID_MESSAGES_IMMEDIATELY) {

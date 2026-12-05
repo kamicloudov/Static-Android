@@ -1316,7 +1316,7 @@ public final class PythonPluginsEngine implements PluginsController.PluginsEngin
                 throw new Exception("Plugin file is no longer available. It may have been moved or deleted.");
             }
             PluginFiles.copy(new File(str), file, true);
-            // StaticGram static analysis: only a file the user reviewed is installed (checked on the copy)
+            // ZevoGram static analysis: only a file the user reviewed is installed (checked on the copy)
             final String analysisError = com.exteragram.messenger.plugins.analyzer.PluginAnalysisGate.checkInstall(file);
             if (analysisError != null) {
                 throw new Exception(analysisError);

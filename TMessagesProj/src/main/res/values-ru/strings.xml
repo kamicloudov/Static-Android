@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">StaticGram</string>
-    <string name="AppNameBeta">StaticGram Beta</string>
+    <string name="AppName">ZevoGram</string>
+    <string name="AppNameBeta">ZevoGram Beta</string>
     <string name="LanguageName">Русский</string>
     <string name="English">Английский</string>
     <string name="LanguageNameInEnglish">Russian</string>
@@ -9,7 +9,7 @@
     <string name="ContinueOnThisLanguage">Продолжить на русском</string>
     <!--signin view-->
     <string name="YourPhone">Ваш телефон</string>
-    <string name="StartText">Проверьте sms в боте @StaticGramAuthBot. Сверьте номера.</string>
+    <string name="StartText">Проверьте sms в боте @ZevoGramAuthBot. Сверьте номера.</string>
     <string name="Country">Страна</string>
     <string name="YourNumber">Номер телефона</string>
     <string name="PhoneNumber">Номер телефона</string>
@@ -209,13 +209,13 @@
     <string name="CheckYourNewEmailSubtitle">Введите код, который пришёл на указанный Вами адрес %1$s.</string>
     <string name="LoginOrSingInWithGoogle">или</string>
     <!--Intro view-->
-    <string name="Page1Title">StaticGram</string>
+    <string name="Page1Title">ZevoGram</string>
     <string name="Page2Title">Быстрый</string>
     <string name="Page3Title">Бесплатный</string>
     <string name="Page4Title">Безопасный</string>
     <string name="Page5Title">Мощный</string>
     <string name="Page6Title">Облачный</string>
-    <string name="Page1Message">Для регистрации перейдите в официального бота **@StaticGramAuthBot** для получения номера.</string>
+    <string name="Page1Message">Для регистрации перейдите в официального бота **@ZevoGramAuthBot** для получения номера.</string>
     <string name="Page2Message">**Telegram** доставляет сообщения быстрее\nлюбого другого приложения.</string>
     <string name="Page3Message">**Telegram** предоставляет бесплатное безлимитное облачное хранилище для чатов и медиа.\n</string>
     <string name="Page4Message">**Telegram** защищает Вашу переписку от злоумышленников.</string>
@@ -273,7 +273,7 @@
     <string name="SgBubbleStrokeTheme">Из темы (серый)</string>
     <string name="SgBubbleStrokeAccent">Акцентный</string>
     <string name="SgBubbleStrokeWhite">Белый</string>
-    <!-- StaticGram: debug menu -->
+    <!-- ZevoGram: debug menu -->
     <string name="SgDebugEnableVoipEffects">Включить аудиоэффекты звонков</string>
     <string name="SgDebugDisableVoipEffects">Выключить аудиоэффекты звонков</string>
     <string name="SgDebugCleanAppUpdate">Сбросить найденное обновление</string>
@@ -324,9 +324,9 @@
     <string name="SgDebugCallForceTcp">Принудительно TCP</string>
     <string name="SgDebugCallDumpStats">Сохранять подробную статистику</string>
     <string name="SgDebugCallConnectionService">Включить ConnectionService</string>
-    <string name="TelegramFAQ">Вопросы о StaticGram</string>
-    <string name="TelegramFeatures">Возможности StaticGram</string>
-    <string name="AskAQuestionInfo">Вопросы о работе StaticGram можно задать здесь. Ответим, как только сможем.\n\nЗагляните также в <![CDATA[<a href=\"https://docs.staticgram.top/faq\">FAQ StaticGram</a>]]>: там есть ответы на большинство вопросов.</string>
+    <string name="TelegramFAQ">Вопросы о ZevoGram</string>
+    <string name="TelegramFeatures">Возможности ZevoGram</string>
+    <string name="AskAQuestionInfo">Вопросы о работе ZevoGram можно задать здесь. Ответим, как только сможем.\n\nЗагляните также в <![CDATA[<a href=\"https://docs.staticgram.top/faq\">FAQ ZevoGram</a>]]>: там есть ответы на большинство вопросов.</string>
     <string name="SgApplyLanguageFileText">Применить язык **%1$s** (%2$s) из этого файла? Вернуть прежний язык можно в Настройки → Язык.</string>
     <string name="SgLanguageImportUnavailable">Не удалось загрузить этот язык. Попробуйте ещё раз через минуту.</string>
     <string name="SgMemberTagColor">Цвет тега</string>
@@ -358,7 +358,7 @@
     <string name="SgKeepAliveHide">Нажмите, чтобы скрыть это уведомление</string>
     <string name="Gift2UpgradeSoldOut">NFT этой коллекции закончились — улучшить подарок нельзя</string>
     <string name="SgCrashTitle">Приложение вылетело</string>
-    <string name="SgCrashText">В прошлый раз StaticGram неожиданно закрылся. Отправить отчёт об ошибке разработчикам? В нём только текст ошибки, версия приложения и модель устройства.</string>
+    <string name="SgCrashText">В прошлый раз ZevoGram неожиданно закрылся. Отправить отчёт об ошибке разработчикам? В нём только текст ошибки, версия приложения и модель устройства.</string>
     <string name="SgCrashSend">Отправить отчёт</string>
     <string name="SgCrashCopy">Скопировать</string>
     <string name="SgProfileIdNotFound">Аккаунт с таким ID не найден.</string>
@@ -366,9 +366,9 @@
     <string name="SgCardGramTitle">Карта GRAM</string>
     <string name="SgCardStarsTitle">Карта Stars</string>
     <string name="SgCardsPublicInfo">Ваши карточки и их балансы видны всем, кто открывает ваш профиль.</string>
-    <string name="SgCardsPromoTitle">Карточки StaticGram</string>
+    <string name="SgCardsPromoTitle">Карточки ZevoGram</string>
     <string name="SgCardsPromoText">Показывайте баланс GRAM и Stars в профиле в виде карточек. Окрасьте их любым своим уникальным подарком и украсьте подарками и стикерами.</string>
-    <string name="SgCardsPromoButton">Купить в @StaticGramApp</string>
+    <string name="SgCardsPromoButton">Купить в @ZevoGramApp</string>
     <string name="SgCardEdit">Изменить</string>
     <string name="SgCardShare">Поделиться</string>
     <string name="SgCardEditGram">Карта GRAM</string>
@@ -433,7 +433,7 @@
     <string name="SgCardShared">Карточка отправлена</string>
     <string name="SgCardErrorUnknown">Что-то пошло не так. Попробуйте ещё раз.</string>
     <string name="SgCardErrorBalance">Недостаточно средств на балансе.</string>
-    <string name="SgCardErrorNotPurchased">Карточки ещё не куплены. Купить можно в @StaticGramApp.</string>
+    <string name="SgCardErrorNotPurchased">Карточки ещё не куплены. Купить можно в @ZevoGramApp.</string>
     <string name="SgCardErrorTooMany">На карте помещается не больше %1$d стикеров.</string>
     <string name="SgCardErrorAnimated">Анимированные и видеостикеры нельзя ставить на карту.</string>
     <string name="SgCardErrorGift">Один из подарков вам больше не принадлежит.</string>
@@ -456,7 +456,7 @@
     <string name="GiftMessageAddHint">Добавить сообщение...</string>
     <string name="GiftMessageAddTitle">Добавить сообщение</string>
     <string name="GiftMessageAddDescription">Вы можете добавить сообщение для **%1$s** или сразу отправить **%2$s**.</string>
-    <!-- StaticGram: Stars and GRAM transfer service messages, fallback while the server language pack has no translation -->
+    <!-- ZevoGram: Stars and GRAM transfer service messages, fallback while the server language pack has no translation -->
     <string name="SgStarsTransferSent">Вы отправили un1 **%1$s**</string>
     <string name="SgStarsTransferSentShort">Вы отправили **%1$s**</string>
     <string name="SgStarsTransferReceived">un1 отправил(а) вам **%1$s**</string>
@@ -482,9 +482,9 @@
     <string name="NotificationGramTransferComment">%1$s отправил(а) вам %2$s: %3$s</string>
     <string name="NotificationGramTransferUnknown">Вы получили %2$s</string>
     <string name="NotificationGramTransferUnknownComment">Вы получили %2$s: %3$s</string>
-    <!-- StaticGram: on-chain NFTs in the wallet -->
+    <!-- ZevoGram: on-chain NFTs in the wallet -->
     <string name="SgNftMoveToWallet">Перенести в кошелёк</string>
-    <string name="SgNftMoveToWalletText">Перенести подарок в кошелёк StaticGram? Он станет NFT в блокчейне StaticGram.</string>
+    <string name="SgNftMoveToWalletText">Перенести подарок в кошелёк ZevoGram? Он станет NFT в блокчейне ZevoGram.</string>
     <string name="SgNftMovedToWallet">Подарок перенесён в кошелёк</string>
     <string name="SgNftMove">Перенести</string>
     <string name="SgNftKeepOnProfile">Оставить на странице профиля</string>
@@ -496,8 +496,8 @@
     <string name="SgNftTransferTitle">Передать NFT</string>
     <string name="SgNftTransferToAddress">Отправить на адрес</string>
     <string name="SgNftTransferToAddressSub">Вставьте адрес кошелька</string>
-    <string name="SgNftTransferToAddressText">Отправить **%1$s** на этот адрес? Если адрес вне StaticGram, NFT покинет StaticGram.</string>
-    <string name="SgNftTransferToUserText">Передать **%1$s** пользователю **%2$s**? NFT попадёт в его кошелёк StaticGram.</string>
+    <string name="SgNftTransferToAddressText">Отправить **%1$s** на этот адрес? Если адрес вне ZevoGram, NFT покинет ZevoGram.</string>
+    <string name="SgNftTransferToUserText">Передать **%1$s** пользователю **%2$s**? NFT попадёт в его кошелёк ZevoGram.</string>
     <string name="SgNftAddressHint">Адрес кошелька</string>
     <string name="SgNftPaste">Вставить</string>
     <string name="SgNftSend">Отправить</string>
@@ -535,7 +535,7 @@
     <string name="SgDnsMyDomains">Мои домены</string>
     <string name="SgDnsMyEmpty">У вас пока нет доменов</string>
     <string name="SgDnsMyError">Не удалось загрузить домены</string>
-    <string name="SgDnsBuyText">NFT домена попадёт в ваш кошелёк StaticGram. Оплата с баланса GRAM.</string>
+    <string name="SgDnsBuyText">NFT домена попадёт в ваш кошелёк ZevoGram. Оплата с баланса GRAM.</string>
     <string name="SgDnsPrice">Цена</string>
     <string name="SgDnsBalance">Ваш баланс</string>
     <string name="SgDnsLowBalance">Недостаточно GRAM</string>
@@ -555,7 +555,7 @@
     <string name="SgDnsPrimaryCleared">Основной домен убран</string>
     <string name="SgDnsWalletRecord">Адрес кошелька</string>
     <string name="SgDnsWalletRecordText">Куда приходят GRAM, отправленные на %1$s.</string>
-    <string name="SgDnsWalletOwn">Ваш кошелёк StaticGram</string>
+    <string name="SgDnsWalletOwn">Ваш кошелёк ZevoGram</string>
     <string name="SgDnsWalletOwnHint">Ваш кошелёк · нажмите, чтобы изменить</string>
     <string name="SgDnsWalletCustomHint">Свой адрес · нажмите, чтобы изменить</string>
     <string name="SgDnsWalletReset">Мой кошелёк</string>
@@ -606,13 +606,13 @@
     <string name="SgMoneyAddressValid">Адрес кошелька</string>
     <string name="SgMoneyExternalUnsupported">Перевод на внешние адреса пока недоступен</string>
     <string name="SgMoneySentToAddress">**%1$s** отправлено на **%2$s**</string>
-    <string name="SgUnsupportedMedia">Это сообщение не поддерживается вашей версией StaticGram. Обновите приложение.</string>
+    <string name="SgUnsupportedMedia">Это сообщение не поддерживается вашей версией ZevoGram. Обновите приложение.</string>
     <string name="SgAppUpdate">Обновить</string>
     <string name="SgUpdateRequiredTitle">Нужно обновление</string>
     <string name="SgUpdateAvailableTitle">Доступно обновление</string>
-    <string name="SgUpdateRequiredHint">Эта версия StaticGram больше не поддерживается. Установите обновление, чтобы продолжить.</string>
-    <string name="SgUpdateVersionAndSize">StaticGram %1$s · %2$s</string>
-    <string name="SgUpdateVersion">StaticGram %1$s</string>
+    <string name="SgUpdateRequiredHint">Эта версия ZevoGram больше не поддерживается. Установите обновление, чтобы продолжить.</string>
+    <string name="SgUpdateVersionAndSize">ZevoGram %1$s · %2$s</string>
+    <string name="SgUpdateVersion">ZevoGram %1$s</string>
     <string name="SgUpdateWhatsNew">Что нового</string>
     <string name="SgUpdateNoNotes">Исправления ошибок и улучшения.</string>
     <string name="SgUpdateNow">Обновить</string>
@@ -624,7 +624,7 @@
     <string name="SgUpdateFailed">Не удалось скачать обновление. Проверьте подключение и повторите или скачайте в браузере.</string>
     <string name="SgUpdateStalled">Загрузка не идёт. Повторите или скачайте обновление в браузере.</string>
     <string name="SgUpdateInstallFailed">Не удалось открыть установщик. Скачайте обновление в браузере.</string>
-    <string name="SgUpdateBar">Обновить StaticGram</string>
+    <string name="SgUpdateBar">Обновить ZevoGram</string>
     <string name="SgUpdateLater">Позже</string>
     <string name="YourVersionIsLatest">У вас последняя версия</string>
     <string name="SgNftLandedInWallet">NFT в кошельке</string>
@@ -644,7 +644,7 @@
     <string name="SgDnsSaleCancelled">Снят с продажи</string>
     <string name="SgDnsSaleRowValue">за %1$s GRAM</string>
     <string name="SgDnsSeller">Продавец</string>
-    <string name="SgDnsBuyListedText">Домен перейдёт в ваш кошелёк StaticGram. Оплата с баланса GRAM.</string>
+    <string name="SgDnsBuyListedText">Домен перейдёт в ваш кошелёк ZevoGram. Оплата с баланса GRAM.</string>
     <string name="SgDnsBoughtListed">Домен куплен, он появится в кошельке через несколько секунд</string>
     <string name="SgDnsPriceChangedNew">Цена изменилась: %1$s GRAM</string>
     <string name="SgDnsForSale">Продаются</string>
@@ -678,7 +678,7 @@
     <string name="SgMusicPlayerSection">Плеер</string>
     <string name="SgMusicClassic">Классический плеер</string>
     <string name="SgMusicClassicInfo">Открывать музыку в классическом плеере вместо этого.</string>
-    <string name="SgMusicNewPlayer">Плеер StaticGram</string>
+    <string name="SgMusicNewPlayer">Плеер ZevoGram</string>
     <string name="SgMusicPlayerHeader">Музыка</string>
     <string name="SgProfileHeader">Профиль</string>
     <string name="SgProfileGiftBubbles">Пузыри с подарками</string>

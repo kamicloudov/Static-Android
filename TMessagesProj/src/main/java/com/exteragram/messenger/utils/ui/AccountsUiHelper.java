@@ -16,7 +16,7 @@ import java.util.function.IntPredicate;
  * exteraGram AccountsUiHelper (AccountsUiHelper.kt), the part used by the navigation drawer:
  * activated accounts ordered by login time, switching and adding an account.
  * The account popup builder (menu()) of exteraGram is not ported: our MainTabsActivity keeps its own selector.
- * StaticGram: account limits follow UserConfig.MAX_ACCOUNT_COUNT / MAX_ACCOUNT_DEFAULT_COUNT (exteraGram has 16).
+ * ZevoGram: account limits follow UserConfig.MAX_ACCOUNT_COUNT / MAX_ACCOUNT_DEFAULT_COUNT (exteraGram has 16).
  */
 public final class AccountsUiHelper {
 

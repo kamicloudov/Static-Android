@@ -580,7 +580,7 @@ public class ProfileActivity2 extends BaseFragment implements
             phoneNumber = null;
         }
 
-        final boolean isFragment = phoneNumber != null && phoneNumber.matches("888\\d{1,12}"); // StaticGram: short +888 numbers too
+        final boolean isFragment = phoneNumber != null && phoneNumber.matches("888\\d{1,12}"); // ZevoGram: short +888 numbers too
         items.add(TextDetailCell.Factory.of(
             ID_PHONE,
             phoneNumber != null ? PhoneFormat.getInstance().format("+" + phoneNumber) : getString(R.string.PhoneHidden),

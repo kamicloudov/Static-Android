@@ -105,7 +105,7 @@ public class AppGlobalConfig {
     public final ConfigInt quickReplyMessagesLimit = ofInt("quick_reply_messages_limit", 20);
     public final ConfigInt ephemeralWelcomeMessagesMax = ofInt("ephemeral_welcome_messages_max", 5);
 
-    // StaticGram: exteraStatic badges (dexaudit/badges-contract.md); document ids may come as strings
+    // ZevoGram: exteraStatic badges (dexaudit/badges-contract.md); document ids may come as strings
     public final ConfigString sgBadgesApiUrl = ofString("sg_badges_api_url", null);
     public final ConfigString sgBadgesBot = ofString("sg_badges_bot", null);
     public final ConfigString sgBadgesShopUrl = ofString("sg_badges_shop_url", null);
@@ -120,11 +120,11 @@ public class AppGlobalConfig {
     // the badge bot supports transfer_init / transfer_claim (exteraGram 13.1.1 SupporterTransfer); false = no transfer button
     public final ConfigBoolean sgBadgesTransfer = ofBoolean("sg_badges_transfer", false);
 
-    // StaticGram: JSON array of positive channel ids (as strings) trusted as plugin sources
+    // ZevoGram: JSON array of positive channel ids (as strings) trusted as plugin sources
     public final ConfigIdList sgTrustedPluginChannels = ofIdList("sg_trusted_plugin_channels");
-    // StaticGram plugin antivirus endpoint (PluginGuard); null = built-in default
+    // ZevoGram plugin antivirus endpoint (PluginGuard); null = built-in default
     public final ConfigString sgPluginCheckUrl = ofString("sg_plugin_check_url", null);
-    // StaticGram plugin catalog: index of the built-in repository (@PluginsBot); null = https://plugins.staticgram.top/catalog/index.json
+    // ZevoGram plugin catalog: index of the built-in repository (@PluginsBot); null = https://plugins.staticgram.top/catalog/index.json
     public final ConfigString sgPluginsCatalogUrl = ofString("sg_plugins_catalog_url", null);
     public final ConfigString sgPluginsCatalogChannel = ofString("sg_plugins_catalog_channel", null);
 
@@ -261,7 +261,7 @@ public class AppGlobalConfig {
                         return true;
                     }
                 } else if (tlValue instanceof TLRPC.TL_jsonString) {
-                    // StaticGram: 64-bit ids (e.g. document ids) do not fit a JSON double, so they may come as strings
+                    // ZevoGram: 64-bit ids (e.g. document ids) do not fit a JSON double, so they may come as strings
                     try {
                         long parsed = Long.parseLong(((TLRPC.TL_jsonString) tlValue).value.trim());
                         if (parsed != value) {

@@ -261,7 +261,7 @@ public class AndroidUtilities {
     public static ThreadLocal<byte[]> bufferLocal = new ThreadLocal<>();
 
     public static Typeface regular() { // exteraGram plugins
-        return Typeface.DEFAULT; // StaticGram ships no rregular.ttf, Roboto Regular is the system default
+        return Typeface.DEFAULT; // ZevoGram ships no rregular.ttf, Roboto Regular is the system default
     }
 
     public static Typeface bold() {
@@ -4800,7 +4800,7 @@ public class AndroidUtilities {
         final TableView tableView = new TableView(activity, null);
         linearLayout.addView(tableView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.FILL_HORIZONTAL, 14, 18, 14, 0));
 
-        // exteraGram: proxy type and country. StaticGram: the country is looked up on ipwho.is only on tap
+        // exteraGram: proxy type and country. ZevoGram: the country is looked up on ipwho.is only on tap
         final com.exteragram.messenger.proxy.ProxyController proxyController = com.exteragram.messenger.proxy.ProxyController.getInstance();
         final SharedConfig.ProxyInfo alertProxyInfo = new SharedConfig.ProxyInfo(settings);
         tableView.addRow(getString(R.string.ProxyType), proxyController.getProxyTypeName(alertProxyInfo));
@@ -4896,7 +4896,7 @@ public class AndroidUtilities {
 
         if (!TextUtils.isEmpty(secret) && !MessagesController.isOfficialProxyHost(address)) {
             final TextView warnView = TextHelper.makeTextView(activity, 14, Theme.key_text_RedRegular, false);
-            warnView.setText(getString(R.string.SgProxyNotForStaticGram));
+            warnView.setText(getString(R.string.SgProxyNotForZevoGram));
             linearLayout.addView(warnView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.FILL_HORIZONTAL, 22, 14, 22, 0));
         }
 

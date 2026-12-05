@@ -1174,7 +1174,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
     @Override
     protected void dispatchDraw(@NonNull Canvas canvas) {
         if (!isLayersLayout && !inPreviewMode && !transitionAnimationPreviewMode) {
-            // StaticGram: the activity window background is empty (ActivityWindowEmptyBackgroundDrawable),
+            // ZevoGram: the activity window background is empty (ActivityWindowEmptyBackgroundDrawable),
             // so any pixel no screen covers in a frame (a sliding/fading screen, a chat whose wallpaper is
             // not drawn yet, a tab switch) kept the previous frame: copies of the profile side by side,
             // smeared lists ("shake"). Clear the whole layout with the theme background every frame.
@@ -1338,7 +1338,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                         layerShadowDrawable.draw(canvas);
                     }
                 }
-            } else if (child == containerViewBack && com.exteragram.messenger.ExteraConfig.getBackScrim()) { // StaticGram: optional, off by default
+            } else if (child == containerViewBack && com.exteragram.messenger.ExteraConfig.getBackScrim()) { // ZevoGram: optional, off by default
                 float opacity = MathUtils.clamp(widthOffset / (float) width, 0, 0.8f);
                 scrimPaint.setColor(Color.argb((int) (120 * opacity), 0x00, 0x00, 0x00));
                 if (overrideWidthOffset != -1) {
@@ -1912,7 +1912,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                     }
                 } else if (ev == null) {
                     if (startedTracking && !animationInProgress && containerView != null) {
-                        // StaticGram ("shake"): a child asked to stop interception (requestDisallowInterceptTouchEvent,
+                        // ZevoGram ("shake"): a child asked to stop interception (requestDisallowInterceptTouchEvent,
                         // e.g. on the CANCEL it got when the swipe took over) while the swipe-back was already
                         // running. The swipe used to be dropped half way: the previous screen stayed attached,
                         // visible and resumed under this one, this screen stayed shifted/scaled in a hardware
@@ -2080,7 +2080,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
         applyPredictiveBackProgress(t, touchY, true); // exteraGram 13.1.1: scaled by predictiveBackIntensity
     }
 
-    // StaticGram: the exteraGram predictive back (closing card + entering rect) drew no previous
+    // ZevoGram: the exteraGram predictive back (closing card + entering rect) drew no previous
     // screen under the card (black + stretched wallpaper) and made the card follow every finger
     // jitter in scale and position. Default now is the Telegram 13.2 predictive back; the card stays
     // available in exteraGram settings → navigation ("Back like in Telegram" off).
@@ -2532,7 +2532,7 @@ public class ActionBarLayout extends FrameLayout implements INavigationLayout, F
                 }
             }
         };
-        // StaticGram: step on vsync (Choreographer) instead of a Handler post, otherwise the
+        // ZevoGram: step on vsync (Choreographer) instead of a Handler post, otherwise the
         // animation advances in uneven steps on 90/120 Hz screens
         if (first) {
             AndroidUtilities.runOnUIThread(stepRunnable);

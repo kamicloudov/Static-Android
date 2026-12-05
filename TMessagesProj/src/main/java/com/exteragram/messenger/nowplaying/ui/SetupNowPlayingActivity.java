@@ -37,7 +37,7 @@ import java.util.Objects;
 
 /**
  * Scrobbling service setup (Last.fm / stats.fm username) — port of exteraGram's Kotlin SetupNowPlayingActivity.
- * On StaticGram the entry point is hidden ({@link NowPlayingController#SETUP_ENABLED}): exteraGram registers the
+ * On ZevoGram the entry point is hidden ({@link NowPlayingController#SETUP_ENABLED}): exteraGram registers the
  * account through its backend/bot, without it nobody else would see the track. The value is only stored locally.
  */
 public class SetupNowPlayingActivity extends BaseFragment {

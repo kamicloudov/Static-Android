@@ -195,11 +195,11 @@ public final class AppearancePreferencesActivity extends BasePreferencesActivity
                 iArr[AppearanceItem.GLASS_MESSAGE_MENU.ordinal()] = 32;
             } catch (NoSuchFieldError unused32) {
             }
-            try { // StaticGram cover-colored music player
+            try { // ZevoGram cover-colored music player
                 iArr[AppearanceItem.MUSIC_PLAYER.ordinal()] = 33;
             } catch (NoSuchFieldError ignored) {
             }
-            try { // StaticGram profile gift bubbles
+            try { // ZevoGram profile gift bubbles
                 iArr[AppearanceItem.PROFILE_GIFT_BUBBLES.ordinal()] = 34;
             } catch (NoSuchFieldError ignored) {
             }
@@ -793,7 +793,7 @@ public final class AppearancePreferencesActivity extends BasePreferencesActivity
             chatListPreviewCell.updateStatus(true);
         }
         getNotificationCenter().postNotificationName(NotificationCenter.currentUserPremiumStatusChanged, new Object[0]);
-        this.parentLayout.rebuildFragments(0); // StaticGram: DialogsActivity sets its title in createView
+        this.parentLayout.rebuildFragments(0); // ZevoGram: DialogsActivity sets its title in createView
     }
 
     private final void handleTabTitleClick() {

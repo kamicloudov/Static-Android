@@ -11,7 +11,7 @@ public final class ExteraServices {
     }
 
     static void start() {
-        // exteraGram ApiController: profiles/badges sync (StaticGram: our badges server from app config)
+        // exteraGram ApiController: profiles/badges sync (ZevoGram: our badges server from app config)
         try {
             com.exteragram.messenger.api.ApiController.init();
         } catch (Throwable t) {

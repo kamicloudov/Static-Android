@@ -210,7 +210,7 @@ void bindRequestToGuid(JNIEnv *env, jclass c, jint instanceNum, jint requestToke
     return ConnectionsManager::getInstance(instanceNum).bindRequestToGuid(requestToken, guid);
 }
 
-// StaticGram dynamic server address (see ConnectionsManager.cpp, SgServerResolver.java).
+// ZevoGram dynamic server address (see ConnectionsManager.cpp, SgServerResolver.java).
 jstring sgVerifyCfgTxt(JNIEnv *env, jclass c, jstring txt) {
     std::string value;
     if (txt != nullptr) {
@@ -244,7 +244,7 @@ void sgApplyServerCandidates(JNIEnv *env, jclass c, jobjectArray ips, jboolean f
     ConnectionsManager::sgApplyServerCandidates(candidates, failover);
 }
 
-// StaticGram: device/install ids for initConnection.params (see SgHwid.java).
+// ZevoGram: device/install ids for initConnection.params (see SgHwid.java).
 static std::string sgJStringToStd(JNIEnv *env, jstring value) {
     std::string result;
     if (value != nullptr) {

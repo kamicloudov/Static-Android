@@ -54,7 +54,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class SenderSelectPopup extends ActionBarPopupWindow {
-    // StaticGram: all accounts have Premium; sendAsPeer.premium_required is ignored.
+    // ZevoGram: all accounts have Premium; sendAsPeer.premium_required is ignored.
     private static final boolean SG_HONOR_PREMIUM_REQUIRED = false;
 
     public final static float SPRING_STIFFNESS = 750f;
@@ -187,7 +187,7 @@ public class SenderSelectPopup extends ActionBarPopupWindow {
                 if (peerId < 0) {
                     TLRPC.Chat chat = messagesController.getChat(-peerId);
                     if (chat != null) {
-                        // StaticGram: every account has Premium, never lock a send-as peer
+                        // ZevoGram: every account has Premium, never lock a send-as peer
                         if (SG_HONOR_PREMIUM_REQUIRED && peerObj.premium_required) {
                             SpannableString str = new SpannableString(TextUtils.ellipsize(chat.title, senderView.title.getPaint(), maxWidth - AndroidUtilities.dp(100), TextUtils.TruncateAt.END) + " d");
                             ColoredImageSpan span = new ColoredImageSpan(R.drawable.msg_mini_premiumlock);

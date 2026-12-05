@@ -259,7 +259,7 @@ public final class MusicLyrics {
         try {
             connection.setConnectTimeout(8000);
             connection.setReadTimeout(10000);
-            connection.setRequestProperty("User-Agent", "StaticGram music player (Android)");
+            connection.setRequestProperty("User-Agent", "ZevoGram music player (Android)");
             connection.setRequestProperty("Accept", "application/json");
             final int code = connection.getResponseCode();
             if (code == 404) {

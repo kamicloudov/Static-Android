@@ -49,7 +49,7 @@ import java.util.function.IntPredicate;
  * exteraGram MainMenuHelper: the main menu (DialogsActivity options popup) and the navigation drawer
  * are built from the same configurable layout (ExteraConfig.mainMenuLayout / mainMenuHiddenItems,
  * edited in AppNavigationPreferencesActivity).
- * StaticGram port: PLUGINS (plus the plugins' own main-menu items) resolves only when the
+ * ZevoGram port: PLUGINS (plus the plugins' own main-menu items) resolves only when the
  * plugin engine is supported; FEED opens the channel feed (feed/ui/FeedActivity); the QR item scans a code
  * and opens it as a link (exteraGram shows its own QRCodeSheet).
  */
@@ -285,7 +285,7 @@ public final class MainMenuHelper {
     }
 
     private static void openBrowser(BaseFragment fragment) {
-        // StaticGram: our SearchEngine has no homepage field (12.10.6), the engine's site root is used instead
+        // ZevoGram: our SearchEngine has no homepage field (12.10.6), the engine's site root is used instead
         SearchEngine engine = SearchEngine.getCurrent();
         String url = engine != null ? engine.search_url : null;
         if (!TextUtils.isEmpty(url)) {
@@ -406,7 +406,7 @@ public final class MainMenuHelper {
         return true;
     }
 
-    // StaticGram: the popup menu keeps Telegram 12's outline icons for the items it already had
+    // ZevoGram: the popup menu keeps Telegram 12's outline icons for the items it already had
     private static int getItemOptionsIcon(MainMenuItem item, int fallback) {
         switch (item) {
             case NEW_GROUP:

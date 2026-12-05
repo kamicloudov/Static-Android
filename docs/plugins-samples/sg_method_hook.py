@@ -7,7 +7,7 @@ from ui.bulletin import BulletinHelper
 __id__ = "sg_method_hook"
 __name__ = "Resume counter"
 __description__ = "Hooks `LaunchActivity.onResume()` and counts how often the app came to the foreground."
-__author__ = "StaticGram"
+__author__ = "ZevoGram"
 __version__ = "1.0.0"
 __icon__ = "exteraPlugins/3"
 __sdk_version__ = ">=1.4.4.3"

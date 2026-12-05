@@ -9,7 +9,7 @@ import org.telegram.messenger.UserObject;
 import org.telegram.tgnet.TLRPC;
 
 /**
- * StaticGram: every way Stars or GRAM reach a user is drawn as the wallet card of
+ * ZevoGram: every way Stars or GRAM reach a user is drawn as the wallet card of
  * {@link WalletActionLayout} (golden Stars card / GRAM card), not only the user-to-user transfers
  * (sgcard.messageActionStarsTransfer, messageActionGramTransfer).
  *
@@ -136,7 +136,7 @@ public final class SgGrantCards {
     /**
      * Name printed on the card: the counterpart of the chat (the sender of an incoming grant, the
      * recipient of an outgoing one), the organizer for a giveaway prize. Service senders (777000)
-     * keep their own name ("StaticGram") instead of "Unknown user": a grant comes from them.
+     * keep their own name ("ZevoGram") instead of "Unknown user": a grant comes from them.
      */
     public static String cardName(int currentAccount, MessageObject msg) {
         if (msg == null || msg.messageOwner == null) return null;
@@ -152,7 +152,7 @@ public final class SgGrantCards {
         if (dialogId == 0) return null;
         final TLRPC.User user = dialogId > 0 ? mc.getUser(dialogId) : null;
         if (user != null && UserObject.isService(user.id) && TextUtils.isEmpty(UserObject.getUserName(user))) {
-            return "StaticGram";
+            return "ZevoGram";
         }
         return DialogObject.getName(mc.getUserOrChat(dialogId));
     }

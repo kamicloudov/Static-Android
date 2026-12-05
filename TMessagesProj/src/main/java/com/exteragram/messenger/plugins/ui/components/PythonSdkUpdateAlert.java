@@ -22,7 +22,7 @@ import java.io.IOException;
 
 /**
  * exteraGram plugins: offer to install a newer Python plugin SDK.
- * exteraGram builds this on its app-update sheet; StaticGram has no such sheet, so it is a plain alert with the same actions.
+ * exteraGram builds this on its app-update sheet; ZevoGram has no such sheet, so it is a plain alert with the same actions.
  */
 public final class PythonSdkUpdateAlert {
 

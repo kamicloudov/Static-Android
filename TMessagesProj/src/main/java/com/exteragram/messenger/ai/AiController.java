@@ -37,7 +37,7 @@ public class AiController {
 
     /**
      * exteraGram shows a "Tap to add an API key" hint in the send-button menu when AI is not configured.
-     * Kept off for StaticGram, so that without a configured service the menu is exactly like in Telegram.
+     * Kept off for ZevoGram, so that without a configured service the menu is exactly like in Telegram.
      */
     public static final boolean SHOW_SETUP_HINT = false;
 
@@ -210,7 +210,7 @@ public class AiController {
         return trimmed.substring(0, 160).trim() + "…";
     }
 
-    /** True only when the selected service has an API key (or a ready on-device model, never on StaticGram). */
+    /** True only when the selected service has an API key (or a ready on-device model, never on ZevoGram). */
     public static boolean canUseAI() {
         Service selected = getInstance().getSelected();
         if (selected.isOnDevice()) {

@@ -6,7 +6,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 /**
- * StaticGram avatar frames v2: a style plus its optional settings (frames-demo/CONTRACT.md).
+ * ZevoGram avatar frames v2: a style plus its optional settings (frames-demo/CONTRACT.md).
  * Wire form: profile list {@code "frame_params": {"palette":"blue","speed":"1.5"}} (strings) and
  * the badge bot query {@code frame <style> key=value ...}. A missing key is the default; unknown
  * keys and values are ignored. Pure Java, no Android dependencies.
@@ -262,7 +262,7 @@ public final class FrameParams {
         return key;
     }
 
-    // StaticGram (perf): the last bitmap-cache key with size and theme, so drawing a frame (up to 30 fps
+    // ZevoGram (perf): the last bitmap-cache key with size and theme, so drawing a frame (up to 30 fps
     // in several list cells) does not build a new String on every draw. Used on the UI thread only.
     private String sizedKey;
     private int sizedSide;

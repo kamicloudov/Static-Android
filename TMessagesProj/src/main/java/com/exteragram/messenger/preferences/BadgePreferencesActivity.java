@@ -53,7 +53,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 /**
- * StaticGram: «exteraStatic бейдж» screen. Shows a preview of the current account's badge.
+ * ZevoGram: «exteraStatic бейдж» screen. Shows a preview of the current account's badge.
  * A custom badge (canChangeBadge) can be edited here: emoji from exteraGram's badge picker
  * (SelectAnimatedEmojiDialog badgePicker mode) and a caption, saved through the inline-query
  * protocol to the badge bot. Otherwise Buy / Upgrade open the shop link from app config.
@@ -460,7 +460,7 @@ public final class BadgePreferencesActivity extends BasePreferencesActivity impl
                 }
                 captionView.setText(caption);
             } else {
-                // no badge yet: show the standard StaticGram badge icon as a hint of what it looks like
+                // no badge yet: show the standard ZevoGram badge icon as a hint of what it looks like
                 if (placeholder == null) {
                     placeholder = new FixedSizeDrawable(getContext().getResources().getDrawable(R.drawable.ic_sg_badge).mutate(), AndroidUtilities.dp(BADGE_SIZE_DP));
                 }

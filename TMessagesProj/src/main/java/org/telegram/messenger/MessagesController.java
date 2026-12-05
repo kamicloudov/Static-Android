@@ -684,7 +684,7 @@ public class MessagesController extends BaseController implements NotificationCe
 
     private static volatile String sgOfficialProxiesJson = "";
 
-    // StaticGram: official proxies, each {title, server, port, secret}
+    // ZevoGram: official proxies, each {title, server, port, secret}
     public static ArrayList<String[]> getOfficialProxies() {
         ArrayList<String[]> res = new ArrayList<>();
         String json = sgOfficialProxiesJson;
@@ -793,7 +793,7 @@ public class MessagesController extends BaseController implements NotificationCe
     public long freezeSinceDate;
     public long freezeUntilDate;
     public String freezeAppealUrl;
-    /** StaticGram: freeze reason shown to the frozen user (app config sg_freeze_reason). */
+    /** ZevoGram: freeze reason shown to the frozen user (app config sg_freeze_reason). */
     public String sgFreezeReason = "";
     public int conferenceCallSizeLimit;
     public boolean callRequestsDisabled;
@@ -2708,7 +2708,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (myself) {
             getConnectionsManager().sendRequest(r, null);
         } else {
-            // StaticGram: the channel status is applied optimistically; if the server refuses
+            // ZevoGram: the channel status is applied optimistically; if the server refuses
             // (e.g. not an admin with change_info), roll it back instead of showing a fake status.
             final TLRPC.EmojiStatus rollbackStatus = prevChannelStatus;
             final boolean rollbackHadStatus = prevChannelHadStatus;
@@ -2745,7 +2745,7 @@ public class MessagesController extends BaseController implements NotificationCe
 
     public void loadAppConfig(boolean force) {
         AndroidUtilities.cancelRunOnUIThread(loadAppConfigRunnable);
-        // StaticGram: keep the periodic refresh alive even if this fetch never answers.
+        // ZevoGram: keep the periodic refresh alive even if this fetch never answers.
         AndroidUtilities.runOnUIThread(loadAppConfigRunnable, 4 * 60 * 1000 + 10);
         if (force) {
             appConfigFetcher.forceRequest(currentAccount, 0);
@@ -6592,7 +6592,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 TLRPC.ChatFull chatFull = fullChats.get(-did);
                 TLRPC.Chat chat = getChat(-did);
                 if (chat != null && !ChatObject.hasAdminRights(chat) && !MessageObject.isEphemeralMessageId(newMsgId) && chatFull != null && chatFull.slowmode_seconds != 0) {
-                    // StaticGram: from the message's server date (see ChatActivityEnterView).
+                    // ZevoGram: from the message's server date (see ChatActivityEnterView).
                     int now = getConnectionsManager().getCurrentTime();
                     int sentAt = args[2] instanceof TLRPC.Message ? ((TLRPC.Message) args[2]).date : 0;
                     if (sentAt <= 0 || sentAt > now) {
@@ -7040,16 +7040,16 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         fromCache = fromCache && user.id / 1000 != 333 && user.id != 777000;
         if (user.id == 777000 && !user.min) {
-            // StaticGram: the service notifications account is always shown as StaticGram
+            // ZevoGram: the service notifications account is always shown as ZevoGram
             // (old caches still had a technical server name in notifications).
-            user.first_name = "StaticGram";
+            user.first_name = "ZevoGram";
             user.last_name = null;
         }
         TLRPC.User oldUser = users.get(user.id);
         if (oldUser == user && !force) {
             return false;
         }
-        // StaticGram: a copy of the own account without a phone (some server answers carry the
+        // ZevoGram: a copy of the own account without a phone (some server answers carry the
         // account as a peer object) must not wipe the known phone, else the profile hides the number.
         if (!user.min && TextUtils.isEmpty(user.phone) && user.id == getUserConfig().getClientUserId()) {
             TLRPC.User known = oldUser != null && !TextUtils.isEmpty(oldUser.phone) ? oldUser : getUserConfig().getCurrentUser();
@@ -8261,7 +8261,7 @@ public class MessagesController extends BaseController implements NotificationCe
             return;
         }
         final SharedPreferences.Editor editor = notificationsPreferences.edit();
-        // StaticGram: after the user closed the bar the server answers with completely empty
+        // ZevoGram: after the user closed the bar the server answers with completely empty
         // peer settings, which also dropped the business-bot bar. Keep it in that case.
         final boolean sgKeepBizBot = settings.flags == 0 && settings.business_bot_id == 0 && notificationsPreferences.getInt("dialog_bar_vis3" + dialogId, 0) == 3;
         if (sgKeepBizBot) {
@@ -9318,7 +9318,7 @@ public class MessagesController extends BaseController implements NotificationCe
         boolean isBlured = accent == null && themeInfo.isBlured;
         boolean isMotion = accent != null ? accent.patternMotion : themeInfo.isMotion;
 
-        // StaticGram: several apply paths (applyThemeFile -> applyTheme -> saveTheme, then the
+        // ZevoGram: several apply paths (applyThemeFile -> applyTheme -> saveTheme, then the
         // caller's own saveTheme) installed the same theme twice in a row, counting 2 installs.
         final String installKey = (info != null ? info.id : 0) + "_" + night + "_" + slug;
         final long nowMs = SystemClock.elapsedRealtime();
@@ -18233,7 +18233,7 @@ public class MessagesController extends BaseController implements NotificationCe
 
     // must be run from Utilities.stageQueue
     /**
-     * StaticGram: gramsrv stamps bot_verification_icon (e.g. the Major mark) on peers only
+     * ZevoGram: gramsrv stamps bot_verification_icon (e.g. the Major mark) on peers only
      * in direct RPC responses (history, dialogs, users.getUsers, ...). Users and channels
      * carried inside pushed updates and get(Channel)Difference come without it, and as
      * they are full (non-min) objects they replaced the cached peer and the badge vanished
@@ -24299,7 +24299,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 cachedChannelRecommendations.put(dialogId, newrec);
                 getNotificationCenter().postNotificationName(NotificationCenter.channelRecommendationsLoaded, dialogId);
             } else if (cachedChannelRecommendations.containsKey(dialogId) && cachedChannelRecommendations.get(dialogId) == null) {
-                // StaticGram: a failed request (timeout, flood) left the null "loading" marker cached for the
+                // ZevoGram: a failed request (timeout, flood) left the null "loading" marker cached for the
                 // whole session, so similar channels never showed again; drop it so the next open retries.
                 cachedChannelRecommendations.remove(dialogId);
             }

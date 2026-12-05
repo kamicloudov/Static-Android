@@ -5,9 +5,9 @@ from ui.bulletin import BulletinHelper
 from ui.settings import Divider, Header, Input, Selector, Switch, Text
 
 __id__ = "sg_hello"
-__name__ = "Hello StaticGram"
+__name__ = "Hello ZevoGram"
 __description__ = "Sample plugin: **settings**, a bulletin and a drawer menu item."
-__author__ = "StaticGram"
+__author__ = "ZevoGram"
 __version__ = "1.0.0"
 __icon__ = "exteraPlugins/1"
 __sdk_version__ = ">=1.4.4.3"

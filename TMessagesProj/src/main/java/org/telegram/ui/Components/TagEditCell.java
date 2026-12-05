@@ -76,7 +76,7 @@ public class TagEditCell extends LinearLayout {
     private boolean isAdmin, isOwner;
     private Utilities.Callback<String> onRankEdited;
     private boolean ignoreEdit;
-    // StaticGram: preview tag color (opaque ARGB, 0 = default rule, -1 = stored chat color)
+    // ZevoGram: preview tag color (opaque ARGB, 0 = default rule, -1 = stored chat color)
     private int tagColor = -1;
 
     public TagEditCell(Context context, int currentAccount, long dialogId, Theme.ResourcesProvider resourcesProvider) {
@@ -331,7 +331,7 @@ public class TagEditCell extends LinearLayout {
         });
         layout.addView(cell, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.FILL_HORIZONTAL, 12, 12, 12, 1.66f));
 
-        // StaticGram: tag color picker. "Auto" keeps the default rule (admin rights red, member tag green).
+        // ZevoGram: tag color picker. "Auto" keeps the default rule (admin rights red, member tag green).
         final int initialColor = MemberTagColors.getInstance(currentAccount).getColor(-dialogId, user.id);
         final int[] pickedColor = new int[] { initialColor };
         cell.setTagColor(initialColor);
@@ -369,7 +369,7 @@ public class TagEditCell extends LinearLayout {
 
             final String originalRank = rank == null ? "" : rank;
             if (currentRank[0].equals(originalRank) && pickedColor[0] != initialColor) {
-                // StaticGram: only the color changed
+                // ZevoGram: only the color changed
                 MemberTagColors.getInstance(currentAccount).send(-dialogId, user, pickedColor[0], err -> {
                     if (err == null) {
                         sheet.dismiss();
@@ -391,7 +391,7 @@ public class TagEditCell extends LinearLayout {
                     m.processUpdates(res, false);
                     sheet.dismiss();
 
-                    // StaticGram: store the picked color; a removed member tag drops its color
+                    // ZevoGram: store the picked color; a removed member tag drops its color
                     final boolean hasTag = !TextUtils.isEmpty(req.rank) || admin || owner;
                     final int newColor = hasTag ? pickedColor[0] : 0;
                     if (newColor != initialColor) {
@@ -445,7 +445,7 @@ public class TagEditCell extends LinearLayout {
 
         final TextView titleView = TextHelper.makeTextView(context, 20, Theme.key_windowBackgroundWhiteBlackText, true);
         titleView.setGravity(Gravity.CENTER);
-        // StaticGram: owner purple, admin with rights red, title-only admin (bought tag) green = unique member tag, member tag gray
+        // ZevoGram: owner purple, admin with rights red, title-only admin (bought tag) green = unique member tag, member tag gray
         final boolean sgUniqueTag = admin && !owner && MemberTagColors.adminWithoutRights(currentAccount, -dialogId, user.id);
         titleView.setText(getString(owner ? R.string.TagInfoOwnerTitle : sgUniqueTag ? R.string.SgTagInfoUniqueTitle : admin ? R.string.TagInfoAdminTitle : R.string.TagInfoMemberTitle));
         layout.addView(titleView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_HORIZONTAL | Gravity.TOP, 32, 15, 32, 0));
@@ -638,7 +638,7 @@ public class TagEditCell extends LinearLayout {
 
     }
 
-    /** StaticGram: row of tag color swatches; the first one ("auto") is the default rule, drawn half red / half green. */
+    /** ZevoGram: row of tag color swatches; the first one ("auto") is the default rule, drawn half red / half green. */
     public static class TagColorPicker extends View {
 
         private final Theme.ResourcesProvider resourcesProvider;

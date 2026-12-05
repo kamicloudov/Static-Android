@@ -18,7 +18,7 @@ import org.telegram.messenger.FileLog;
 import org.telegram.messenger.R;
 
 /**
- * StaticGram: launch animation. The starting window (staticgram_launch_bg, and the empty splash
+ * ZevoGram: launch animation. The starting window (staticgram_launch_bg, and the empty splash
  * icon on Android 12+) is a plain white/black screen; this overlay continues it on top of the
  * already created UI: a paper plane flies in and lands, the red gem springs up under it and the
  * plane becomes the cut-out (raw/staticgram_splash_{light,dark}, 1.5 s, baked from
@@ -31,12 +31,12 @@ import org.telegram.messenger.R;
  * are off. Shown once per process, also when the system restores the activity after killing the
  * idle process (that cold start used to get only the plain starting window).
  */
-public class StaticGramLaunchSplash extends FrameLayout {
+public class ZevoGramLaunchSplash extends FrameLayout {
 
     private static final long EXIT_DURATION = 380;
     private static final long FALLBACK_TIMEOUT = 2600;
     // the gem takes 440 of the 1320 px lottie canvas (1080 + 120 on each side for the wing)
-    private static final int GEM_DP = 157; // StaticGram: x1.4 (was 112)
+    private static final int GEM_DP = 157; // ZevoGram: x1.4 (was 112)
     private static final int BOX_DP = GEM_DP * 1320 / 440;
     // frames are rendered at 3/4 of the box and scaled up: a quarter of the pixels to rasterize
     // while the app is still busy starting
@@ -53,7 +53,7 @@ public class StaticGramLaunchSplash extends FrameLayout {
             if (scale <= 0f) {
                 return;
             }
-            parent.addView(new StaticGramLaunchSplash(parent.getContext()), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            parent.addView(new ZevoGramLaunchSplash(parent.getContext()), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -64,7 +64,7 @@ public class StaticGramLaunchSplash extends FrameLayout {
     private boolean started, exiting;
     private final Runnable exitRunnable = this::exit;
 
-    private StaticGramLaunchSplash(Context context) {
+    private ZevoGramLaunchSplash(Context context) {
         super(context);
         final boolean night = (context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         setBackgroundColor(night ? 0xFF000000 : 0xFFFFFFFF);

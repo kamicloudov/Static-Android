@@ -814,7 +814,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(UItem.asShadow(null));
         }
 
-        // StaticGram: «Деньги» sits where TG 13.1.1 puts its Money row (above the
+        // ZevoGram: «Деньги» sits where TG 13.1.1 puts its Money row (above the
         // settings for the first 4 weeks, then below them), with the same
         // background-less wallet icon.
         final boolean sgMoneyAbove = getConnectionsManager().getCurrentTime() - 1791538462 < 4 * 7 * 24 * 60 * 60;
@@ -824,7 +824,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         }
 
         // exteraGram: entry to the exteraStatic preferences
-        items.add(SettingCell.Factory.of(-1, 0xFFE83030, 0xFFE83030, R.drawable.ic_foreground, getString(R.string.Preferences))); // StaticGram: "exteraStatic settings" / «Настройки exteraStatic»
+        items.add(SettingCell.Factory.of(-1, 0xFFE83030, 0xFFE83030, R.drawable.ic_foreground, getString(R.string.Preferences))); // ZevoGram: "exteraStatic settings" / «Настройки exteraStatic»
         items.add(UItem.asShadow(null));
 
         items.add(SettingCell.Factory.of(1, IconBackgroundColors.BLUE.top, IconBackgroundColors.BLUE.bottom, R.drawable.settings_account, getString(R.string.SettingsAccount), getString(R.string.SettingsAccountInfo)));
@@ -842,7 +842,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(sgMoneyItem());
             items.add(UItem.asShadow(null));
         }
-        if (false && getMessagesController().config.walletAvailable.get()) { // StaticGram: no TON wallet entry
+        if (false && getMessagesController().config.walletAvailable.get()) { // ZevoGram: no TON wallet entry
             final GramWallet wallet = GramWallet.getInstance(currentAccount);
             items.add(SettingCell.Factory.of(25, 0, 0, Theme.isCurrentThemeDark() ? R.drawable.settings_wallet_dark : R.drawable.settings_wallet, TextCell.applyNewSpanTimed(getString(R.string.WalletAttachMoney), 1790679020), null, wallet.getBalance() > 0 ? GramWallet.formatGrams(wallet.getBalance()) : null));
             items.add(UItem.asShadow(null));
@@ -857,7 +857,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(SettingCell.Factory.of(12, 0xFFEFA612, 0xFFE77512, R.drawable.settings_stars, getString(R.string.TelegramStars), null, c.balanceAvailable() && balance > 0 ? compactBalance(c.getBalance()) : ""));
         }
         StarsController.getInstance(currentAccount, true).getBalance();
-        // StaticGram: no «Мои GRAM» row — TG 13.1.1 replaced it with «Деньги».
+        // ZevoGram: no «Мои GRAM» row — TG 13.1.1 replaced it with «Деньги».
 
         TLRPC.TL_attachMenuBots menuBots = MediaDataController.getInstance(UserConfig.selectedAccount).getAttachMenuBots();
         if (menuBots != null && menuBots.bots != null && !menuBots.bots.isEmpty()) {
@@ -905,14 +905,14 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         items.add(UItem.asCustomShadow(versionView));
     }
 
-    /** StaticGram: huge Stars/GRAM balances are shortened (36.5M) so the row title never wraps. */
-    // StaticGram: «Деньги» row: a tile like the other rows (Monet tints it) and the GRAM balance on the right.
+    /** ZevoGram: huge Stars/GRAM balances are shortened (36.5M) so the row title never wraps. */
+    // ZevoGram: «Деньги» row: a tile like the other rows (Monet tints it) and the GRAM balance on the right.
     private UItem sgMoneyItem() {
         StarsController ton = StarsController.getTonInstance(currentAccount);
         long gram = ton.getBalance().amount;
         final CharSequence value = ton.balanceAvailable() && gram > 0 ? compactBalance(ton.getBalance()) : "";
         if (Theme.isCurrentThemeMonet()) {
-            // StaticGram 10.11 (owner): on Monet the row looks like exteraGram: accent tile, dark gem glyph with the sparkle cut out
+            // ZevoGram 10.11 (owner): on Monet the row looks like exteraGram: accent tile, dark gem glyph with the sparkle cut out
             return SettingCell.Factory.of(30, 0xFF1BA4ED, 0xFF148AE2, R.drawable.settings_wallet_monet, getString(R.string.SgMoneyTitle), null, value);
         }
         return SettingCell.Factory.of(30, 0, 0, Theme.isCurrentThemeDark() ? R.drawable.settings_wallet_dark : R.drawable.settings_wallet, getString(R.string.SgMoneyTitle), null, value);
@@ -1439,7 +1439,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             if (iconRes != 0) {
                 iconView.setImageResource(monet && brandIcon ? R.drawable.ic_foreground_static_monet : iconRes);
             }
-            // StaticGram: the Monet logo is an adaptive-icon layer with a wide safe zone; enlarge it to match the other glyphs
+            // ZevoGram: the Monet logo is an adaptive-icon layer with a wide safe zone; enlarge it to match the other glyphs
             final float brandScale = monet && brandIcon ? 1.45f : 1f;
             iconView.setScaleX(brandScale);
             iconView.setScaleY(brandScale);
@@ -1522,7 +1522,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                 this.topColor = topColor;
                 this.bottomColor = bottomColor;
                 this.colorSet = true;
-                if (monet && (topColor != 0 || bottomColor != 0)) { // StaticGram: background-less icons (Деньги) stay without a tile
+                if (monet && (topColor != 0 || bottomColor != 0)) { // ZevoGram: background-less icons (Деньги) stay without a tile
                     topColor = bottomColor = Theme.getColor(Theme.key_chats_actionBackground);
                 }
                 gradient = new LinearGradient(0, 0, 0, dp(28), new int[] { topColor, bottomColor }, new float[] { 0, 1 }, Shader.TileMode.CLAMP);

@@ -176,7 +176,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
 
     public boolean loading;
 
-    // ---- StaticGram profile banner -----------------------------------------------------------
+    // ---- ZevoGram profile banner -----------------------------------------------------------
 
     private static final int SG_BANNER_PICK = 7311;
     private boolean sgBannerUploading;
@@ -292,7 +292,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         int buttonRow = -1;
         int clearRow = -1;
         int shadowRow = -1;
-        // StaticGram profile banner (badge holders only)
+        // ZevoGram profile banner (badge holders only)
         int sgBannerRow = -1;
         int sgBannerRemoveRow = -1;
         int sgBannerInfoRow = -1;

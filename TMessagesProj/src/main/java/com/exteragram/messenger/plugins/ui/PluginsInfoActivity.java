@@ -158,7 +158,7 @@ public final class PluginsInfoActivity extends BasePreferencesActivity implement
         items.add(UItem.asShadow());
         items.add(UItem.asHeader(LocaleController.getString(R.string.Links)));
         items.add(UItem.asButton(PreferenceItem.DOCUMENTATION.getId(), LocaleController.getString(R.string.PluginsDocumentation)).setSearchable(this).setIcon(R.drawable.menu_intro).setLinkAlias("pluginsDocumentation", this));
-        // StaticGram: no "Trusted plugins" link (owner decision)
+        // ZevoGram: no "Trusted plugins" link (owner decision)
         items.add(UItem.asShadow(LocaleUtils.formatWithHtmlURLs(new SpannableString(Html.fromHtml(LocaleController.getString(R.string.PluginsPoweredBy), 0)))));
     }
 

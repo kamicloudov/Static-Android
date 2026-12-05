@@ -1,4 +1,4 @@
-"""StaticGram plugin runtime: native (compiled) plugin code support.
+"""ZevoGram plugin runtime: native (compiled) plugin code support.
 
 Lets plugins ship compiled code the way exteraGram's Chaquopy runtime allows:
 

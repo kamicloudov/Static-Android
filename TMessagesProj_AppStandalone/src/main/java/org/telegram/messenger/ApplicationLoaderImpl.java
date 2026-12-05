@@ -73,7 +73,7 @@ public class ApplicationLoaderImpl extends ApplicationLoader {
 
     @Override
     public boolean openApkInstall(Activity activity, TLRPC.Document document) {
-        // StaticGram: true only when the installer was actually started. Upstream returned true for any
+        // ZevoGram: true only when the installer was actually started. Upstream returned true for any
         // existing file, so a FileProvider/startActivity failure or a truncated file looked like success
         // and the update button silently did nothing.
         try {

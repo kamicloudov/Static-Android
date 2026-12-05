@@ -16,7 +16,7 @@ import java.util.Locale;
 import java.util.UUID;
 
 /**
- * StaticGram: device / install identifiers sent in initConnection.params
+ * ZevoGram: device / install identifiers sent in initConnection.params
  * (sg_hwid, sg_hwid_src, sg_hwid_v, sg_inst) so moderation can link
  * multi-accounts and ban devices. Only a salted SHA-256 of ANDROID_ID (or of the
  * build fingerprint as a fallback) is sent; the raw id never leaves the device.

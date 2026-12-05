@@ -224,14 +224,14 @@ public class ProfileMusicView extends View {
     /** The pill's glass, like the action buttons'; without it the pill is filled with their color. */
     @Nullable
     private BlurredBackgroundDrawable glass;
-    /** StaticGram: the second glass pill of a split pill (balance: GRAM | Stars), see {@link #getGlassPills}. */
+    /** ZevoGram: the second glass pill of a split pill (balance: GRAM | Stars), see {@link #getGlassPills}. */
     @Nullable
     private BlurredBackgroundDrawable glass2;
     private float glassRadius;
     private final RectF glassRect0 = new RectF(), glassRect1 = new RectF();
 
     /**
-     * StaticGram: the glass pills inside rect (the same shapes as {@link #buildPillPath}). Fills out0 (and out1)
+     * ZevoGram: the glass pills inside rect (the same shapes as {@link #buildPillPath}). Fills out0 (and out1)
      * and returns how many: 1 for a plain pill, 2 for a split one.
      */
     protected int getGlassPills(RectF rect, RectF out0, RectF out1) {
@@ -313,12 +313,12 @@ public class ProfileMusicView extends View {
         canvas.drawPath(arrowPath, arrowPaint);
     }
 
-    /** Scale of the whole pill while pressed; StaticGram: the balance pill presses each half on its own. */
+    /** Scale of the whole pill while pressed; ZevoGram: the balance pill presses each half on its own. */
     protected float getPressScale() {
         return bounce.getScale(0.02f);
     }
 
-    /** The pill shape inside rect; StaticGram: the balance pill splits itself in two. */
+    /** The pill shape inside rect; ZevoGram: the balance pill splits itself in two. */
     protected void buildPillPath(Path path, RectF rect) {
         path.addRoundRect(rect, rect.height() / 2f, rect.height() / 2f, Path.Direction.CW);
     }

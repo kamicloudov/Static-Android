@@ -1,0 +1,98 @@
+name: ZevoGram Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - zevogram
+    paths:
+      - 'TMessagesProj/**'
+      - 'TMessagesProj_App/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle.properties'
+      - '.github/workflows/android.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ZevoGram APK (arm64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+
+    steps:
+      - name: Checkout with submodules.
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Free disk space.
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - name: Set up JDK 17.
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK.
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages.
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install \
+            "platforms;android-36" \
+            "build-tools;36.0.0" \
+            "platform-tools" \
+            "ndk;27.2.12479018" \
+            "cmake;3.22.1"
+
+      - name: Set up Gradle.
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      - name: Build debug APK.
+        env:
+          RELEASE_STORE_PASSWORD: zevogram
+          RELEASE_KEY_ALIAS: zevogram
+          RELEASE_KEY_PASSWORD: zevogram
+        run: |
+          chmod +x gradlew
+          ./gradlew :TMessagesProj_App:assembleAfatDebug --no-daemon --stacktrace
+
+      - name: Collect APK.
+        run: |
+          find TMessagesProj_App/build/outputs/apk -name '*.apk' -print
+          mkdir -p artifacts
+          cp TMessagesProj_App/build/outputs/apk/afat/debug/*.apk artifacts/ZevoGram-arm64-debug.apk
+
+      - name: Upload APK.
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZevoGram-Android-arm64-debug
+          path: artifacts/ZevoGram-arm64-debug.apk
+          if-no-files-found: error
+
+      - name: Publish release.
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/zevogram'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-${{ github.run_number }}
+          name: ZevoGram Android build ${{ github.run_number }}
+          files: artifacts/ZevoGram-arm64-debug.apk
+          draft: false
+          prerelease: true
+          generate_release_notes: true

@@ -1,4 +1,4 @@
-"""BasePlugin and the hook/menu data types of the StaticGram open plugin SDK.
+"""BasePlugin and the hook/menu data types of the ZevoGram open plugin SDK.
 
 Contract with the Java engine (PythonPluginsEngine):
 * ``BasePlugin._findPluginClass(module)`` returns the plugin class of a module;

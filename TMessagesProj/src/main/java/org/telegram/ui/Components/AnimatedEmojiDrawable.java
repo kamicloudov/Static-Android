@@ -653,7 +653,7 @@ public class AnimatedEmojiDrawable extends Drawable {
                 svgThumb.overrideWidthAndHeight(512, 512);
             }
             thumbDrawable = svgThumb;
-            // StaticGram: a static image/webp custom emoji (badges, verification icons) stored
+            // ZevoGram: a static image/webp custom emoji (badges, verification icons) stored
             // without a thumbnail has nothing else to draw from, so load the document itself.
             mediaLocation = thumb == null && "image/webp".equals(document.mime_type) ? ImageLocation.getForDocument(document) : null;
             mediaFilter = filter;
@@ -678,7 +678,7 @@ public class AnimatedEmojiDrawable extends Drawable {
                 if ("video/webm".equals(document.mime_type)) {
                     imageReceiver.setImage(null, null, ImageLocation.getForDocument(thumb, document), sizedp + "_" + sizedp, thumbLocation, null, thumbDrawable, document.size, null, document, 1);
                 } else if (MessageObject.isAnimatedStickerDocument(document, true) || "application/x-tgsticker".equals(document.mime_type) && mediaLocation != null) {
-                    // StaticGram: gramsrv serves collectible gift model stickers without thumbs,
+                    // ZevoGram: gramsrv serves collectible gift model stickers without thumbs,
                     // and isAnimatedStickerDocument() requires a thumb for tgs. Without this the
                     // static preview fell through to a null thumb location and never loaded
                     // (e.g. the gift model icon on peerColorCollectible reply backgrounds).
@@ -1284,7 +1284,7 @@ public class AnimatedEmojiDrawable extends Drawable {
             bounds.set(getBounds());
             bounds.offset(offsetX, offsetY);
             final float particlesAlpha = this.particlesAlpha.set(hasParticles);
-            // StaticGram (perf): every badge (lists, chat names) has particles. With particles off in power
+            // ZevoGram (perf): every badge (lists, chat names) has particles. With particles off in power
             // saving they draw nothing, so do not keep redrawing the host view at 15 fps for them either.
             if (particlesAlpha > 0 && particles != null && LiteMode.isEnabled(LiteMode.FLAG_PARTICLES)) {
                 particles.setBounds(bounds);

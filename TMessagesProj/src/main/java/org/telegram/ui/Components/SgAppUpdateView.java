@@ -46,7 +46,7 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 import java.io.File;
 
 /**
- * StaticGram: the app update card shared by the mandatory update screen (BlockingUpdateView)
+ * ZevoGram: the app update card shared by the mandatory update screen (BlockingUpdateView)
  * and the update sheet (UpdateAppAlertDialog).
  *
  * The package is the help.appUpdate document, downloaded in-app through FileLoader. The card
@@ -57,7 +57,7 @@ import java.io.File;
 public class SgAppUpdateView extends LinearLayout implements NotificationCenter.NotificationCenterDelegate {
 
     /** Always the latest published package (the release's own versioned link may already be deleted from /srv/dl). */
-    public static final String BROWSER_DOWNLOAD_URL = "https://dl.staticgram.top/StaticGram.apk";
+    public static final String BROWSER_DOWNLOAD_URL = "https://zevo.me/ZevoGram.apk";
 
     private static final long STALL_TIMEOUT_MS = 25_000;
 
@@ -144,7 +144,7 @@ public class SgAppUpdateView extends LinearLayout implements NotificationCenter.
         imageView = new RLottieImageView(context);
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         int iconSize = inSheet ? 112 : 136;
-        imageView.setImageResource(R.drawable.staticgram_logo); // StaticGram brand v2 (09.11.2026): the app icon (tile + gem) instead of the plane animation
+        imageView.setImageResource(R.drawable.staticgram_logo); // ZevoGram brand v2 (09.11.2026): the app icon (tile + gem) instead of the plane animation
         content.addView(imageView, LayoutHelper.createLinear(iconSize, iconSize, Gravity.CENTER_HORIZONTAL, 0, inSheet ? 20 : 32, 0, 0));
 
         titleView = new TextView(context);

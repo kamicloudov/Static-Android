@@ -1,4 +1,4 @@
-# EXTERA_PORT — карта переноса фич exteraGram 12.10.6 в StaticGram (Android)
+# EXTERA_PORT — карта переноса фич exteraGram 12.10.6 в ZevoGram (Android)
 
 > Составлено 21.10.2026 по декомпиляции `exteraGram-full-universal-20261004.apk` (12.10.6, code 71129; пересобран как exteraStatic).
 > Карта (§0–5) составлена до переноса; итог этапа 1 — §6. Пути `/root/.cache/jadx-extera/out` в §0–5 устарели: используйте `full2` (см. §6).
@@ -48,7 +48,7 @@
     - обновления из `update_beta` / `update_lite_beta`;
     - реклама в ленте `feed_ad*`.
 
-    Для StaticGram их нужно либо отключить, либо переключить на наш backend.
+    Для ZevoGram их нужно либо отключить, либо переключить на наш backend.
 
 ### Методика (как получены цифры)
 - Пакеты exteraGram: `/root/.cache/jadx-extera/out/sources/com/exteragram/messenger` (514 .java). Сторонние импорты собраны `grep ^import`; ссылки с `$`-суффиксом (`Native$`, `GlShader$`, `c.f$`, `org.mvel2.util.Make$Map$`) — это R8-outline, а не реальные зависимости.
@@ -585,7 +585,7 @@
 | Локализация | `utils/localization/Localization`, `localization/LocalizationUtils`, assets `localization_*.bin`, `string_resource_ids.bin`, `raw/strings_discard.xml` | LocaleController: строки Telegram перенесены из `res/values/strings.xml` (осталось 1 017) в бинарные `.bin` |
 | Прочее | `messenger/ResLottieMeta` (у нас это gradle-плагин `org.telegram.lottie-meta` → `lottie_meta.bin`), `ui/AspectRatioFrameLayout`, `ui/Components/StaticgramInvalidateRunnable` (патч exteraStatic из README) | RLottieDrawable; MediaController, ArticleViewer, ChatActivity, PipRoundVideoView, export/ChatViewer |
 
-**Классы, которые есть только у нас** (91: voip/VoIPController*, customtabs, TestActivity, ProfileActivity2, LauncherIconController и т.п.). В основном это мёртвый код, вырезанный R8 в exteraGram, на порт не влияет. Важное исключение — `tgnet/SgServerResolver`, `StaticGramLaunchSplash`, `FeedWidgetConfigActivity`: это наши изменения, их сохраняем.
+**Классы, которые есть только у нас** (91: voip/VoIPController*, customtabs, TestActivity, ProfileActivity2, LauncherIconController и т.п.). В основном это мёртвый код, вырезанный R8 в exteraGram, на порт не влияет. Важное исключение — `tgnet/SgServerResolver`, `ZevoGramLaunchSplash`, `FeedWidgetConfigActivity`: это наши изменения, их сохраняем.
 
 **Плеер.** У exteraGram VideoPlayer, MediaController, FileStreamLoadOperation, pip/*, chromecast/ChromecastFileServer работают на `androidx.media3` (в VideoPlayer 384 ссылки на media3), пакета `com.google.android.exoplayer2` нет. У нас лежат исходники exoplayer2 в `src/main/java/com/google/android/exoplayer2` и `jni/exoplayer`. Хуки, связанные с плеером (preferOriginalQuality, субтитры в VideoPlayer), переносить точечно — на media3 не мигрировать.
 
@@ -627,7 +627,7 @@
 | `com.google.mlkit.nl.languageid` | language-id | LanguageDetector | есть 17.0.6 |
 | `com.google.mlkit.vision.{label,segmentation}` | play-services-mlkit-* | Telegram | есть |
 | `com.google.mlkit.genai.prompt` | com.google.mlkit:genai-prompt (Gemini Nano, AICore) | ai/network/backend/OnDeviceBackend | **нет** |
-| `com.google.firebase.crashlytics/analytics/remoteconfig/sessions/abt` | firebase-crashlytics, firebase-analytics (remoteconfig — транзитивно) | ApplicationLoader (useGoogleCrashlytics/Analytics) | **нет** (у нас messaging, datatransport, appindexing). Для StaticGram **не нужны** — выпилить флаги. |
+| `com.google.firebase.crashlytics/analytics/remoteconfig/sessions/abt` | firebase-crashlytics, firebase-analytics (remoteconfig — транзитивно) | ApplicationLoader (useGoogleCrashlytics/Analytics) | **нет** (у нас messaging, datatransport, appindexing). Для ZevoGram **не нужны** — выпилить флаги. |
 | `com.google.protobuf` | protobuf-javalite | RoundVideoCodecRecorder (апстрим 12.10.6?), Firebase | нет |
 | `com.caverock.androidsvg` | com.caverock:androidsvg(-aar) | icons/IconManager, ReplaceIconBottomSheet (SVG-иконки) | **нет** |
 | `org.simplifiles` | неизвестная Kotlin-библиотека «simplifiles» (`simplifiles.kotlin_module`; archive/files) — вероятно, собственная библиотека команды extera, в Maven не ищется | icons (zip-иконпаки), plugins | **нет** — переписать на java.util.zip/File |
@@ -741,7 +741,7 @@
   | archiveOnPull, disableUnarchiveSwipe | DialogsActivity |
   | customSavePath | MediaController |
   | translationProvider | TranslateAlert2 (фактически это этап 3) |
-  | useGoogleCrashlytics, useGoogleAnalytics | ApplicationLoader — в StaticGram не нужны, ключи оставить «мертвыми» |
+  | useGoogleCrashlytics, useGoogleAnalytics | ApplicationLoader — в ZevoGram не нужны, ключи оставить «мертвыми» |
 - Полный список файлов, где на этапе 1 встречаются `preferences/`, `config/`, `backup/` и `RemoteUtils`: `ui/ProfileActivity` (18: SettingsRegistry, BottomNavigationBar, MainPreferencesActivity, RemoteUtils, AppUtils); `ui/ChatActivity` (14: PreferencesUtils, BackupBottomSheet, BottomNavigationBar); `ui/Components/UItem` (13: SettingsRegistry, CustomPreferenceCell, BasePreferencesActivity); `ui/DialogsActivity` (10: BottomNavigationBar, AppUtils); `ui/Components/SharedMediaLayout` (8: PreferencesUtils, BackupBottomSheet, AppUtils); `messenger/MessagesController` (6: RemoteUtils); `ui/Components/Premium/AdaptiveIconImageView` (6: IconShapeHelper); `ui/SettingsActivity` (5: BottomNavigationBar, MainPreferencesActivity, AppUtils); `ui/PhotoViewer` (3: AppUtils); `ui/ContactsActivity` (3: BottomNavigationBar); `ui/TopicsFragment` (3: BottomNavigationBar); `ui/Components/ViewPagerFixed` (3: AppUtils); `ui/ActionBar/ActionBarLayout` (2: AppUtils); `ui/MainTabsActivity` (2: BottomNavigationBar); `ui/ArticleViewer` (2: AppUtils); `ui/CallLogActivity` (2: BottomNavigationBar); `messenger/LanguageDetector` (2: RuntimeCompatibility); `ui/LanguageSelectActivity` (2: GeneralPreferencesActivity); `ui/LaunchActivity` (1: RemoteUtils); `messenger/ApplicationLoader` (1: RemoteUtils); `ui/Components/ShareAlert` (1: PreferencesUtils); `messenger/NotificationsController` (1: AppUtils); `messenger/MusicPlayerService` (1: AppUtils); `ui/Adapters/DialogsSearchAdapter` (1: RemoteUtils); `ui/ViewPagerActivity` (1: BottomNavigationBar); `ui/RightSlidingDialogContainer` (1: AppUtils); `messenger/video/VideoAds` (1: RemoteUtils).
 
 **Ключи ExteraConfig этапа 1:** вся схема (137 ключей) объявляется сразу, но читаются только ключи групп «Общие» и «Прочее/сервис» из §1.3.
@@ -878,7 +878,7 @@
 - `markwon` уже есть.
 
 **Риски:**
-- ChatActivity и ChatMessageCell — самые большие патчи (≈660 smali-ссылок каждый) поверх наших собственных правок StaticGram. Делать маленькими коммитами по фичам.
+- ChatActivity и ChatMessageCell — самые большие патчи (≈660 smali-ссылок каждый) поверх наших собственных правок ZevoGram. Делать маленькими коммитами по фичам.
 - adblock — закрытый Rust-бинарь от сторонней команды (лицензия и аудит). Альтернатива — свой фильтр на `WebViewClient.shouldInterceptRequest`.
 - Переводчик ходит в Google, Yandex и Microsoft напрямую — нужны приватность и прокси-настройки.
 - В `TranslateController` exteraGram заменяет и Telegram-саммари (`TelegramAiReplacement`), а это уже связь с этапом 4.
@@ -949,7 +949,7 @@
 - `TLRPC`, `TL_iv`, `TL_account` регистрируют `export/api/ExportRequests` (takeout). Эти TL-конструкторы должны поддерживаться нашим gramsrv, иначе экспорт не заработает.
 - `feed/FeedRequestNormalizer` встроен в `ConnectionsManager`.
 - Камера кружков у exteraGram стоит на апстрим-переписке 12.10.6, которой у нас нет.
-- api, badges, now-playing и regdate привязаны к backend'у exteraGram — для StaticGram нужен свой сервер или полное отключение.
+- api, badges, now-playing и regdate привязаны к backend'у exteraGram — для ZevoGram нужен свой сервер или полное отключение.
 - updater тянет APK из каналов exteraGram, его заменить на наш механизм релизов (admin API).
 
 ### Этап 5 — plugins
@@ -995,9 +995,9 @@
    - Boosty и Supporter-шиты;
    - `customSavePath` = "exteraStatic".
 
-   Всё это заменить на StaticGram или выключить. Остальной брендинг держать вне `com.exteragram`, пакет `com.exteragram.messenger` можно оставить ради совместимости с плагинами.
+   Всё это заменить на ZevoGram или выключить. Остальной брендинг держать вне `com.exteragram`, пакет `com.exteragram.messenger` можно оставить ради совместимости с плагинами.
 6. **Ресурсы.** Строки берутся из `extera.xml` (assets), а не из `res`. Drawable для иконпаков — это большой объём (≈1 000 файлов); переносить по мере надобности, по этапам.
-7. **Совместимость с нашими правками:** SgServerResolver, StaticGramLaunchSplash, admin-номера, OAuth и т.д. Особенно в ChatActivity, ProfileActivity, LaunchActivity, ApplicationLoader и ConnectionsManager — это одновременно топ хуков exteraGram и места наших изменений.
+7. **Совместимость с нашими правками:** SgServerResolver, ZevoGramLaunchSplash, admin-номера, OAuth и т.д. Особенно в ChatActivity, ProfileActivity, LaunchActivity, ApplicationLoader и ConnectionsManager — это одновременно топ хуков exteraGram и места наших изменений.
 
 ---
 
@@ -1050,23 +1050,23 @@ less /root/exterastatic-src/decoded/assets/extera_locales/values/extera.xml
 
 ## 7. Отложено владельцем (22.10.2026)
 
-- Сервисы exteraGram (api.exteragram.app, exteraAuthBot, донаты, Boosty) сейчас отключены. Решение «что с ними делать» отложено: вернуться после этапов 2–5 (заменить на свои сервисы StaticGram или убрать совсем).
+- Сервисы exteraGram (api.exteragram.app, exteraAuthBot, донаты, Boosty) сейчас отключены. Решение «что с ними делать» отложено: вернуться после этапов 2–5 (заменить на свои сервисы ZevoGram или убрать совсем).
 
-## 8. Этап 2 — итоги (22.10.2026, versionCode 7082, APK /srv/dl/test/StaticGram-Extera-stage2.apk)
+## 8. Этап 2 — итоги (22.10.2026, versionCode 7082, APK /srv/dl/test/ZevoGram-Extera-stage2.apk)
 
 На устройстве не проверялось — только сборка и проверка логики по коду. Все вставки в org/telegram помечены `// exteraGram`.
 
 **Решения владельца, учтённые на этапе 2:**
-- Папка сохранения по умолчанию — «StaticGram» (`customSavePath`); путь подключён в `MediaController` через `ExteraConfig.getSaveDir()` вместо зашитого «Telegram» (Pictures/Movies/Downloads/Music, API 29+ и ниже). Пустое значение — сохранять в корень.
-- Причина удаления аккаунта: «StaticGram» вместо «ЭКСТЕРАГРАМ».
+- Папка сохранения по умолчанию — «ZevoGram» (`customSavePath`); путь подключён в `MediaController` через `ExteraConfig.getSaveDir()` вместо зашитого «Telegram» (Pictures/Movies/Downloads/Music, API 29+ и ниже). Пустое значение — сохранять в корень.
+- Причина удаления аккаунта: «ZevoGram» вместо «ЭКСТЕРАГРАМ».
 - Ссылки на настройки: генерируются `https://staticgram.top/staticSettings?s=<key>` (`SettingsRegistry.SETTINGS_LINK`) и `sg://staticSettings?s=<key>`. Принимаются также `tg://`/`sg://exteraSettings`, `tg://extera`, `sg://extera`, `https://t.me/exteraSettings?s=` (совместимость). Внутренний `tg://emoji?id=` в LocaleUtils заменён на `sg://emoji?id=`.
-- Главный экран настроек: пункт «Плагины» всегда виден (заглушка «после этапа 5»), Crowdin скрыт, логотип — знак StaticGram цвета акцента в круге 96dp с фоном акцента низкой прозрачности, заголовок 24sp, версия серым.
+- Главный экран настроек: пункт «Плагины» всегда виден (заглушка «после этапа 5»), Crowdin скрыт, логотип — знак ZevoGram цвета акцента в круге 96dp с фоном акцента низкой прозрачности, заголовок 24sp, версия серым.
 - Шапка экранов exteraGram: перенесены glass-методы ActionBar (`setGlassPadding`, `setGlassTitleTextSize`, `setDrawGlassMiddlePill`, `setGlassShadowAlpha`, `refreshTitlePosition`). На экранах настроек средняя капсула не рисуется (только круглая «назад»; капсула появляется лишь при поиске), заголовок 20sp, на главном экране — после ухода логотипа (`setAdaptiveBackground`).
 
 **Ожило (переключатель → место чтения):**
 - Стекло: `glassOutlineStyle` — `BlurredBackgroundDrawable.updateColors`, `blur3/StrokeDrawable` (GLARE = как в Telegram; SOLID — ровная обводка цветом верхнего блика, приближение: full-stroke 12.10.6 не бэкпортирован; HIDDEN — без обводки и тени). `forceBlur` — `SizeNotifierFrameLayout`.
 - Разделители: `dividerStyle` — `Theme.getColor/getDividerColor` (key_divider прозрачен вне LINE), `AndroidUtilities.getShadowHeight`, `DividerCell`. SEGMENTS («Material»-карточки): `RecyclerListView.useSegmentedSections` — каждый пункт отдельная карточка, зазор 2dp, внешние углы `sectionRadius`, внутренние 4dp. `sectionsSeparatedHeaders` (дефолт true, как в exteraGram) — `HeaderCell` (отступ 24, без фона), `RecyclerListView/UniversalRecyclerView/UniversalAdapter` (заголовки вне карточек, без разделителя перед заголовком). `sectionRadius` — радиус секций всех списков с `setSections()` (дефолт 20 вместо телеграмовских 16 — как в exteraGram).
-- ActionBar: `centerTitle` (центрирование заголовка/подзаголовка, доступная ширина как в exteraGram, без анимации перемещения), `hideActionBarStatus` (ActionBar, DialogsActivity, DialogStoriesCell), `titleText` (0 = наш логотип+StaticGram без изменений; 1–3 = username / имя / «Чаты»).
+- ActionBar: `centerTitle` (центрирование заголовка/подзаголовка, доступная ширина как в exteraGram, без анимации перемещения), `hideActionBarStatus` (ActionBar, DialogsActivity, DialogStoriesCell), `titleText` (0 = наш логотип+ZevoGram без изменений; 1–3 = username / имя / «Чаты»).
 - Аватары: `avatarCorners`, `singleCornerRadius`, AvatarCornerType FORUM/COMMUNITY, онлайн-точка в DialogCell/ShareDialogCell, кольцо историй — ~80 файлов (форк; список в коммите). Дефолт 28 = круг, как в Telegram. Форумные аватары в ProfileActivity/PeerColorActivity/ChatAvatarContainer и `rectangularAvatar` ProfileSearchCell оставлены телеграмовскими; GroupCallActivity не тронут.
 - Табы папок: `tabIcons` (FilterTabsView: иконка `filter_*` слева от заголовка, ICONS_ONLY — только иконки), emoticon папки берётся с сервера (`dialogFilter.emoticon`) и кэшируется в prefs `extera_folders` (без миграции таблицы dialog_filter), сохраняется при правке папки (`FilterCreateActivity.saveFilterToServer`). `tabCounterMode` (HIDDEN / UNMUTED через `FolderCounters` в `MessagesStorage.calcUnreadCounters/updateFiltersReadCounter`). `hideAllChats` (вкладка «Все чаты» не добавляется, выбирается первая папка; перетаскивание вкладок в этом режиме отключено).
 - Главный экран: `hideStories` (StoriesController, MessagesController.storiesEnabled, кнопка камеры), `hideFloatingButton`, `hideDialogsSearchBar` (`getSearchFieldHeight()` вместо `dp(SEARCH_FIELD_HEIGHT)` в 24 местах DialogsActivity), pillstack (по умолчанию пусто).
@@ -1095,7 +1095,7 @@ less /root/exterastatic-src/decoded/assets/extera_locales/values/extera.xml
 - `getShadowHeight()`=0 при HIDDEN/SEGMENTS влияет на ~40 мест — проверить, что нет нулевых по высоте теней с логикой деления.
 - Строки `strings_extera.xml` дописывались несколькими агентами — при конфликте переимпортировать `tools/extera-port/importres.py`.
 
-## 9. Этап 3 — итоги (22.10.2026, versionCode 7083, APK /srv/dl/test/StaticGram-Extera-stage3.apk)
+## 9. Этап 3 — итоги (22.10.2026, versionCode 7083, APK /srv/dl/test/ZevoGram-Extera-stage3.apk)
 
 На устройстве не проверялось: проверены только сборка (`assembleAfatStandalone` проходит) и логика по коду. Все вставки в org/telegram помечены `// exteraGram`. Работу делали 6 исполнителей, у каждого свои файлы (переводчик, адблок, ячейки, основные и медиа, экран чата, стекло и шапка). Коммиты — `a9c8734e..HEAD`.
 

@@ -1,4 +1,4 @@
-# Инструменты переноса exteraGram → StaticGram
+# Инструменты переноса exteraGram → ZevoGram
 
 Скрипты, которыми получены Java-исходники `TMessagesProj/src/main/java/com/exteragram` этапа 1.
 Пути внутри скриптов указывают на рабочую папку исполнителя (`$S`/`B`) — поправьте под себя.

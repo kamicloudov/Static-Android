@@ -206,7 +206,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         setBackgroundColorKey(Theme.key_dialogGiftsBackground);
         fixNavigationBarKey(Theme.key_dialogGiftsBackground);
         myGifts = StarsController.getInstance(currentAccount).getProfileGiftsList(UserConfig.getInstance(currentAccount).getClientUserId());
-        // StaticGram: after a transfer the own gifts list is invalidated and not reloaded, so the "My" tab vanished
+        // ZevoGram: after a transfer the own gifts list is invalidated and not reloaded, so the "My" tab vanished
         if (myGifts != null && myGifts.gifts.isEmpty() && !myGifts.endReached) {
             myGifts.load();
         }
@@ -245,7 +245,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                 final BaseFragment.BottomSheetParams bottomSheetParams = new BaseFragment.BottomSheetParams();
                 bottomSheetParams.transitionFromLeft = true;
                 bottomSheetParams.allowNestedScroll = false;
-                // StaticGram: the gift grid (many animated gift stickers + particles) kept rendering
+                // ZevoGram: the gift grid (many animated gift stickers + particles) kept rendering
                 // under the Stars sheet, which made the app lag until the sheet was closed.
                 // Stop drawing it while it is fully covered.
                 final Runnable showGifts = () -> {
@@ -1132,7 +1132,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
         private final ImageView tonOnlySaleView;
         private FrameLayout.LayoutParams tonOnlySaleViewLayout;
 
-        // StaticGram: the "GRAM only" badge and the sender avatar (or lock) share the top-left
+        // ZevoGram: the "GRAM only" badge and the sender avatar (or lock) share the top-left
         // corner; when both are shown, put the badge under the avatar instead of on top of it.
         private void updateTonOnlySalePosition() {
             if (tonOnlySaleViewLayout == null) return;
@@ -1766,7 +1766,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                     cardBackground.setStrokeColors(PREMIUM_STROKE);
                 }
             } else {
-                cardBackground.setStrokeColors(null); // sg (bug 124): every StaticGram user has Premium, the gold "Premium only" frame is noise
+                cardBackground.setStrokeColors(null); // sg (bug 124): every ZevoGram user has Premium, the gold "Premium only" frame is noise
             }
             titleView.setVisibility(View.GONE);
             subtitleView.setVisibility(View.GONE);
@@ -1839,7 +1839,7 @@ public class GiftSheet extends BottomSheetWithRecyclerListView implements Notifi
                     stars = gift.stars + (includeUpgradeInPrice && gift.can_upgrade ? gift.upgrade_stars : 0);
                 }
 
-                // StaticGram: a sold-out shop gift (an auction that is over, a pin without upgrades) says
+                // ZevoGram: a sold-out shop gift (an auction that is over, a pin without upgrades) says
                 // "Ended" instead of a price or "Join" — sold_out alone was not always set for auctions.
                 final boolean ended = !(allowResaleInGifts && gift.availability_resale > 0) && !inResalePage
                     && (gift.sold_out || gift.limited && gift.availability_remains <= 0);

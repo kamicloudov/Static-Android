@@ -2062,7 +2062,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
 
     private VideoRecorder videoEncoder;
 
-    // exteraGram 13.1.1: RoundVideoEncoder replaces the stock VideoRecorder. StaticGram keeps VideoRecorder as the
+    // exteraGram 13.1.1: RoundVideoEncoder replaces the stock VideoRecorder. ZevoGram keeps VideoRecorder as the
     // fallback: it is used when RoundVideoEncoder.isEnabled() is false (repeated failures on this build) or after the
     // new encoder failed to start in this view.
     private volatile RoundVideoEncoder roundEncoder;
@@ -2651,7 +2651,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             }
         }
 
-        /** StaticGram: the new encoder failed before the recording started, record again with the stock recorder. */
+        /** ZevoGram: the new encoder failed before the recording started, record again with the stock recorder. */
         void restartRecording() {
             postRunnable(() -> {
                 recording = false;
@@ -2839,7 +2839,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
 
     // region exteraGram 13.1.1: RoundVideoEncoder integration
 
-    /** StaticGram: the stock VideoRecorder is used when the new encoder is disabled or already failed to start in this view. */
+    /** ZevoGram: the stock VideoRecorder is used when the new encoder is disabled or already failed to start in this view. */
     private boolean shouldUseLegacyRecorder() {
         return useLegacyRecorder || !RoundVideoEncoder.isEnabled();
     }
@@ -2930,7 +2930,7 @@ public class InstantCameraView extends InstantCameraViewBase implements Notifica
             RoundVideoEncoder.reportFailure();
             NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.startAllHeavyOperations, 512);
             if (!encoderRecordingStarted && !encoderFinishRequested && cameraThread != null && cameraFile != null) {
-                // StaticGram: the new encoder could not start, record this message with the stock recorder
+                // ZevoGram: the new encoder could not start, record this message with the stock recorder
                 FileLog.e("InstantCamera RoundVideoEncoder failed to start, falling back to the stock recorder");
                 useLegacyRecorder = true;
                 recordingWithRoundEncoder = false;

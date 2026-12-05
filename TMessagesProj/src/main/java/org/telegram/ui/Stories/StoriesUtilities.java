@@ -197,7 +197,7 @@ public class StoriesUtilities {
             canvas.scale(scale, scale, params.originalAvatarRect.centerX(), params.originalAvatarRect.centerY());
             avatarImage.draw(canvas);
             if (!params.isStoryCell) {
-                // StaticGram avatar frame: only while no story ring is shown, so the ring always wins
+                // ZevoGram avatar frame: only while no story ring is shown, so the ring always wins
                 com.exteragram.messenger.badges.AvatarFrames.drawFor(dialogId, canvas, avatarImage, params.alpha * avatarImage.getAlpha());
             }
             canvas.restore();

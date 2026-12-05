@@ -1163,7 +1163,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
 
     private void showGiftOfferSheet() {
         final TL_stars.TL_starGiftUnique giftUnique = getUniqueGift();
-        // StaticGram: keep the profile gifts list from opening another card while the offer sheet
+        // ZevoGram: keep the profile gifts list from opening another card while the offer sheet
         // is up (it is opened from this card, so it does not ask the guard itself)
         final GiftOfferSheet offerSheet = new GiftOfferSheet(getContext(), currentAccount, DialogObject.getPeerDialogId(giftUnique.owner_id), giftUnique, resourcesProvider, () -> {
             if (closeParentSheet != null) {
@@ -7103,7 +7103,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         }
         setWalletDisplayed(gift, display);
         final int requestId = ++walletDisplayRequestId;
-        // StaticGram: for a gift already in the own chain wallet payments.withdrawStarGift only flips
+        // ZevoGram: for a gift already in the own chain wallet payments.withdrawStarGift only flips
         // its profile placement (keep_on_profile); the cloud password is needed only with 2FA
         final TL_stars.TL_inputSavedStarGiftSlug input = new TL_stars.TL_inputSavedStarGiftSlug();
         input.slug = gift.slug;
@@ -7155,7 +7155,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         updateWalletFooter();
     }
 
-    // ===== StaticGram: on-chain NFTs in the custodial wallet (server docs/chain-nft.md) =====
+    // ===== ZevoGram: on-chain NFTs in the custodial wallet (server docs/chain-nft.md) =====
 
     private long sgSelfId() {
         return UserConfig.getInstance(currentAccount).getClientUserId();
@@ -7180,7 +7180,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         return gift != null && !TextUtils.isEmpty(gift.slug) && walletTransaction == null && getChainNftAddress() != null;
     }
 
-    /** StaticGram: own collectible gifts can always be minted into the own wallet (no wallet_available app config). */
+    /** ZevoGram: own collectible gifts can always be minted into the own wallet (no wallet_available app config). */
     private boolean canMoveToMyWallet() {
         final TL_stars.TL_starGiftUnique gift = getUniqueGift();
         if (gift == null || walletCollectible != null || walletTransaction != null) return false;
@@ -7326,7 +7326,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         });
         fieldLayout.addView(pasteView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, 36, Gravity.RIGHT | Gravity.CENTER_VERTICAL, 0, 0, 6, 0));
         layout.addView(fieldLayout, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 20, 0, 20, 4));
-        // StaticGram: «name.ton» resolves through tondns.resolve; the address shows under the field
+        // ZevoGram: «name.ton» resolves through tondns.resolve; the address shows under the field
         final TextView resolvedView = new TextView(context);
         resolvedView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
         resolvedView.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MONO));
@@ -7705,7 +7705,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         progress.init();
         final TL_account.tmpPassword tmpPassword = getValidTmpPassword();
         if (tmpPassword == null && toWallet) {
-            // StaticGram: the cloud password is asked only when the server wants it (2FA on)
+            // ZevoGram: the cloud password is asked only when the server wants it (2FA on)
             initTONTransfer(new byte[0], null, true, tmpInvalid -> {
                 if (tmpInvalid) {
                     openTONTransferPassword(true, progress, dismiss);
@@ -7803,7 +7803,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                 if (response instanceof TL_stars.starGiftWithdrawalUrl) {
                     Browser.openUrlInSystemBrowser(getContext(), ((TL_stars.starGiftWithdrawalUrl) response).url);
                 } else if (response instanceof TLRPC.TL_boolTrue && walletDisplayAfterPassword != null) {
-                    // StaticGram: the profile-placement toggle of a gift in the wallet, after the password
+                    // ZevoGram: the profile-placement toggle of a gift in the wallet, after the password
                     final boolean display = walletDisplayAfterPassword;
                     walletDisplayAfterPassword = null;
                     walletDisplayConfirmed = display;
@@ -7814,7 +7814,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
                     SGCollectibles.changed(currentAccount);
                 } else if (response instanceof TLRPC.TL_boolTrue) {
                     final TL_stars.TL_starGiftUnique gift = getUniqueGift();
-                    // StaticGram: the mint runs on the server; the wallet list picks it up within seconds
+                    // ZevoGram: the mint runs on the server; the wallet list picks it up within seconds
                     SGChainWallet.getInstance(currentAccount).invalidateSoon();
                     if (gift != null) {
                         SGCollectibles.watch(currentAccount, gift.slug, null, true, getString(R.string.SgNftLandedInWallet), gift.getDocument());

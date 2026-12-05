@@ -452,7 +452,7 @@ public class ChatObject {
         }
 
         public boolean shouldShowPanel() {
-            // StaticGram: keep the join bar for an active voice chat even when nobody is in it
+            // ZevoGram: keep the join bar for an active voice chat even when nobody is in it
             // (participants dropped by a reconnect), otherwise it is only reachable from the profile.
             return call instanceof TLRPC.TL_groupCall || call.participants_count > 0 || call.rtmp_stream || isScheduled();
         }
@@ -1927,7 +1927,7 @@ public class ChatObject {
         if (getBannedRight(chat.banned_rights, action)) {
             return false;
         }
-        // StaticGram: in broadcast channels only admins can do admin actions (change info,
+        // ZevoGram: in broadcast channels only admins can do admin actions (change info,
         // emoji status, pin, invite...). gramsrv may send default_banned_rights with these
         // rights not banned for channels, which made subscribers see edit UI.
         if (chat instanceof TLRPC.TL_channel && chat.broadcast && !chat.megagroup && !chat.monoforum && isAdminAction(action)) {

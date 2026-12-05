@@ -645,7 +645,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                             parseXmp();
                         }
                     } catch (Throwable e) {
-                        FileLog.e(e); // StaticGram: an unreadable file is simply not a live photo
+                        FileLog.e(e); // ZevoGram: an unreadable file is simply not a live photo
                     } finally {
                         parsedXmp = true;
                     }

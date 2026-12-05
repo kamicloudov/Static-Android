@@ -44,7 +44,7 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.ColoredImageSpan;
 
 /**
- * Telegram 13.1.1 2D Money card (WalletCardComponent), ported for StaticGram cards:
+ * Telegram 13.1.1 2D Money card (WalletCardComponent), ported for ZevoGram cards:
  * the GRAM card (kind 0, balance in nanoton) and the Stars card (kind 1). The TON wallet
  * bindings (GramWallet, TL_wallet) are replaced by {@link #setSgCard}.
  */
@@ -98,7 +98,7 @@ public class WalletCardComponent extends FrameLayout {
     private int qrButtonRightPadding;
     private float balanceTransitionProgress;
     private float balanceActionBarWidth;
-    /** StaticGram: the "GRAM" / "STARS" unit after the amount fades out on its way into the action bar. */
+    /** ZevoGram: the "GRAM" / "STARS" unit after the amount fades out on its way into the action bar. */
     private float balanceLabelAlpha = 1f;
 
     private int currentAccount = UserConfig.selectedAccount;
@@ -450,7 +450,7 @@ public class WalletCardComponent extends FrameLayout {
 
     private Runnable onStickerStyleChanged;
 
-    /** StaticGram: the money screen tints its button after the card's background. */
+    /** ZevoGram: the money screen tints its button after the card's background. */
     void setOnStickerStyleChanged(Runnable listener) {
         onStickerStyleChanged = listener;
     }
@@ -482,7 +482,7 @@ public class WalletCardComponent extends FrameLayout {
     }
 
     /**
-     * StaticGram money screen (13.1.1 WalletActivity.updateBalanceTransitionColors): the balance
+     * ZevoGram money screen (13.1.1 WalletActivity.updateBalanceTransitionColors): the balance
      * colours while it moves from the card (0) into the action bar (1).
      */
     public void setBalanceCollapseColors(float progress, int actionBarTextColor) {
@@ -526,7 +526,7 @@ public class WalletCardComponent extends FrameLayout {
         cardHolderView.setText(normalizeHolder(holder));
     }
 
-    // StaticGram: the card font (rmono) has no glyphs for decorative Unicode letters
+    // ZevoGram: the card font (rmono) has no glyphs for decorative Unicode letters
     // (small capitals «ꜱᴄʜɪᴢᴏ», math bold/italic, fullwidth...), so names written with them
     // render with gaps. Fold them to plain letters; anything still missing from the font is
     // drawn with the default typeface.
@@ -797,7 +797,7 @@ public class WalletCardComponent extends FrameLayout {
         };
     }
 
-    /** Fills the card face from a StaticGram card: holder name, id as the card number, balance. */
+    /** Fills the card face from a ZevoGram card: holder name, id as the card number, balance. */
     public void setSgCard(int account, TLRPC.User user, int kind, long balance) {
         currentAccount = account;
         cardKind = kind;
@@ -811,7 +811,7 @@ public class WalletCardComponent extends FrameLayout {
         } else {
             setCardBalance(account, balance);
         }
-        // StaticGram: the fiat line in the user's currency ("≈ 245,90 ₽"), like 13.1.1.
+        // ZevoGram: the fiat line in the user's currency ("≈ 245,90 ₽"), like 13.1.1.
         sgFiatBalance = balance;
         updateSgFiatLine();
         SGFiat.ensureRates(this::updateSgFiatLine);

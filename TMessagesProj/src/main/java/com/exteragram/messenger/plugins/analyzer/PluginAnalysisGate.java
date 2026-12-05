@@ -41,7 +41,7 @@ import java.util.Arrays;
 import java.util.LinkedHashSet;
 
 /**
- * StaticGram: every way a plugin gets onto the device or gets switched on goes through the static
+ * ZevoGram: every way a plugin gets onto the device or gets switched on goes through the static
  * analysis while the "Static analysis" setting is on. exteraGram only analyses in its install sheet;
  * here the engines refuse plugin files whose SHA-256 the user has not seen analysed (install sheet,
  * dev server, bundled plugins, plugin code calling the engines), and enabling an installed plugin that
@@ -56,7 +56,7 @@ public final class PluginAnalysisGate {
     /** Callback text when the user closed the analysis without installing / enabling. */
     public static final String DECLINED = "Installation cancelled by user";
     public static final String NOT_ANALYZED = "Static analysis: this plugin file was not reviewed in the install sheet";
-    public static final String NO_ACTIVITY = "Static analysis: open StaticGram to review this plugin";
+    public static final String NO_ACTIVITY = "Static analysis: open ZevoGram to review this plugin";
 
     private static final int MAX_APPROVED = 512;
     private static final Object lock = new Object();

@@ -26,7 +26,7 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
         super(context);
         setOrientation(1);
         setGravity(17);
-        // StaticGram: the regular app logo (brand v2: red tile, light card with the red gem) on the stock theme; with a theme that
+        // ZevoGram: the regular app logo (brand v2: red tile, light card with the red gem) on the stock theme; with a theme that
         // recolours the accent (custom theme, other accent, monet) the mark follows the theme accent
         final int accent = Theme.getColor(Theme.key_featuredStickers_addButton);
         final boolean themed = isThemedAccent(accent);
@@ -54,7 +54,7 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
         rLottieImageView.setBackgroundColor(0);
         rLottieImageView.setScaleType(themed ? ImageView.ScaleType.FIT_CENTER : ImageView.ScaleType.CENTER_CROP);
         rLottieImageView.setImageDrawable(logo);
-        addView(rLottieImageView, LayoutHelper.createLinear(96, 96, 49, 0, 52, 0, 0)); // StaticGram: below the 56dp action bar (its glass panel covered the top of the logo)
+        addView(rLottieImageView, LayoutHelper.createLinear(96, 96, 49, 0, 52, 0, 0)); // ZevoGram: below the 56dp action bar (its glass panel covered the top of the logo)
         TextView textView = new TextView(context);
         this.titleTextView = textView;
         textView.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
@@ -69,7 +69,7 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
         addView(textView, LayoutHelper.createLinear(-2, -2, 49, 50, 16, 50, 28));
     }
 
-    /** StaticGram: true when the theme recolours the accent away from the StaticGram red. */
+    /** ZevoGram: true when the theme recolours the accent away from the ZevoGram red. */
     private static boolean isThemedAccent(int accent) {
         if (Theme.isCurrentThemeMonet()) {
             return true;
@@ -84,7 +84,7 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
     /* JADX INFO: Access modifiers changed from: private */
     public Path getPath() {
         if (this.shapePath == null) {
-            // StaticGram: a plain rounded square; the system icon mask (Samsung) was resized off the 96dp box
+            // ZevoGram: a plain rounded square; the system icon mask (Samsung) was resized off the 96dp box
             // and cut the logo, so the header no longer follows the system icon shape
             this.shapePath = new Path();
             float size = AndroidUtilities.dpf2(96.0f);

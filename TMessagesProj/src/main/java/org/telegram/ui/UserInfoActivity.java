@@ -394,7 +394,7 @@ public class UserInfoActivity extends UniversalFragment implements NotificationC
             }
         }
         items.add(UItem.asShadow(birthdayInfo));
-        // exteraGram: scrobbling service (exteraGram shows it only to supporters; needs api.exteragram.app, off on StaticGram)
+        // exteraGram: scrobbling service (exteraGram shows it only to supporters; needs api.exteragram.app, off on ZevoGram)
         if (com.exteragram.messenger.nowplaying.NowPlayingController.SETUP_ENABLED && nowPlayingService != null) {
             items.add(SettingsActivity.SettingCell.Factory.of(BUTTON_NOW_PLAYING, IconBackgroundColors.CYAN.top, IconBackgroundColors.CYAN.bottom, R.drawable.msg_filled_data_music, getString(R.string.ScrobblingService), null, nowPlayingService.getDisplayName()));
         }

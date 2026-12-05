@@ -57,7 +57,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * one encoder queue, a separate AudioRecord thread with pooled audio batches, frame timing anchored to
  * the camera timestamps, a pause preview file and explicit COMPLETED / CANCELLED / FAILED results.
  *
- * StaticGram: InstantCameraView keeps the stock VideoRecorder as a fallback. {@link #isEnabled()} turns the
+ * ZevoGram: InstantCameraView keeps the stock VideoRecorder as a fallback. {@link #isEnabled()} turns the
  * new encoder off after repeated failures on this build, and a start failure switches the current recording
  * to the stock recorder.
  */
@@ -103,7 +103,7 @@ public class RoundVideoEncoder {
 
     // endregion
 
-    // region StaticGram fallback gate
+    // region ZevoGram fallback gate
 
     private static SharedPreferences prefs() {
         return MessagesController.getGlobalMainSettings();

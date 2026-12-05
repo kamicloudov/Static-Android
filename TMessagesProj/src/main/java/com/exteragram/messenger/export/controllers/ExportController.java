@@ -162,11 +162,11 @@ public class ExportController extends BaseController {
     }
 
     private static String NormalizePath(ExportSettings exportSettings) {
-        // StaticGram: Downloads/StaticGram/<ChatExport|DataExport>_<date>/ (exteraGram: Downloads/exteraStatic),
+        // ZevoGram: Downloads/ZevoGram/<ChatExport|DataExport>_<date>/ (exteraGram: Downloads/exteraStatic),
         // falls back to the app's external files dir when shared Downloads is not writable
         String stamp = new SimpleDateFormat("yyyy-MM-dd_HH_mm", java.util.Locale.US).format(Calendar.getInstance().getTime());
         String name = (exportSettings.onlySinglePeer() ? "ChatExport_" : "DataExport_") + stamp;
-        File base = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "StaticGram");
+        File base = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "ZevoGram");
         File dir = new File(base, name);
         if (!(dir.exists() || dir.mkdirs()) || !dir.canWrite()) {
             File external = org.telegram.messenger.ApplicationLoader.applicationContext.getExternalFilesDir(null);
@@ -178,13 +178,13 @@ public class ExportController extends BaseController {
 
     private volatile boolean _cancelled;
 
-    /** StaticGram: an export is in progress for this account (started, not finished and not cancelled). */
+    /** ZevoGram: an export is in progress for this account (started, not finished and not cancelled). */
     public static boolean isRunning(int account) {
         ExportController controller = Instance[account];
         return controller != null && controller._settings != null && !controller.stopped();
     }
 
-    /** StaticGram: stop notifying/advancing the current export; requests already in flight finish silently. */
+    /** ZevoGram: stop notifying/advancing the current export; requests already in flight finish silently. */
     public static void cancel(int account) {
         ExportController controller = Instance[account];
         if (controller != null) {
@@ -195,14 +195,14 @@ public class ExportController extends BaseController {
         }
     }
 
-    /** StaticGram: an unexpected exception inside the export; stop it instead of crashing the app. */
+    /** ZevoGram: an unexpected exception inside the export; stop it instead of crashing the app. */
     public static void failed(int account, Throwable e) {
         FileLog.e(e);
         cancel(account);
         showErrorBulletin(LocaleController.formatString(R.string.ExportApiError, e.getClass().getSimpleName() + (e.getMessage() != null ? ": " + e.getMessage() : "")));
     }
 
-    /** StaticGram: drop finished state so a new export can start (exteraGram's controller was single-use). */
+    /** ZevoGram: drop finished state so a new export can start (exteraGram's controller was single-use). */
     public static void reset(int account) {
         synchronized (ExportController.class) {
             Instance[account] = null;
@@ -241,7 +241,7 @@ public class ExportController extends BaseController {
 
     public void fillExportSteps() {
         this._steps.add(ProcessingState.Step.Initializing);
-        // StaticGram: exteraGram skipped DialogsList/Dialogs for a single peer, so a chat export wrote nothing
+        // ZevoGram: exteraGram skipped DialogsList/Dialogs for a single peer, so a chat export wrote nothing
         // (tdesktop adds both whenever chats are exported; the single peer is resolved by requestSinglePeerDialog)
         this._steps.add(ProcessingState.Step.DialogsList);
         if ((this._settings.types & 1) != 0) {

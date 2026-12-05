@@ -6,7 +6,7 @@ from ui.settings import Input, Switch
 __id__ = "sg_send_suffix"
 __name__ = "Message suffix"
 __description__ = "Appends a configurable suffix to every outgoing text message."
-__author__ = "StaticGram"
+__author__ = "ZevoGram"
 __version__ = "1.0.0"
 __icon__ = "exteraPlugins/2"
 __sdk_version__ = ">=1.4.4.3"

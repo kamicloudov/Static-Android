@@ -25,7 +25,7 @@ import java.util.Arrays;
 public class UserConfig extends BaseController {
 
     public static int selectedAccount;
-    // StaticGram: same limits as exteraGram 12.10.6 (8 free / 16 with Premium); plugins
+    // ZevoGram: same limits as exteraGram 12.10.6 (8 free / 16 with Premium); plugins
     // (e.g. Unlim Accounts) expect UserConfig.Instance to have length 16.
     public final static int MAX_ACCOUNT_DEFAULT_COUNT = 8;
     public final static int MAX_ACCOUNT_COUNT = 16;
@@ -320,7 +320,7 @@ public class UserConfig extends BaseController {
             showCallsTab = preferences.getBoolean("showCallsTab", false);
             showContactsTab = preferences.getBoolean("showContactsTab", true);
             suggestContacts = preferences.getBoolean("suggestContacts", true);
-            // StaticGram: gramsrv used to answer contacts.getTopPeers with topPeersDisabled, which
+            // ZevoGram: gramsrv used to answer contacts.getTopPeers with topPeersDisabled, which
             // persisted suggestContacts=false (no inline bots in '@' suggestions). The server now
             // supports top peers: turn suggestions back on once per account and resync hints.
             if (!preferences.getBoolean("sgTopPeersReset1", false)) {

@@ -360,7 +360,7 @@ public class ReplaceIconBottomSheet extends BottomSheet {
                         int read;
                         while ((read = in.read(buffer)) != -1) {
                             total += read;
-                            if (total > 10485760) { // StaticGram: same limit as a file in an icon pack archive
+                            if (total > 10485760) { // ZevoGram: same limit as a file in an icon pack archive
                                 throw new java.io.IOException("Icon file is too large");
                             }
                             out.write(buffer, 0, read);

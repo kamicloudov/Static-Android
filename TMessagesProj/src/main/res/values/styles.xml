@@ -8,7 +8,7 @@
         <item name="android:windowNoTitle">true</item>
         <item name="android:actionBarStyle">@style/ActionBar.Transparent.TMessages.Start</item>
         <item name="android:colorBackground">@android:color/white</item>
-        <!-- StaticGram: pre-Android-12 launch background (white + centered logo layer-list) -->
+        <!-- ZevoGram: pre-Android-12 launch background (white + centered logo layer-list) -->
         <item name="android:windowBackground">@drawable/staticgram_launch_bg</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:textViewStyle">@style/MyTextViewStyle</item>

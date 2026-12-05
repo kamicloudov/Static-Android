@@ -26,10 +26,10 @@ import org.telegram.ui.LaunchActivity;
 
 /**
  * exteraGram intent/deeplink handler, called from LaunchActivity.handleIntent.
- * Settings links (StaticGram): sg://staticSettings?s=alias[&p=plugin], https://staticgram.top/staticSettings?s=alias,
+ * Settings links (ZevoGram): sg://staticSettings?s=alias[&p=plugin], https://staticgram.top/staticSettings?s=alias,
  * sg://extera opens the preferences root. exteraGram's tg://extera and https://t.me/exteraSettings?s= are still accepted.
  * Plugin repositories (exteraGram 13.1.1 catalog): sg://staticPluginRepo?git=<url>, https://staticgram.top/staticPluginRepo?git=<url>
- * and exteraGram's https://t.me/exteraPluginRepo?git=<url> (?c=<channel> opens the channel, StaticGram has no channel repositories).
+ * and exteraGram's https://t.me/exteraPluginRepo?git=<url> (?c=<channel> opens the channel, ZevoGram has no channel repositories).
  * exteraGram also handles tg://export, feed, support, donate, emoji, user, chat, the plugins safe-mode
  * action and opening .extera/.icons files; .plugin files, Elyx archives (.elyx, .eaf, .elyx.zip, .eaf.zip)
  * and the plugins safe-mode action are handled here.
@@ -197,7 +197,7 @@ public final class IntentsController {
                 String alias = data.getQueryParameter("s");
                 String page = data.getQueryParameter("page");
                 if (page != null) {
-                    // StaticGram: sg://staticSettings?page=general|appearance|chats|other|plugins|navigation opens a section directly
+                    // ZevoGram: sg://staticSettings?page=general|appearance|chats|other|plugins|navigation opens a section directly
                     AndroidUtilities.runOnUIThread(() -> {
                         if (LaunchActivity.instance == null) return;
                         org.telegram.ui.ActionBar.BaseFragment f;

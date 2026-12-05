@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 /**
- * StaticGram profile banner picker: the same in-app gallery sheet as the avatar picker
+ * ZevoGram profile banner picker: the same in-app gallery sheet as the avatar picker
  * (ChatAttachAlert with photos and videos, camera tile), opened with {@link ChatAttachAlert#sgBannerPicker}
  * so the photo editor crops freely instead of the square avatar crop. A photo goes to
  * {@link ProfileBannerUpload#startFile} as edited; a video is trimmed to 15 s, muted and re-encoded to

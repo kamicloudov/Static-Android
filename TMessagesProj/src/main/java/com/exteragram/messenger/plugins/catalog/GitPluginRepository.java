@@ -31,7 +31,7 @@ import okio.BufferedSource;
  * Index ("Git") plugin repositories (exteraGram 13.1.1 catalog/GitPluginRepository).
  * A repository is a JSON index (see docs/plugins-catalog-index.md): a GitHub repository with
  * extera-plugins.json at its root (or in a /tree/branch/path folder), or any HTTPS URL of a .json index.
- * The built-in StaticGram catalog is such an index served by @PluginsBot.
+ * The built-in ZevoGram catalog is such an index served by @PluginsBot.
  */
 public final class GitPluginRepository {
 
@@ -39,7 +39,7 @@ public final class GitPluginRepository {
     public static final int SCHEMA_VERSION = 1;
     public static final long MAX_INDEX_SIZE = 1024 * 1024;
     public static final int MAX_CATEGORIES = 3;
-    /** StaticGram: PluginGuard checks files up to 16 MiB only, bigger entries could never be installed. */
+    /** ZevoGram: PluginGuard checks files up to 16 MiB only, bigger entries could never be installed. */
     public static final long MAX_FILE_SIZE = 16L << 20;
     private static final int BUFFER_SIZE = 16384;
 
@@ -66,9 +66,9 @@ public final class GitPluginRepository {
         public final String requirements;
         public final String categories;
         public final Integer updatedAt;
-        /** StaticGram extension: optional download counter, drives the "Popular" sort. */
+        /** ZevoGram extension: optional download counter, drives the "Popular" sort. */
         public final int downloads;
-        /** StaticGram extension (docs §8): the "s<id>" source of sources.json the plugin belongs to, or null. */
+        /** ZevoGram extension (docs §8): the "s<id>" source of sources.json the plugin belongs to, or null. */
         public final String source;
 
         IndexPlugin(String id, String name, String version, String fileUrl, String fileName, String sha256, long size, String description, String author, String icon, String appVersion, String sdkVersion, String requirements, String categories, Integer updatedAt, int downloads, String source) {
@@ -96,7 +96,7 @@ public final class GitPluginRepository {
         public final String name;
         public final String homepage;
         public final List<IndexPlugin> plugins;
-        /** StaticGram extension: optional Telegram channel username whose avatar represents the repository. */
+        /** ZevoGram extension: optional Telegram channel username whose avatar represents the repository. */
         public final String channel;
 
         Index(String name, String homepage, List<IndexPlugin> plugins, String channel) {
@@ -142,7 +142,7 @@ public final class GitPluginRepository {
         };
     }
 
-    /** StaticGram extension (docs §8): one channel repository listed in sources.json. */
+    /** ZevoGram extension (docs §8): one channel repository listed in sources.json. */
     public static final class Source {
         /** "s<number>", stable and unique. */
         public final String id;
@@ -330,7 +330,7 @@ public final class GitPluginRepository {
         }
         List<String> segments = url.pathSegments();
         String last = segments.isEmpty() ? null : segments.get(segments.size() - 1);
-        // exteraGram accepts only .../extera-plugins.json here; StaticGram accepts any .json index
+        // exteraGram accepts only .../extera-plugins.json here; ZevoGram accepts any .json index
         if (last == null || !last.toLowerCase(Locale.ROOT).endsWith(".json")) {
             return null;
         }

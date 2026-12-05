@@ -50,7 +50,7 @@ public abstract class InstantCameraViewBase extends FrameLayout {
             Theme.ResourcesProvider resourcesProvider,
             boolean isNewDesign
     ) {
-        // StaticGram/exteraGram: the exteraGram camera (CameraX, zoom slider, camera choice) stays the default;
+        // ZevoGram/exteraGram: the exteraGram camera (CameraX, zoom slider, camera choice) stays the default;
         // the new 13.1.1 recorder is used only when enabled explicitly in the experimental settings.
         // exteraGram 13.1.1: the 13.1.1 recorder is the default (with exteraGram camera options);
         // the old camera is used when the experimental switch is turned off or Camera 1 is selected.

@@ -1,4 +1,4 @@
-"""StaticGram open plugin SDK: version and bootstrap.
+"""ZevoGram open plugin SDK: version and bootstrap.
 
 This is an independent, clean-room implementation of the publicly documented
 exteraGram plugin API (https://plugins.exteragram.app/docs, SDK 1.4.5.7).

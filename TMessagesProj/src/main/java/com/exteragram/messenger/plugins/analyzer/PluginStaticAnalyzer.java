@@ -25,7 +25,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
 /**
- * exteraGram 13.1.1 "Static analysis" for plugins, StaticGram implementation.
+ * exteraGram 13.1.1 "Static analysis" for plugins, ZevoGram implementation.
  * <p>
  * exteraGram ships a closed native analyzer (libextera_analyzer.so in an isolated service). This one scans
  * the plugin's Python sources: a single .plugin/.py file, every source of an .elyx archive (read through the

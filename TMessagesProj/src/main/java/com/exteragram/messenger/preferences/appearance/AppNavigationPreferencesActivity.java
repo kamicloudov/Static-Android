@@ -77,8 +77,8 @@ public final class AppNavigationPreferencesActivity extends BasePreferencesActiv
                 iArr[AppNavigationItem.TABLET_MODE.ordinal()] = 5;
             } catch (NoSuchFieldError unused5) {
             }
-            iArr[AppNavigationItem.TELEGRAM_PREDICTIVE_BACK.ordinal()] = 6; // StaticGram
-            iArr[AppNavigationItem.BACK_SCRIM.ordinal()] = 7; // StaticGram
+            iArr[AppNavigationItem.TELEGRAM_PREDICTIVE_BACK.ordinal()] = 6; // ZevoGram
+            iArr[AppNavigationItem.BACK_SCRIM.ordinal()] = 7; // ZevoGram
             $EnumSwitchMapping$0 = iArr;
         }
     }
@@ -90,7 +90,7 @@ public final class AppNavigationPreferencesActivity extends BasePreferencesActiv
         PREDICTIVE_BACK_ANIMATION,
         TRANSITION_ANIMATION,
         TABLET_MODE,
-        TELEGRAM_PREDICTIVE_BACK, // StaticGram: appended, ids of the others unchanged
+        TELEGRAM_PREDICTIVE_BACK, // ZevoGram: appended, ids of the others unchanged
         BACK_SCRIM;
 
         public static java.util.List<AppNavigationItem> getEntries() {
@@ -468,7 +468,7 @@ public final class AppNavigationPreferencesActivity extends BasePreferencesActiv
                 this.parentLayout.rebuildFragments(0);
                 return;
             }
-            if (i3 == 7) { // StaticGram: darkening behind on swipe back
+            if (i3 == 7) { // ZevoGram: darkening behind on swipe back
                 toggleBooleanSettingAndRefresh$TMessagesProj(item, new Consumer() {
                     @Override
                     public final void accept(Object obj) {
@@ -477,7 +477,7 @@ public final class AppNavigationPreferencesActivity extends BasePreferencesActiv
                 });
                 return;
             }
-            if (i3 == 6) { // StaticGram: back gesture style
+            if (i3 == 6) { // ZevoGram: back gesture style
                 toggleBooleanSettingAndRefresh$TMessagesProj(item, new Consumer() {
                     @Override
                     public final void accept(Object obj) {

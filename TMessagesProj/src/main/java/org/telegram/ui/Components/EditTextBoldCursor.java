@@ -768,7 +768,7 @@ public class EditTextBoldCursor extends EditTextEffects {
             inlineMath.onTextChanged();
         }
         if (text != null && text.length() == 7 && ".sgdiag".contentEquals(text)) {
-            // StaticGram test builds: typing ".sgdiag" replaces the text with layout metrics (input baseline bug)
+            // ZevoGram test builds: typing ".sgdiag" replaces the text with layout metrics (input baseline bug)
             post(() -> setText(diagnostics()));
         }
         if (transformHintToHeader && !transformHintToHeaderOnFocus) {
@@ -1012,7 +1012,7 @@ public class EditTextBoldCursor extends EditTextEffects {
                 throw new RuntimeException(e);
             }
         }
-        // StaticGram: read the padding BEFORE arming ignoreTop/BottomCount. getTotalPaddingTop() consumes those
+        // ZevoGram: read the padding BEFORE arming ignoreTop/BottomCount. getTotalPaddingTop() consumes those
         // one-shot counters, so calling it after them made TextView.onDraw apply the top padding a second time:
         // the typed text was drawn lower than the cursor (visible with tall fonts, e.g. Samsung custom fonts).
         final int mathClipTop = inlineMath != null ? getTotalPaddingTop() : 0;

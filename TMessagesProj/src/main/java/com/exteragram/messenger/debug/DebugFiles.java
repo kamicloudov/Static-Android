@@ -25,7 +25,7 @@ public final class DebugFiles {
         } catch (Throwable ignore) {
         }
         if (base == null) {
-            // StaticGram: files/temp is exposed through our FileProvider ("temp" path), the cache dir is not
+            // ZevoGram: files/temp is exposed through our FileProvider ("temp" path), the cache dir is not
             base = new File(ApplicationLoader.getFilesDirFixed(), "temp");
         }
         return new File(base, name);

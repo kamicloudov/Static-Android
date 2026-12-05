@@ -62,7 +62,7 @@ for r in refs:
 def write(path, d):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as fp:
-        fp.write('<?xml version="1.0" encoding="utf-8"?>\n<!-- exteraGram 12.10.6 strings imported for the StaticGram port (see EXTERA_PORT.md) -->\n<resources>\n')
+        fp.write('<?xml version="1.0" encoding="utf-8"?>\n<!-- exteraGram 12.10.6 strings imported for the ZevoGram port (see EXTERA_PORT.md) -->\n<resources>\n')
         for k in sorted(d):
             fp.write('    ' + clean(d[k][1]) + '\n')
         fp.write('</resources>\n')

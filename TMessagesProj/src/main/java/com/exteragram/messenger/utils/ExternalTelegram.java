@@ -12,8 +12,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * StaticGram: opens t.me links in the real Telegram app (or a browser) instead of resolving them on
- * the StaticGram server, where exteraGram's channels and our Telegram channels do not exist.
+ * ZevoGram: opens t.me links in the real Telegram app (or a browser) instead of resolving them on
+ * the ZevoGram server, where exteraGram's channels and our Telegram channels do not exist.
  */
 public final class ExternalTelegram {
 

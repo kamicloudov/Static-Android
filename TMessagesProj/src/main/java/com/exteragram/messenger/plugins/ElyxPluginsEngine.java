@@ -551,7 +551,7 @@ public final class ElyxPluginsEngine implements PluginsController.PluginsEngine 
 
     /** Dev server (elyx_changes): reload an installed plugin from its directory, keeping its enabled state. */
     public final void reloadPlugin(final String pluginId, final Utilities.Callback<String> callback) {
-        // StaticGram static analysis: changed files of an enabled plugin are reviewed before they run
+        // ZevoGram static analysis: changed files of an enabled plugin are reviewed before they run
         PluginsController.Companion.runOnPluginsQueue(() -> {
             if (!getEnabledPref(pluginId)) {
                 reloadPluginInternal(pluginId, callback);
@@ -631,7 +631,7 @@ public final class ElyxPluginsEngine implements PluginsController.PluginsEngine 
             if (!new File(filePath).exists()) {
                 throw new Exception("Plugin file is no longer available. It may have been moved or deleted.");
             }
-            // StaticGram static analysis: only an archive the user reviewed is installed
+            // ZevoGram static analysis: only an archive the user reviewed is installed
             final String analysisError = com.exteragram.messenger.plugins.analyzer.PluginAnalysisGate.checkInstall(new File(filePath));
             if (analysisError != null) {
                 throw new Exception(analysisError);

@@ -315,7 +315,7 @@ public class AnimatedEmojiSpan extends ReplacementSpan {
         return moveAnimator != null || scaleAnimator != null;
     }
 
-    // StaticGram: used by EditTextEffects to repair positions of spans whose line was not redrawn.
+    // ZevoGram: used by EditTextEffects to repair positions of spans whose line was not redrawn.
     boolean isPositionLocked() {
         return moveAnimator != null || lockPositionChanging;
     }

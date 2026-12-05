@@ -108,7 +108,7 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
     public static final int TYPE_STAR_GIFT = 2;
     public static final int TYPE_TRANSFER = 3;
     public static final int TYPE_CALL = 4;
-    /** StaticGram: picks the recipient of a GRAM / Stars transfer (gift picker look). */
+    /** ZevoGram: picks the recipient of a GRAM / Stars transfer (gift picker look). */
     public static final int TYPE_SG_MONEY = 5;
 
     private static UserSelectorBottomSheet instance;
@@ -439,7 +439,7 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
                 TLRPC.User user = ((SelectorUserCell) view).getUser();
                 TLRPC.Chat chat = ((SelectorUserCell) view).getChat();
                 if (user == null && chat == null && type == TYPE_SG_MONEY && includeAddressOption) {
-                    // StaticGram «На адрес» for GRAM from «Деньги»
+                    // ZevoGram «На адрес» for GRAM from «Деньги»
                     final Item item = position - 1 >= 0 && position - 1 < items.size() ? items.get(position - 1) : null;
                     if (onUserSelectedListener != null && item != null && item.id == 6) {
                         if (searchField != null) AndroidUtilities.hideKeyboard(searchField.getEditText());
@@ -976,7 +976,7 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
                     icon.setIconSize(dp(24), dp(24));
                     myWalletIcon = icon;
                 }
-                // StaticGram: the custodial wallet on the StaticGram chain (wallet.getState), not the on-device TON one
+                // ZevoGram: the custodial wallet on the ZevoGram chain (wallet.getState), not the on-device TON one
                 final String walletAddress = includeMyWalletOption ? org.telegram.ui.Wallet.SGChainWallet.getInstance(currentAccount).getAddress() : GramWallet.getInstance(currentAccount).getAddress();
                 final CharSequence walletSubtitle;
                 if (tonDays > 0) {
@@ -1199,7 +1199,7 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
         return this;
     }
 
-    // StaticGram: a gift owned by a channel can be transferred to yourself
+    // ZevoGram: a gift owned by a channel can be transferred to yourself
     private boolean includeSelfOption;
     public void addSelfOption() {
         includeSelfOption = true;
@@ -1211,7 +1211,7 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
     public static final long OPTION_MY_GIFTS = -97L;
     public static final long OPTION_ADDRESS = -96L;
 
-    // StaticGram: own collectibles can always be moved into the own chain wallet (no wallet_available)
+    // ZevoGram: own collectibles can always be moved into the own chain wallet (no wallet_available)
     private boolean includeMyWalletOption;
     public void addMyWalletOption() {
         includeMyWalletOption = true;
@@ -1221,7 +1221,7 @@ public class UserSelectorBottomSheet extends BottomSheetWithRecyclerListView imp
         updateItems(false, true);
     }
 
-    // StaticGram: «send to address» (paste field) for NFTs in the chain wallet
+    // ZevoGram: «send to address» (paste field) for NFTs in the chain wallet
     private boolean includeAddressOption;
     private Drawable addressIcon;
     public void addAddressOption() {

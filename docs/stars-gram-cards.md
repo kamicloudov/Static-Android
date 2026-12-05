@@ -1,4 +1,4 @@
-# Stars / GRAM cards in chat (StaticGram)
+# Stars / GRAM cards in chat (ZevoGram)
 
 Owner request (08.11): every way Stars or GRAM reach a user is shown like the
 sgcard Stars transfer: a service line («Вам отправили ⭐ N Stars») and the wallet
@@ -21,7 +21,7 @@ name on the card and the «получено»/«отправлено» corner ri
   Stars icon; GRAM `WalletActionReceivedGrams` (from a user/bot), `SgStarsTransferReceivedYou`
   (from 777000), `WalletActionSentGrams` (outgoing), amounts via `GramWallet.formatGramsWithUnit`.
 * `ChatActionCell`: grants count as wallet-card messages; the card name is the chat
-  counterpart (`SgGrantCards.cardName`: 777000 shows as its own name «StaticGram»,
+  counterpart (`SgGrantCards.cardName`: 777000 shows as its own name «ZevoGram»,
   a prize shows the organizer channel); the GRAM card gets the fiat worth line
   like transfers; a tap opens the existing receipt of that action
   (`openStarsGiftTransaction`: Stars transaction sheet, GRAM wallet receipt for
@@ -34,10 +34,10 @@ name on the card and the «получено»/«отправлено» corner ri
 |---|---|---|---|---|---|
 | 1 | `sgcard.sendStars` user->user (`wallet_card.go SendWalletCardStars`) | sender -> recipient, comment | `sgcard.messageActionStarsTransfer` (gated: `TELESRV_SG_TRANSFER_ACTION_CLIENTS`; others get `messageActionGiftStars`) | golden card | golden card (unchanged) |
 | 2 | Stars bought for a friend (`payments` stars gift purchase, `stars_gift_purchase.go`) | buyer -> friend | `messageActionGiftStars` | gift box «sent you a gift for N Stars» | golden card, «Вы отправили X N Stars» / «Вам отправили N Stars» |
-| 3 | Partner `/v1/partner/stars/credit` with `gift=true` (`partner_stars.go creditGift`) | 777000 -> user | `messageActionGiftStars` | gift box from «Unknown» | golden card «StaticGram» |
+| 3 | Partner `/v1/partner/stars/credit` with `gift=true` (`partner_stars.go creditGift`) | 777000 -> user | `messageActionGiftStars` | gift box from «Unknown» | golden card «ZevoGram» |
 | 4 | Partner `/stars/credit` without gift (`creditSelf`) | no message (self top-up, balance update only) | - | - | - (no message by design) |
 | 5 | Admin `grant-stars` / `grant-stars-all` (`admin/service.go giftAdminStars` -> partner gift) | 777000 -> user | `messageActionGiftStars` | gift box | golden card |
-| 6 | Bot Stars withdrawal «Звёзды придут от StaticGram» (`bot_star_withdrawal.go`) | 777000 -> owner/recipient (+ text receipts) | `messageActionGiftStars` | gift box | golden card |
+| 6 | Bot Stars withdrawal «Звёзды придут от ZevoGram» (`bot_star_withdrawal.go`) | 777000 -> owner/recipient (+ text receipts) | `messageActionGiftStars` | gift box | golden card |
 | 7 | Stars giveaway prize (`rpc/stars_giveaway_settlement.go`) | 777000 -> winner, **plain text only** «🎉 Поздравляем! Вы выиграли N ⭐…» | none (text) | text | **server change (feat/grant-cards):** 777000 `messageActionGiftStars` card + the same text after it |
 | 8 | Giveaway leftover refund to the organizer | 777000 text summary | none (text) | text | text (refund, not a grant; unchanged) |
 | 9 | Admin `compensate` (`admin/ops.go`, `StarsReasonAdjust`) | 777000 text «Вам начислена компенсация: N ⭐.» (optional) | none (text) | text | text (proposal below) |
@@ -46,7 +46,7 @@ name on the card and the «получено»/«отправлено» corner ri
 | 12 | Bot invoice refund (`payment_refunded`) | bot | `messageActionPaymentRefunded` | service line | unchanged |
 | 13 | `gramwallet.send` user->user (`rpc/gramwallet.go`, id `d:<key>`) | sender -> recipient, comment | `messageActionGramTransfer` (legacy profiles: `messageActionGiftTon`) | GRAM card | GRAM card (unchanged) |
 | 14 | Fragment-wallet GRAM transfer (`fragment_wallet.go`, id `w<n>`) | sender -> recipient | `messageActionGramTransfer` (legacy id) | GRAM card | GRAM card (unchanged) |
-| 15 | Partner `/v1/partner/ton/credit` (`admin/partner_ton.go sendPartnerTonGift`) | 777000 -> user | `messageActionGiftTon` | TON gift box «sent you a gift for …» | GRAM card «StaticGram» |
+| 15 | Partner `/v1/partner/ton/credit` (`admin/partner_ton.go sendPartnerTonGift`) | 777000 -> user | `messageActionGiftTon` | TON gift box «sent you a gift for …» | GRAM card «ZevoGram» |
 | 16 | Admin `grant-gram` (`admin/gram.go`, notice=true; bots: no notice) | 777000 -> user | `messageActionGiftTon` | TON gift box | GRAM card |
 | 17 | Bot GRAM withdrawal `withdrawGramBalance` (`rpc/botapi_gram.go`) | bot -> recipient | `messageActionGiftTon` | TON gift box | GRAM card with the bot name, «<bot> отправил(а) вам N GRAM» |
 | 18 | Partner Stars<->GRAM convert (`partner_convert.go`) | no message (own conversion) | - | - | - |
@@ -86,9 +86,9 @@ text are our sgcard.messageActionStarsTransfer (comment) and messageActionGramTr
 caption as that transfer action, the caption as its comment, the transaction id
 prefixed `sggrant:` (tlprofile.GrantTransferIDPrefix):
 
-* clients with the transfer_actions feature (StaticGram Android >= 71629) draw the
+* clients with the transfer_actions feature (ZevoGram Android >= 71629) draw the
   card + caption; `SgGrantCards.isGrantTransfer` keeps the grant look (777000 named
-  «StaticGram» on the card, «Вам отправили N GRAM» line, receipt id without the prefix);
+  «ZevoGram» on the card, «Вам отправили N GRAM» line, receipt id without the prefix);
 * every other client (iOS, tdesktop, Web, official, older Android) always gets the
   grant's own legacy card back (messageActionGiftStars / messageActionGiftTon, prefix
   stripped) regardless of TELESRV_SG_CLIENT_FEATURE_FALLBACK: never "update the app".
@@ -100,11 +100,11 @@ only messages created after the deploy get it.
 
 | Path | Caption |
 |---|---|
-| Admin grant-stars / grant-stars-all | `comment` of the request, else «Подарок от StaticGram» |
+| Admin grant-stars / grant-stars-all | `comment` of the request, else «Подарок от ZevoGram» |
 | Partner /stars/credit gift=true | `comment`, else «Подарок от <buyer_label>», else «Подарок» |
 | Bot Stars withdrawal | «Вывод с бота @bot» |
 | Giveaway prize | «Приз розыгрыша в канале «X»» / «в группе «X»» |
-| Admin grant-gram | `comment`, else «Подарок от StaticGram» |
+| Admin grant-gram | `comment`, else «Подарок от ZevoGram» |
 | Partner /ton/credit | `comment`, else «Пополнение GRAM» |
 | Bot GRAM withdrawal | «Вывод с бота @bot» |
 | Stars bought for a friend | none (the TL purchase input has no message) |

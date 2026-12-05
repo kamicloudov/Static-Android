@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.BottomSheet;
 
 /**
- * StaticGram: the optional update sheet. Same card as the mandatory screen ({@link SgAppUpdateView}):
+ * ZevoGram: the optional update sheet. Same card as the mandatory screen ({@link SgAppUpdateView}):
  * «Обновить» downloads in place with progress (the sheet stays open, the download keeps going in the
  * background if it is closed), then installs; «Скачать в браузере» is the fallback.
  */

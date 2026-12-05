@@ -10,7 +10,7 @@ import org.telegram.messenger.FileLog;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * StaticGram replacement of exteraGram's Room database: the same "extera-database" file and
+ * ZevoGram replacement of exteraGram's Room database: the same "extera-database" file and
  * ProfileDTO table, opened with a plain SQLiteOpenHelper. Kept shape for reflection:
  * {@code ExteraDatabase.INSTANCE.getInstance().getInvalidationTracker().refreshAsync()}.
  */
@@ -134,7 +134,7 @@ public final class ExteraDatabase {
         }
 
         /**
-         * StaticGram avatar frames: a table created by an older build lacks the nullable `frame` /
+         * ZevoGram avatar frames: a table created by an older build lacks the nullable `frame` /
          * `frameParams` columns. Add them and forget the sync watermark, so the next sync is a full
          * list that brings the frames of rows the old build already stored without them.
          */

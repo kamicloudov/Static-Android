@@ -459,7 +459,7 @@ public class AboutLinkCell extends FrameLayout implements Theme.Colorable {
         if (getMeasuredWidth() > 0 && x > getMeasuredWidth() - dp(18)) {
             return null;
         }
-        // StaticGram: only what is actually visible is clickable. A collapsed bio used to also
+        // ZevoGram: only what is actually visible is clickable. A collapsed bio used to also
         // hit-test the full text layout (and hidden next lines), leaving "ghost" link areas.
         if (getHeight() > 0 && y > getHeight()) {
             return null;
@@ -727,7 +727,7 @@ public class AboutLinkCell extends FrameLayout implements Theme.Colorable {
         }
         if (stringBuilder != null && (maxWidth != lastMaxWidth || force)) {
             textLayout = makeTextLayout(stringBuilder, maxWidth);
-            // StaticGram: own bio (more button disabled) is always shown in full; the
+            // ZevoGram: own bio (more button disabled) is always shown in full; the
             // relayout must not bring the "more" toggle back.
             shouldExpand = !moreButtonDisabled && textLayout.getLineCount() >= 4; // && valueTextView.getVisibility() != View.VISIBLE;
 

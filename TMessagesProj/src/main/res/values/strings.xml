@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="AppName">StaticGram</string>
-    <string name="AppNameBeta">StaticGram Beta</string>
+    <string name="AppName">ZevoGram</string>
+    <string name="AppNameBeta">ZevoGram Beta</string>
     <string name="LanguageName">English</string>
     <string name="English">English</string>
     <string name="LanguageNameInEnglish">English</string>
@@ -9,7 +9,7 @@
     <string name="ContinueOnThisLanguage">Continue in English</string>
     <!--signin view-->
     <string name="YourPhone">Your Phone</string>
-    <string name="StartText">Check your SMS in @StaticGramAuthBot. Confirm the number.</string>
+    <string name="StartText">Check your SMS in @ZevoGramAuthBot. Confirm the number.</string>
     <string name="StartTextPasskey">Please enter your phone number\nor **log in using passkey >**</string>
     <string name="Country">Country</string>
     <string name="YourNumber">Your phone number</string>
@@ -1810,15 +1810,15 @@
     <string name="NotificationGroupKickMember">%1$s removed %3$s from the group %2$s</string>
     <string name="NotificationGroupKickYou">%1$s removed you from the group %2$s</string>
     <string name="NotificationGroupLeftMember">%1$s left the group %2$s</string>
-    <string name="NotificationContactJoined">%1$s joined StaticGram!</string>
+    <string name="NotificationContactJoined">%1$s joined ZevoGram!</string>
     <string name="NotificationUnrecognizedDevice">%1$s,\nWe detected a login into your account from a new device on %2$s\n\nDevice: %3$s\nLocation: %4$s\n\nIf this wasn\'t you, you can go to Settings - Privacy and Security - Sessions and terminate that session.\n\nIf you think that somebody logged in to your account against your will, you can enable two-step verification in Privacy and Security settings.\n\nSincerely,\nThe Telegram Team</string>
     <string name="NotificationContactNewPhoto">%1$s updated profile photo</string>
     <string name="NotificationInvitedToGroupByLink">%1$s joined to the group %2$s via invite link</string>
     <string name="NotificationGroupFew">%1$s sent %3$s to the group %2$s</string>
     <string name="NotificationGroupAlbum">%1$s sent an album to the group %2$s</string>
     <string name="NotificationGroupForwardedFew">%1$s forwarded %3$s to the group %2$s</string>
-    <string name="NotificationHiddenName">StaticGram</string>
-    <string name="NotificationHiddenChatName">StaticGram</string>
+    <string name="NotificationHiddenName">ZevoGram</string>
+    <string name="NotificationHiddenChatName">ZevoGram</string>
     <string name="NotificationHiddenChatUserName">User</string>
     <string name="NotificationHiddenMessage">New message</string>
     <string name="Reply">Reply</string>
@@ -1888,7 +1888,7 @@
     <string name="NotificationActionMissedCallConference">You missed a call from %1$s</string>
     <string name="NotificationActionMissedCallConferenceOther_one">You missed a call from %2$s and %1$d other</string>
     <string name="NotificationActionMissedCallConferenceOther_other">You missed a call from %2$s and %1$d others</string>
-    <string name="SecretChatName">StaticGram</string>
+    <string name="SecretChatName">ZevoGram</string>
     <!--contacts view-->
     <string name="SelectContact">Select Contact</string>
     <string name="ShareContactTitle">Share Contact</string>
@@ -2484,12 +2484,12 @@
     <string name="LanguageUnsupportedError">There is no such language.</string>
     <string name="LanguageSame">You are already using this language pack (**%1$s**). You can change your language at any time in Settings.</string>
     <string name="LanguageUnknownCustomAlert">Unfortunately, this custom language pack (**%1$s**) doesn\'t contain data for Telegram Android.</string>
-    <string name="AskAQuestionInfo">Questions about StaticGram can be asked here. We\'ll reply as soon as we can.\n\nPlease take a look at the <![CDATA[<a href=\"https://docs.staticgram.top/faq\">StaticGram FAQ</a>]]>: it has answers to most questions.</string>
+    <string name="AskAQuestionInfo">Questions about ZevoGram can be asked here. We\'ll reply as soon as we can.\n\nPlease take a look at the <![CDATA[<a href=\"https://docs.staticgram.top/faq\">ZevoGram FAQ</a>]]>: it has answers to most questions.</string>
     <string name="AskButton">Ask</string>
-    <string name="TelegramFAQ">StaticGram FAQ</string>
+    <string name="TelegramFAQ">ZevoGram FAQ</string>
     <string name="TelegramFaq">Telegram FAQ</string>
-    <string name="TelegramFeatures">StaticGram Features</string>
-    <string name="TelegramFeaturesUrl">https://staticgram.top/StaticGram</string>
+    <string name="TelegramFeatures">ZevoGram Features</string>
+    <string name="TelegramFeaturesUrl">https://staticgram.top/ZevoGram</string>
     <string name="AddAccount">Add Account</string>
     <string name="SwitchAccountHint">"Long tap to switch accounts"</string>
     <string name="SelectAccount">Select Account</string>
@@ -3968,7 +3968,7 @@
     <string name="DeleteAll">Delete All</string>
     <string name="StopLoadingTitle">Stop loading?</string>
     <string name="StopLoading">Do you want to cancel loading?</string>
-    <string name="UpdateTelegram">Update StaticGram</string>
+    <string name="UpdateTelegram">Update ZevoGram</string>
     <string name="UpdateAppAlert">Sorry, your Telegram app is out of date and can\'t handle this request. Please update Telegram.</string>
     <string name="InvalidPhoneNumber">Invalid phone number. Please check the number and try again.</string>
     <string name="PleaseLoginPassport">Please log in to your Telegram account to use Telegram Passport.</string>
@@ -4217,13 +4217,13 @@
     <string name="ViewMessageStatistic">Message Statistic</string>
     <string name="ViewMessage">Open Message</string>
     <!--Intro view-->
-    <string name="Page1Title">StaticGram</string>
+    <string name="Page1Title">ZevoGram</string>
     <string name="Page2Title">Fast</string>
     <string name="Page3Title">Free</string>
     <string name="Page4Title">Secure</string>
     <string name="Page5Title">Powerful</string>
     <string name="Page6Title">Cloud-Based</string>
-    <string name="Page1Message">To register, go to the official bot **@StaticGramAuthBot** to get your number.</string>
+    <string name="Page1Message">To register, go to the official bot **@ZevoGramAuthBot** to get your number.</string>
     <string name="Page2Message">**Telegram** delivers messages faster than\nany other application.</string>
     <string name="Page3Message">**Telegram** provides free unlimited cloud storage for chats and media.</string>
     <string name="Page4Message">**Telegram** keeps your messages safe\nfrom hacker attacks.</string>
@@ -11303,7 +11303,7 @@
     <string name="SgBubbleStrokeTheme">From theme (gray)</string>
     <string name="SgBubbleStrokeAccent">Accent</string>
     <string name="SgBubbleStrokeWhite">White</string>
-    <!-- StaticGram: debug menu -->
+    <!-- ZevoGram: debug menu -->
     <string name="SgDebugEnableVoipEffects">Enable voip audio effects</string>
     <string name="SgDebugDisableVoipEffects">Disable voip audio effects</string>
     <string name="SgDebugCleanAppUpdate">Clean app update</string>
@@ -11382,7 +11382,7 @@
     <string name="SgKeepAliveChannel">Background connection</string>
     <string name="SgKeepAliveHide">Tap to hide this notification</string>
     <string name="SgCrashTitle">The app crashed</string>
-    <string name="SgCrashText">StaticGram closed unexpectedly last time. Send the error report to the developers? It contains only the error text, app version and device model.</string>
+    <string name="SgCrashText">ZevoGram closed unexpectedly last time. Send the error report to the developers? It contains only the error text, app version and device model.</string>
     <string name="SgCrashSend">Send report</string>
     <string name="SgCrashCopy">Copy</string>
     <string name="SgProfileIdNotFound">There is no account with this ID.</string>
@@ -11390,9 +11390,9 @@
     <string name="SgCardGramTitle">GRAM card</string>
     <string name="SgCardStarsTitle">Stars card</string>
     <string name="SgCardsPublicInfo">Your cards and their balances are shown to everyone who opens your profile.</string>
-    <string name="SgCardsPromoTitle">StaticGram Cards</string>
+    <string name="SgCardsPromoTitle">ZevoGram Cards</string>
     <string name="SgCardsPromoText">Show your GRAM and Stars balance on your profile as cards. Colour them with any of your unique gifts and decorate them with gifts and stickers.</string>
-    <string name="SgCardsPromoButton">Get cards in @StaticGramApp</string>
+    <string name="SgCardsPromoButton">Get cards in @ZevoGramApp</string>
     <string name="SgCardEdit">Edit</string>
     <string name="SgCardShare">Share</string>
     <string name="SgCardEditGram">GRAM card</string>
@@ -11457,7 +11457,7 @@
     <string name="SgCardShared">Card sent</string>
     <string name="SgCardErrorUnknown">Something went wrong. Please try again.</string>
     <string name="SgCardErrorBalance">Not enough funds on your balance.</string>
-    <string name="SgCardErrorNotPurchased">Cards are not purchased yet. Get them in @StaticGramApp.</string>
+    <string name="SgCardErrorNotPurchased">Cards are not purchased yet. Get them in @ZevoGramApp.</string>
     <string name="SgCardErrorTooMany">A card can hold up to %1$d stickers.</string>
     <string name="SgCardErrorAnimated">Animated and video stickers can\'t be placed on a card.</string>
     <string name="SgCardErrorGift">One of the gifts is no longer yours.</string>
@@ -11773,13 +11773,13 @@
     <string name="NotificationGramTransferComment">%1$s sent you %2$s: %3$s</string>
     <string name="NotificationGramTransferUnknown">You received %2$s</string>
     <string name="NotificationGramTransferUnknownComment">You received %2$s: %3$s</string>
-    <!-- StaticGram: Stars transfer service message (sgcard.messageActionStarsTransfer) -->
+    <!-- ZevoGram: Stars transfer service message (sgcard.messageActionStarsTransfer) -->
     <string name="SgStarsTransferSent">You sent un1 **%1$s**</string>
     <string name="SgStarsTransferSentShort">You sent **%1$s**</string>
     <string name="SgStarsTransferReceived">un1 sent you **%1$s**</string>
     <string name="SgStarsTransferReceivedSomeone">Someone sent you **%1$s**</string>
     <string name="SgStarsTransferReceivedYou">You received **%1$s**</string>
-    <!-- StaticGram: Stars amount without the star emoji (the icon is a span) -->
+    <!-- ZevoGram: Stars amount without the star emoji (the icon is a span) -->
     <string name="SgStarsAmount_one">%d Star</string>
     <string name="SgStarsAmount_other">%d Stars</string>
     <string name="NotificationSgStarsTransfer">%1$s sent you %2$s</string>
@@ -11845,9 +11845,9 @@
     <string name="NoPaidMessagesTokenUsed">un1 used your QR code and can message you for free</string>
     <string name="NoPaidMessagesTokenUsedOut">You used the QR code of un1 and can message them for free</string>
     <string name="NoPaidMessagesTokenImported">You can now message **%1$s** for free.</string>
-    <!-- StaticGram: on-chain NFTs in the wallet -->
+    <!-- ZevoGram: on-chain NFTs in the wallet -->
     <string name="SgNftMoveToWallet">Move to Wallet</string>
-    <string name="SgNftMoveToWalletText">Move this gift to your StaticGram wallet? It becomes an NFT on the StaticGram chain.</string>
+    <string name="SgNftMoveToWalletText">Move this gift to your ZevoGram wallet? It becomes an NFT on the ZevoGram chain.</string>
     <string name="SgNftMovedToWallet">Gift moved to your wallet</string>
     <string name="SgNftMove">Move</string>
     <string name="SgNftKeepOnProfile">Keep showing on my profile</string>
@@ -11859,8 +11859,8 @@
     <string name="SgNftTransferTitle">Transfer NFT</string>
     <string name="SgNftTransferToAddress">Send to Address</string>
     <string name="SgNftTransferToAddressSub">Paste a wallet address</string>
-    <string name="SgNftTransferToAddressText">Send **%1$s** to this address? If the address is outside StaticGram, the NFT leaves StaticGram.</string>
-    <string name="SgNftTransferToUserText">Send **%1$s** to **%2$s**? It will go to their StaticGram wallet.</string>
+    <string name="SgNftTransferToAddressText">Send **%1$s** to this address? If the address is outside ZevoGram, the NFT leaves ZevoGram.</string>
+    <string name="SgNftTransferToUserText">Send **%1$s** to **%2$s**? It will go to their ZevoGram wallet.</string>
     <string name="SgNftAddressHint">Wallet address</string>
     <string name="SgNftPaste">Paste</string>
     <string name="SgNftSend">Send</string>
@@ -11898,7 +11898,7 @@
     <string name="SgDnsMyDomains">My domains</string>
     <string name="SgDnsMyEmpty">You have no domains yet</string>
     <string name="SgDnsMyError">Could not load your domains</string>
-    <string name="SgDnsBuyText">The domain NFT goes to your StaticGram wallet. It is paid from your GRAM balance.</string>
+    <string name="SgDnsBuyText">The domain NFT goes to your ZevoGram wallet. It is paid from your GRAM balance.</string>
     <string name="SgDnsPrice">Price</string>
     <string name="SgDnsBalance">Your balance</string>
     <string name="SgDnsLowBalance">Not enough GRAM</string>
@@ -11918,7 +11918,7 @@
     <string name="SgDnsPrimaryCleared">Primary domain removed</string>
     <string name="SgDnsWalletRecord">Wallet address</string>
     <string name="SgDnsWalletRecordText">Where GRAM sent to %1$s goes.</string>
-    <string name="SgDnsWalletOwn">Your StaticGram wallet</string>
+    <string name="SgDnsWalletOwn">Your ZevoGram wallet</string>
     <string name="SgDnsWalletOwnHint">Your own wallet · tap to change</string>
     <string name="SgDnsWalletCustomHint">Custom address · tap to change</string>
     <string name="SgDnsWalletReset">My wallet</string>
@@ -11969,13 +11969,13 @@
     <string name="SgMoneyAddressValid">Wallet address</string>
     <string name="SgMoneyExternalUnsupported">Transfers to external addresses are not available yet</string>
     <string name="SgMoneySentToAddress">**%1$s** sent to **%2$s**</string>
-    <string name="SgUnsupportedMedia">This message is not supported by your version of StaticGram. Please update the app.</string>
+    <string name="SgUnsupportedMedia">This message is not supported by your version of ZevoGram. Please update the app.</string>
     <string name="SgAppUpdate">Update</string>
     <string name="SgUpdateRequiredTitle">Update required</string>
     <string name="SgUpdateAvailableTitle">Update available</string>
-    <string name="SgUpdateRequiredHint">This version of StaticGram is no longer supported. Install the update to keep using the app.</string>
-    <string name="SgUpdateVersionAndSize">StaticGram %1$s · %2$s</string>
-    <string name="SgUpdateVersion">StaticGram %1$s</string>
+    <string name="SgUpdateRequiredHint">This version of ZevoGram is no longer supported. Install the update to keep using the app.</string>
+    <string name="SgUpdateVersionAndSize">ZevoGram %1$s · %2$s</string>
+    <string name="SgUpdateVersion">ZevoGram %1$s</string>
     <string name="SgUpdateWhatsNew">What\'s new</string>
     <string name="SgUpdateNoNotes">Bug fixes and improvements.</string>
     <string name="SgUpdateNow">Update</string>
@@ -11987,7 +11987,7 @@
     <string name="SgUpdateFailed">Could not download the update. Check your connection and try again, or download it in the browser.</string>
     <string name="SgUpdateStalled">The download is not moving. Retry, or download the update in the browser.</string>
     <string name="SgUpdateInstallFailed">Could not open the installer. Download the update in the browser.</string>
-    <string name="SgUpdateBar">Update StaticGram</string>
+    <string name="SgUpdateBar">Update ZevoGram</string>
     <string name="SgUpdateLater">Later</string>
     <string name="SgNftLandedInWallet">The NFT is in your wallet</string>
     <string name="SgGiftBackInProfile">The gift is back in your profile</string>
@@ -12006,7 +12006,7 @@
     <string name="SgDnsSaleCancelled">Removed from sale</string>
     <string name="SgDnsSaleRowValue">for %1$s GRAM</string>
     <string name="SgDnsSeller">Seller</string>
-    <string name="SgDnsBuyListedText">The domain moves to your StaticGram wallet. Payment from your GRAM balance.</string>
+    <string name="SgDnsBuyListedText">The domain moves to your ZevoGram wallet. Payment from your GRAM balance.</string>
     <string name="SgDnsBoughtListed">Domain bought, it will appear in your wallet in a few seconds</string>
     <string name="SgDnsPriceChangedNew">The price has changed: %1$s GRAM</string>
     <string name="SgDnsForSale">For sale</string>
@@ -12068,7 +12068,7 @@
     <string name="SgMusicPlayerSection">Player</string>
     <string name="SgMusicClassic">Classic player</string>
     <string name="SgMusicClassicInfo">Open music in the classic player instead of this one.</string>
-    <string name="SgMusicNewPlayer">StaticGram player</string>
+    <string name="SgMusicNewPlayer">ZevoGram player</string>
     <string name="SgMusicPlayerHeader">Music</string>
     <string name="SgProfileHeader">Profile</string>
     <string name="SgProfileGiftBubbles">Gift bubbles</string>

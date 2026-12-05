@@ -146,7 +146,7 @@ ConnectionsManager::~ConnectionsManager() {
 }
 
 ConnectionsManager& ConnectionsManager::getInstance(int32_t instanceNum) {
-    // StaticGram: one static instance per account slot, 0..MAX_ACCOUNT_COUNT-1 (16, as exteraGram).
+    // ZevoGram: one static instance per account slot, 0..MAX_ACCOUNT_COUNT-1 (16, as exteraGram).
     static_assert(MAX_ACCOUNT_COUNT == 16, "update the getInstance switch together with MAX_ACCOUNT_COUNT");
     switch (instanceNum) {
         case 0:
@@ -1902,14 +1902,14 @@ uint8_t ConnectionsManager::getIpStratagy() {
 // and verified here via sgVerifyCfgTxt(); see the "dynamic server address"
 // block below for the whole chain and the baked-in fallbacks. Generate the
 // record with /root/staticgram-assets/sg-cfg-txt.py on mgmt.
-// StaticGram: the signed-TXT config channel lives on this domain. The server
+// ZevoGram: the signed-TXT config channel lives on this domain. The server
 // publishes a TXT record "v1:<ip>:<port>:<base64 sig>" there, where the sig is
 // RSASSA-PKCS1-v1_5 over SHA-256("<ip>:<port>") made with the server identity
 // private key. DNS for this is managed by hand by the owner.
-static const char *SHUZAGRAM_SERVER_HOST = "_cfg.staticgram.top";
+static const char *SHUZAGRAM_SERVER_HOST = "_cfg.zevo.me";
 static const uint32_t SHUZAGRAM_SERVER_PORT = 2398;
 
-// StaticGram server identity public key (fingerprint 0x857119f27ae9c9fc, the
+// ZevoGram server identity public key (fingerprint 0x857119f27ae9c9fc, the
 // same key used in the MTProto handshake) used to verify the signed TXT above.
 // Stored XOR-obfuscated and reassembled only inside sgDeobfuscateCfgKey() so a
 // trivial grep/binary patch cannot swap it. Tamper-obfuscation only: it is a
@@ -2157,7 +2157,7 @@ __attribute__((unused)) static std::string resolveShuzaGramServerIp() {
     return "";
 }
 
-// StaticGram: dynamic server address. The server can move to a new IP without
+// ZevoGram: dynamic server address. The server can move to a new IP without
 // a client rebuild. Discovery runs entirely off the network/UI threads in
 // org.telegram.tgnet.SgServerResolver (Java). Only DoH TXT of
 // SHUZAGRAM_SERVER_HOST is applied, and only after the RSA signature verifies
@@ -2172,9 +2172,9 @@ __attribute__((unused)) static std::string resolveShuzaGramServerIp() {
 // debounced to once per 30 s on the Java side. Addresses are only ever changed
 // on each instance's own network thread (scheduleTask). If nothing resolves,
 // the last known address (tgnet.dat / server dc_options) is kept.
-static const char *SHUZAGRAM_SERVER_DOMAIN = "dc.staticgram.top";
+static const char *SHUZAGRAM_SERVER_DOMAIN = "dc.zevo.me";
 // Baked-in last-resort addresses, newest first. [0] also seeds a fresh install.
-static const char *SHUZAGRAM_SERVER_IP_FALLBACKS[] = {"185.246.223.47"};
+static const char *SHUZAGRAM_SERVER_IP_FALLBACKS[] = {"144.31.34.156"};
 static const size_t SHUZAGRAM_SERVER_IP_FALLBACK_COUNT = sizeof(SHUZAGRAM_SERVER_IP_FALLBACKS) / sizeof(SHUZAGRAM_SERVER_IP_FALLBACKS[0]);
 // Consecutive failed connects on the current datacenter before re-resolving.
 static const int32_t SG_FAILOVER_THRESHOLD = 3;
@@ -2233,7 +2233,7 @@ static std::string sgGetResolvedServerIp() {
     return ip;
 }
 
-// StaticGram: process-wide device/install ids (moderation: link multi-accounts,
+// ZevoGram: process-wide device/install ids (moderation: link multi-accounts,
 // ban devices). Set once from Java (SgHwid.java) before the first native init;
 // hwid is a salted SHA-256, the raw ANDROID_ID never reaches native code.
 static pthread_mutex_t sgHwidMutex = PTHREAD_MUTEX_INITIALIZER;
@@ -3701,7 +3701,7 @@ void ConnectionsManager::processRequestQueue(uint32_t connectionTypes, uint32_t 
     }
 }
 
-// StaticGram: gramsrv is one logical datacenter and initDatacenters() points every
+// ZevoGram: gramsrv is one logical datacenter and initDatacenters() points every
 // dc_id at the same host:port. A logged-in request addressed to another dc_id that
 // is not authorized yet would otherwise trigger auth.exportAuthorization into that
 // "DC", which the server rejects (DC_ID_INVALID) -> export storm. Such a DC is the
@@ -3814,7 +3814,7 @@ std::unique_ptr<TLObject> ConnectionsManager::wrapInLayer(TLObject *object, Data
                 objectValue->value = std::unique_ptr<JSONValue>(jsonNumber);
             }
 
-            // StaticGram: sg_hwid / sg_hwid_src / sg_hwid_v / sg_inst (see sgSetHwid).
+            // ZevoGram: sg_hwid / sg_hwid_src / sg_hwid_v / sg_inst (see sgSetHwid).
             pthread_mutex_lock(&sgHwidMutex);
             std::string hwid = sgHwid;
             std::string hwidSrc = sgHwidSrc;

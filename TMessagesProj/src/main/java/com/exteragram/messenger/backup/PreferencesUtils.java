@@ -59,7 +59,7 @@ import java.util.Set;
  * <p>
  * Backup = JSON {"exteraconfig":{...},"aiConfig":{...},"pillstackconfig":{...},"mainconfig":{...}} with a
  * whitelist and value validation per key (same as exteraGram), written through {@link InvisibleEncryptor}.
- * StaticGram writes ".staticgram" files and reads both ".staticgram" and exteraGram's ".extera".
+ * ZevoGram writes ".staticgram" files and reads both ".staticgram" and exteraGram's ".extera".
  * Never exported: AI services with API keys (aiConfig "services"), AI history, weather location,
  * plugin/icon-pack state and other device-local keys (see excludedExteraKeys / whitelists).
  */
@@ -124,11 +124,11 @@ public class PreferencesUtils {
         PillStackConfig.reloadConfig();
     }
 
-    /** StaticGram-settings-20261022-ab12.staticgram, or "&lt;name&gt;-ab12.staticgram" for a user-entered name. */
+    /** ZevoGram-settings-20261022-ab12.staticgram, or "&lt;name&gt;-ab12.staticgram" for a user-entered name. */
     public static String generateBackupName(String name) {
         StringBuilder sb = new StringBuilder();
         if (name == null) {
-            name = "StaticGram-settings-" + new SimpleDateFormat("yyyyMMdd", Locale.US).format(new Date());
+            name = "ZevoGram-settings-" + new SimpleDateFormat("yyyyMMdd", Locale.US).format(new Date());
         } else {
             name = name.trim().replaceAll("[\\\\/:*?\"<>|\\n\\r\\t]", "_");
             if (name.isEmpty()) {

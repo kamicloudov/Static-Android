@@ -887,9 +887,9 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         //    refreshRateController = new RefreshRateController(this);
         //}
         checkFrameMetrics();
-        // StaticGram: the launch animation is the system splash icon (drawable/staticgram_splash_plane),
+        // ZevoGram: the launch animation is the system splash icon (drawable/staticgram_splash_plane),
         // played by the starting window from the very first frame; keep it until the plane has landed.
-        // StaticGram 10.11: the launch animation is back (tile wobble + gem pop, ~1 s, owner).
+        // ZevoGram 10.11: the launch animation is back (tile wobble + gem pop, ~1 s, owner).
         if (Build.VERSION.SDK_INT >= 31 && savedInstanceState == null) {
             holdSplashUntilAnimationEnds();
         }
@@ -2125,7 +2125,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                         boolean liveStory = false;
                         int storyAlbumId = 0;
                         int giftCollectionId = 0;
-                        // StaticGram: t.me / telegram.me / tg:// setlanguage links -> staticgram.top/setlanguage
+                        // ZevoGram: t.me / telegram.me / tg:// setlanguage links -> staticgram.top/setlanguage
                         Uri setLanguageUri = Browser.staticGramSetLanguageUri(data);
                         if (setLanguageUri != null) {
                             data = setLanguageUri;
@@ -2149,7 +2149,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                         if (isPrefix) {
                                             data = Uri.parse("https://t.me/" + prefixMatcher.group(1) + (TextUtils.isEmpty(data.getPath()) ? "" : data.getPath()) + (TextUtils.isEmpty(data.getQuery()) ? "" : "?" + data.getQuery()));
                                         }
-                                        // StaticGram: free messages links (?free=) are handled by the 13.1.1 resolve flow below
+                                        // ZevoGram: free messages links (?free=) are handled by the 13.1.1 resolve flow below
 
                                         String path = data.getPath();
                                         if (path != null && path.length() > 1) {
@@ -2466,10 +2466,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                 case "sg": {
                                     String url = data.toString();
                                     if (staticGramProfileId(url) != 0) {
-                                        // StaticGram: sg://<id> and sg://user?id=<id> open that profile.
+                                        // ZevoGram: sg://<id> and sg://user?id=<id> open that profile.
                                         final long profileUserId = staticGramProfileId(url);
                                         final int profileAccount = intentAccount[0];
-                                        AndroidUtilities.runOnUIThread(() -> openStaticGramProfile(profileAccount, profileUserId));
+                                        AndroidUtilities.runOnUIThread(() -> openZevoGramProfile(profileAccount, profileUserId));
                                     } else if (url.startsWith("sg:premium_offer") || url.startsWith("sg://premium_offer")) {
                                         String finalUrl = url.replace("sg:premium_offer", "sg://premium_offer");
                                         AndroidUtilities.runOnUIThread(() -> {
@@ -6328,8 +6328,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 final TLRPC.TL_help_appUpdate res = (TLRPC.TL_help_appUpdate) response;
                 AndroidUtilities.runOnUIThread(() -> {
                     if (SharedConfig.pendingAppUpdate != null && SharedConfig.pendingAppUpdate.version.equals(res.version) && SharedConfig.pendingAppUpdate.id == res.id) {
-                        // StaticGram: the same build is already pending. Compare the build id too:
-                        // versionName stays the same across StaticGram builds, so a newer build
+                        // ZevoGram: the same build is already pending. Compare the build id too:
+                        // versionName stays the same across ZevoGram builds, so a newer build
                         // must not be dropped; and always finish a manual check with feedback.
                         if (progress != null) {
                             progress.end();
@@ -7400,7 +7400,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         WidgetMedia.onAppPaused(false);
         isResumed = true;
         PipCoordinator.getInstance().onActivityResume(this);
-        org.telegram.messenger.SgCrashReporter.checkPending(this); // StaticGram crash report
+        org.telegram.messenger.SgCrashReporter.checkPending(this); // ZevoGram crash report
         com.exteragram.messenger.plugins.PluginsController.getInstance().executeOnAppEvent("app_resume"); // exteraGram plugins
         if (onResumeStaticCallback != null) {
             onResumeStaticCallback.run();
@@ -8818,7 +8818,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     public boolean onBackPressed(boolean invoked) {
-        if (blockingUpdateView != null && blockingUpdateView.isShowing()) { // StaticGram: a mandatory update cannot be backed out of
+        if (blockingUpdateView != null && blockingUpdateView.isShowing()) { // ZevoGram: a mandatory update cannot be backed out of
             if (invoked) {
                 moveTaskToBack(true);
             }
@@ -9810,7 +9810,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     private static final java.util.regex.Pattern SG_PROFILE_ID = java.util.regex.Pattern.compile("^sg:(?://)?(\\d{1,19})/?$");
     private static final java.util.regex.Pattern SG_PROFILE_USER = java.util.regex.Pattern.compile("^sg:(?://)?user\\?(?:.*&)?id=(\\d{1,19})(?:&.*)?$");
 
-    // StaticGram: the user id of an sg://<id> or sg://user?id=<id> link, 0 for any other link.
+    // ZevoGram: the user id of an sg://<id> or sg://user?id=<id> link, 0 for any other link.
     public static long staticGramProfileId(String url) {
         if (url == null) {
             return 0;
@@ -9831,10 +9831,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     }
 
     // Opens the profile of userId; an unknown id is looked up on the server first.
-    private void openStaticGramProfile(int account, long userId) {
+    private void openZevoGramProfile(int account, long userId) {
         final MessagesController controller = MessagesController.getInstance(account);
         if (controller.getUser(userId) != null) {
-            presentStaticGramProfile(userId);
+            presentZevoGramProfile(userId);
             return;
         }
         TLRPC.TL_users_getUsers req = new TLRPC.TL_users_getUsers();
@@ -9855,11 +9855,11 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 return;
             }
             controller.putUsers(users, false);
-            presentStaticGramProfile(userId);
+            presentZevoGramProfile(userId);
         }));
     }
 
-    private void presentStaticGramProfile(long userId) {
+    private void presentZevoGramProfile(long userId) {
         BaseFragment last = getLastFragment();
         if (last != null) {
             last.presentFragment(ProfileActivity.of(userId));

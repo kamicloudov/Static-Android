@@ -189,7 +189,7 @@ public final class PluginEditTextCell extends EditTextCell {
         setWatchersEnabled(true);
     }
 
-    // exteraGram's EditTextCell has setMultiline(), StaticGram's does not
+    // exteraGram's EditTextCell has setMultiline(), ZevoGram's does not
     private void setMultiline(boolean multiline) {
         this.editText.setMaxLines(multiline ? 5 : 1);
         this.editText.setSingleLine(!multiline);

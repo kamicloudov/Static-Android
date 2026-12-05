@@ -20,7 +20,7 @@ import java.security.SecureRandom;
 import java.util.ArrayList;
 
 /**
- * StaticGram: the account's custodial wallet on the StaticGram chain (server docs/chain-nft.md).
+ * ZevoGram: the account's custodial wallet on the ZevoGram chain (server docs/chain-nft.md).
  * The key lives on the server, so the client only reads the address (wallet.getState), lists the
  * NFTs the wallet holds (wallet.getNfts) and moves them with gramwallet.transferNft. It does not
  * touch the official on-device TON wallet (GramWallet).

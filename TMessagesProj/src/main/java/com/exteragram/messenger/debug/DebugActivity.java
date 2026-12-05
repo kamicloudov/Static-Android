@@ -20,7 +20,7 @@ import java.util.ArrayList;
 
 /**
  * exteraGram 13.1.1 hidden debug screen (long press on the exteraGram item in Settings).
- * StaticGram keeps the camera / music / chat fade switches and the heap, load and freeze monitors;
+ * ZevoGram keeps the camera / music / chat fade switches and the heap, load and freeze monitors;
  * exteraGram-server items (API requests, supporter sheets, exteraDatabase, ipconfigv3 override) are left out.
  */
 public final class DebugActivity extends BasePreferencesActivity {

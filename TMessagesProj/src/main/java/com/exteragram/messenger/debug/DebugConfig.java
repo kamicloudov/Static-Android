@@ -20,7 +20,7 @@ public final class DebugConfig {
     private static final IntegerPref loadMonitorCpuPercent = new IntegerPref(5, "loadMonitorCpuPercent");
     private static final BooleanPref freezeMonitorEnabled = new BooleanPref(false, "freezeMonitorEnabled");
     private static final IntegerPref freezeMonitorThresholdMs = new IntegerPref(700, "freezeMonitorThresholdMs");
-    // StaticGram: raw heap dump from the crash handler when the app dies with OutOfMemoryError
+    // ZevoGram: raw heap dump from the crash handler when the app dies with OutOfMemoryError
     private static final BooleanPref heapDumpOnOom = new BooleanPref(false, "sgHeapDumpOnOom");
 
     public static boolean getDebugCameraMetrics() {

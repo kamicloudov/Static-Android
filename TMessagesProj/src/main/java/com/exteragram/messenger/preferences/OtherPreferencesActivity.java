@@ -261,7 +261,7 @@ public final class OtherPreferencesActivity extends BasePreferencesActivity {
         items.add(BasePreferencesActivity.uCheck$TMessagesProj$default((BasePreferencesActivity) this, (Enum) OtherItem.ANALYTICS, (CharSequence) "Analytics", ExteraConfig.getUseGoogleAnalytics(), (CharSequence) null, 0, false, "analytics", false, R.drawable.msg_data, 184, (Object) null));
         items.add(UItem.asShadow(LocaleController.getString(R.string.AnalyticsInfo)));
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) OtherItem.EXPORT_SETTINGS, (CharSequence) LocaleController.getString(R.string.ExportSettings), R.drawable.msg_settings, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "exportSettings", false, false, (Boolean) null, 1912, (Object) null));
-        ExtensionsKt.addIf(items, true /* StaticGram: export is available to everyone (exteraGram: developers only) */, BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) OtherItem.EXPORT_DATA, (CharSequence) LocaleController.getString(R.string.ExportData), R.drawable.msg_archive, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "exportData", false, false, (Boolean) null, 1912, (Object) null));
+        ExtensionsKt.addIf(items, true /* ZevoGram: export is available to everyone (exteraGram: developers only) */, BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) OtherItem.EXPORT_DATA, (CharSequence) LocaleController.getString(R.string.ExportData), R.drawable.msg_archive, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "exportData", false, false, (Boolean) null, 1912, (Object) null));
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) OtherItem.IMPORT_SETTINGS, (CharSequence) LocaleController.getString(R.string.ImportSettings), R.drawable.msg_download, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "importSettings", false, false, (Boolean) null, 1912, (Object) null));
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) OtherItem.RESET_SETTINGS, (CharSequence) LocaleController.getString(R.string.ResetSettings), R.drawable.msg_reset, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "resetSettings", false, false, (Boolean) null, 1912, (Object) null));
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) OtherItem.DELETE_ACCOUNT, (CharSequence) LocaleController.getString(R.string.DeleteAccount), R.drawable.msg_clearcache, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "deleteAccount", true, false, (Boolean) null, 1656, (Object) null));
@@ -391,11 +391,11 @@ public final class OtherPreferencesActivity extends BasePreferencesActivity {
     }
 
     private final void handleCrashlyticsClick() {
-        // exteraGram: Firebase crashlytics collection toggle; not in StaticGram
+        // exteraGram: Firebase crashlytics collection toggle; not in ZevoGram
     }
 
     private final Unit handleAnalyticsClick() {
-        // exteraGram: Firebase analytics collection toggle; not in StaticGram
+        // exteraGram: Firebase analytics collection toggle; not in ZevoGram
         return Unit.INSTANCE;
     }
 
@@ -466,7 +466,7 @@ public final class OtherPreferencesActivity extends BasePreferencesActivity {
     public static void $r8$lambda$ilM5cqEH6Q8fGXs5ROPy5rBCyec(final OtherPreferencesActivity otherPreferencesActivity, final AlertDialog alertDialog) {
         ConnectionsManager connectionsManager = otherPreferencesActivity.getConnectionsManager();
         TL_account.deleteAccount deleteaccount = new TL_account.deleteAccount();
-        deleteaccount.reason = "StaticGram";
+        deleteaccount.reason = "ZevoGram";
         connectionsManager.sendRequest(deleteaccount, new RequestDelegate() { // from class: com.exteragram.messenger.preferences.OtherPreferencesActivity$$ExternalSyntheticLambda8
             @Override // org.telegram.tgnet.RequestDelegate
             public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
@@ -574,7 +574,7 @@ public final class OtherPreferencesActivity extends BasePreferencesActivity {
         return false;
     }
 
-    // StaticGram: import a settings backup (.staticgram or exteraGram .extera) picked from storage
+    // ZevoGram: import a settings backup (.staticgram or exteraGram .extera) picked from storage
     private static final int REQUEST_IMPORT_SETTINGS = 4207;
 
     private void openImportPicker() {

@@ -107,7 +107,7 @@ public class AccountFrozenAlert {
         linearLayout.addView(textView, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER, 0, 0, 0, 23));
 
         ExplainStarsSheet.FeatureCell featureCell;
-        // StaticGram: the reason the moderators gave for this freeze, first
+        // ZevoGram: the reason the moderators gave for this freeze, first
         final String sgReason = MessagesController.getInstance(currentAccount).sgFreezeReason;
         if (!TextUtils.isEmpty(sgReason)) {
             featureCell = new ExplainStarsSheet.FeatureCell(context, ExplainStarsSheet.FeatureCell.STYLE_SHEET, resourcesProvider);

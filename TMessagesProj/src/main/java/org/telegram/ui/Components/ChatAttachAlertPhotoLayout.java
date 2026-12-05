@@ -130,7 +130,7 @@ import java.util.Map;
 @SuppressLint("ViewConstructor")
 public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayout implements NotificationCenter.NotificationCenterDelegate {
 
-    private RecyclerListView.OnItemClickListenerExtended sgGridClick; // StaticGram: re-run a tap after the live-photo check
+    private RecyclerListView.OnItemClickListenerExtended sgGridClick; // ZevoGram: re-run a tap after the live-photo check
 
 
     private static final float RADIUS = 16f;
@@ -971,7 +971,7 @@ public class ChatAttachAlertPhotoLayout extends ChatAttachAlert.AttachAlertLayou
                     return;
                 }
                 if (arrayList.get(position) instanceof MediaController.PhotoEntry) {
-                    // StaticGram: Telegram dropped a tap that came before the live-photo check
+                    // ZevoGram: Telegram dropped a tap that came before the live-photo check
                     // finished (the photo just did not open); open it once the check is done.
                     final View tappedView = view;
                     if (!((MediaController.PhotoEntry) arrayList.get(position)).loadLivePhoto(() -> {

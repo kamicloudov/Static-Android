@@ -49,7 +49,7 @@ import java.util.regex.Pattern;
  */
 public final class NowPlayingController {
 
-    /** exteraGram backend (api.exteragram.app) live tracks — off on StaticGram (EXTERA_PORT §7). */
+    /** exteraGram backend (api.exteragram.app) live tracks — off on ZevoGram (EXTERA_PORT §7). */
     public static final boolean LIVE_API_ENABLED = false;
     /** Scrobbling service setup screen (UserInfoActivity -> SetupNowPlayingActivity): useless without the backend. */
     public static final boolean SETUP_ENABLED = false;
@@ -126,7 +126,7 @@ public final class NowPlayingController {
         return request;
     }
 
-    /** exteraGram: api.exteragram.app/api/v1/profiles/{id}/now-playing. Not available on StaticGram. */
+    /** exteraGram: api.exteragram.app/api/v1/profiles/{id}/now-playing. Not available on ZevoGram. */
     private static NowPlayingDTO fetchLiveTrack(long userId) {
         return null;
     }
@@ -332,7 +332,7 @@ public final class NowPlayingController {
 
     /**
      * exteraGram sends "set_now_playing TYPE username" / "clear_now_playing" to exteraAuthBot, then caches in its DB.
-     * On StaticGram the bot is off: the value is only stored locally (nobody else sees it). Callback on a background thread.
+     * On ZevoGram the bot is off: the value is only stored locally (nobody else sees it). Callback on a background thread.
      */
     public static void updateNowPlayingInfo(NowPlayingInfoDTO info, boolean cache, Consumer<Boolean> callback) {
         executor.execute(() -> {

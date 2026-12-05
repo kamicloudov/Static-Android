@@ -370,7 +370,7 @@ public class ThemesHorizontalListCell extends RecyclerListView implements Notifi
             } else {
                 optionsDrawable = getResources().getDrawable(R.drawable.preview_dots).mutate();
                 oldBackColor = backColor = themeInfo.getPreviewBackgroundColor();
-                // StaticGram: this view is recycled; drop accent colors/animation left over from the
+                // ZevoGram: this view is recycled; drop accent colors/animation left over from the
                 // theme previously bound here, otherwise a custom theme preview changes colour on scroll.
                 if (accentAnimator != null) {
                     accentAnimator.cancel();

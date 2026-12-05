@@ -66,7 +66,7 @@ import java.util.Locale;
  * star for Stars), the "≈ 0,00 ₽ ⇅" chip that switches crypto/fiat entry, "Tap to set the amount"
  * that turns into the insufficient-funds error once an amount is being entered, and at the
  * bottom the balance with the send button appearing only with an amount.
- * StaticGram: a Stars | GRAM switch on top while the entry point did not fix the currency, and
+ * ZevoGram: a Stars | GRAM switch on top while the entry point did not fix the currency, and
  * the comment typed in place in the 13.1.1 comment bubble; it travels with the transfer. One request_key
  * is kept per entered transfer and reused on retries. With no user it is «На адрес»: GRAM to a
  * wallet address or name.ton (gramwallet.sendToAddress) typed in place of the recipient plate.
@@ -108,7 +108,7 @@ public class SGSendMoneyView extends LinearLayout {
     private final CharSequence exchangeIcon;
     private Delegate delegate;
     private String recipientAddress;
-    // StaticGram «На адрес»: no user, a wallet address or name.ton typed in place of the plate
+    // ZevoGram «На адрес»: no user, a wallet address or name.ton typed in place of the plate
     private final boolean addressMode;
     private LinearLayout addressBox;
     private EditTextBoldCursor addressEdit;
@@ -142,7 +142,7 @@ public class SGSendMoneyView extends LinearLayout {
         setClipToPadding(false);
         setPadding(0, dp(4), 0, 0);
 
-        // StaticGram: Stars | GRAM switch on top, only while the currency is not preselected.
+        // ZevoGram: Stars | GRAM switch on top, only while the currency is not preselected.
         tabs = new SGSegmentedTabs(context,
                 StarsIntroActivity.replaceStarsWithPlain("⭐ " + getString(R.string.SgCardCurrencyStars), .85f),
                 gramText(getString(R.string.SgCardCurrencyGram)));
@@ -248,7 +248,7 @@ public class SGSendMoneyView extends LinearLayout {
         centerBottom.addView(insufficientFundsView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL, 0, 10, 0, 0));
         showInsufficient(false, false);
 
-        // StaticGram: the comment is typed in place, always visible, in the 13.1.1 comment bubble.
+        // ZevoGram: the comment is typed in place, always visible, in the 13.1.1 comment bubble.
         commentEdit = new EditTextBoldCursor(context);
         final MessageDrawable commentBackground = new MessageDrawable(MessageDrawable.TYPE_TEXT, true, false);
         commentBackground.shadow = false;
@@ -951,7 +951,7 @@ public class SGSendMoneyView extends LinearLayout {
                 if (kind == TL_sgcard.KIND_GRAM) setBalance(b);
             });
         } else {
-            // StaticGram: getBalance(loaded) actually requests the balance when it is not loaded yet
+            // ZevoGram: getBalance(loaded) actually requests the balance when it is not loaded yet
             // (balanceAvailable() alone left "Loading..." forever); starBalanceUpdated refreshes it too.
             final StarsController s = StarsController.getInstance(currentAccount);
             final TL_stars.StarsAmount b = s.getBalance(() -> {

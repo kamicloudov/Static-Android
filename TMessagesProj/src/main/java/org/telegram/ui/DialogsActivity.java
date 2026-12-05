@@ -3143,7 +3143,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
-    /** StaticGram: the app-name color, readable on the header (themes where dialogsLogo is white on a white bar). */
+    /** ZevoGram: the app-name color, readable on the header (themes where dialogsLogo is white on a white bar). */
     private int sgReadableTitleColor() {
         final int bg = getThemedColor(Theme.key_windowBackgroundWhite) | 0xFF000000; // the glass header shows the list background
         final int[] candidates = { getThemedColor(Theme.key_telegram_color_dialogsLogo), getThemedColor(Theme.key_actionBarDefaultTitle), getThemedColor(Theme.key_windowBackgroundWhiteBlackText) };
@@ -3478,9 +3478,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             } else {
                 statusDrawable = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(null, dp(26));
                 statusDrawable.center = true;
-                // StaticGram: prepend the app icon logo (staticgram_logo, brand v2) before the app name.
+                // ZevoGram: prepend the app icon logo (staticgram_logo, brand v2) before the app name.
                 // The logo keeps its own fixed red color (recolorDrawable = false) regardless of
-                // theme, while the "StaticGram" text still follows key_telegram_color_dialogsLogo.
+                // theme, while the "ZevoGram" text still follows key_telegram_color_dialogsLogo.
                 SpannableStringBuilder ssb = new SpannableStringBuilder("l ");
                 ColoredImageSpan logoSpan = new ColoredImageSpan(R.drawable.staticgram_logo, ColoredImageSpan.ALIGN_CENTER);
                 logoSpan.recolorDrawable = false;

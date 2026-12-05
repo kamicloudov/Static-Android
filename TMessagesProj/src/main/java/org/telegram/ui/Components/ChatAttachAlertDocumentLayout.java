@@ -753,7 +753,7 @@ public class ChatAttachAlertDocumentLayout extends ChatAttachAlert.AttachAlertLa
         listView.smoothScrollToPosition(0);
     }
 
-    // ---- StaticGram: send the selected files as one zip archive
+    // ---- ZevoGram: send the selected files as one zip archive
 
     public boolean sgCanSendAsArchive() {
         return selectedMessages.isEmpty() && selectedFilesOrder.size() >= 2;

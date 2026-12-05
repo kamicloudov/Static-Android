@@ -225,7 +225,7 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
 
     protected boolean allowNestedScroll = true;
 
-    // StaticGram: hooks for the swipe-back gesture of sheets opened with BaseFragment.showAsSheet
+    // ZevoGram: hooks for the swipe-back gesture of sheets opened with BaseFragment.showAsSheet
     protected void onSwipeBackStarted() {}
     protected void onSwipeBackCancelled() {}
 
@@ -2388,7 +2388,7 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
         if (backAnimationCallback != null || !com.exteragram.messenger.utils.ui.PredictiveBackAnimationHelper.isEnabled()) {
             return;
         }
-        // StaticGram: sheets with their own back handling (pages, inner panels) keep the plain back
+        // ZevoGram: sheets with their own back handling (pages, inner panels) keep the plain back
         try {
             if (getClass().getMethod("onBackPressed").getDeclaringClass() != BottomSheet.class) {
                 return;
@@ -2443,7 +2443,7 @@ public class BottomSheet extends Dialog implements BaseFragment.AttachedSheet {
                 if (container != null) {
                     container.resetTouch();
                 }
-                onBackPressed(); // StaticGram: same as a plain back (cancelable / attached sheets)
+                onBackPressed(); // ZevoGram: same as a plain back (cancelable / attached sheets)
                 if (!dismissed) {
                     onBackCancelled();
                 }

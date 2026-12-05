@@ -289,7 +289,7 @@ public class UserCell extends FrameLayout implements NotificationCenter.Notifica
         setAdminRole(role, isAdmin, isOwner, canAddTag, 0, onClick);
     }
 
-    /** tagColor: StaticGram picked tag color (opaque ARGB) or 0 for the default rule (admin rights red, member tag green). */
+    /** tagColor: ZevoGram picked tag color (opaque ARGB) or 0 for the default rule (admin rights red, member tag green). */
     public void setAdminRole(String role, boolean isAdmin, boolean isOwner, boolean canAddTag, int tagColor, View.OnClickListener onClick) {
         if (adminTextView == null) {
             return;
@@ -344,7 +344,7 @@ public class UserCell extends FrameLayout implements NotificationCenter.Notifica
         return nameTextView.getText();
     }
 
-    // StaticGram: a mutual-contact mark on the right edge (contacts list).
+    // ZevoGram: a mutual-contact mark on the right edge (contacts list).
     public void setMutual(boolean mutual) {
         mutualView.setVisibility(mutual ? VISIBLE : GONE);
     }

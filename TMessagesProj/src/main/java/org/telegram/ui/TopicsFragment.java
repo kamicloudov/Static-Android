@@ -1592,7 +1592,7 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
 
         final int newTop = (int) top;
         final int oldTop = recyclerListView.getPaddingTop();
-        // StaticGram: when the top panel (voice chat bar, join requests) grows or shrinks,
+        // ZevoGram: when the top panel (voice chat bar, join requests) grows or shrinks,
         // move the list with it instead of letting the bar cover the first topics.
         // Only when the list sits at its top edge; a scrolled list keeps its position.
         int anchorPosition = RecyclerView.NO_POSITION;

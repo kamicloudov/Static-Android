@@ -602,7 +602,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     private SlowModeBtn slowModeButton;
     private int slowModeTimer;
     private Runnable updateSlowModeRunnable;
-    // StaticGram: момент, когда в slow mode началась «отправка» (часики). Офф. TG рисует застывшее
+    // ZevoGram: момент, когда в slow mode началась «отправка» (часики). Офф. TG рисует застывшее
     // slowmode_seconds, пока сообщение не уйдёт, и при потерянном подтверждении поле блокируется навсегда.
     private SendButtonBlockedByTypingView sendButtonBlockedByTypingView;
     private SendButton sendButton;
@@ -6586,7 +6586,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     currentTime = info.slowmode_seconds;
                     slowModeTimer = Integer.MAX_VALUE;
                 } else {
-                    // StaticGram: отсчёт от момента нажатия «отправить» (время постановки в очередь
+                    // ZevoGram: отсчёт от момента нажатия «отправить» (время постановки в очередь
                     // отправки), а не от первого обновления экрана: не перезапускается при каждом
                     // обновлении chatFull и не появляется из-за давно зависшего сообщения. На нуле
                     // таймер снимается, лимит всё равно проверяет сервер (SLOWMODE_WAIT).
@@ -14337,7 +14337,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             if (did == dialog_id && info != null && info.slowmode_seconds != 0 && !MessageObject.isEphemeralMessageId(newMsgId)) {
                 TLRPC.Chat chat = accountInstance.getMessagesController().getChat(info.id);
                 if (chat != null && !ChatObject.hasAdminRights(chat) && !ChatObject.isIgnoredChatRestrictionsForBoosters(chat)) {
-                    // StaticGram: the window runs from the message's server date, not from the
+                    // ZevoGram: the window runs from the message's server date, not from the
                     // moment the (possibly late) confirmation arrived; otherwise a slow
                     // confirmation started a second full countdown right after the first one.
                     int now = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
@@ -15944,18 +15944,18 @@ public class ChatActivityEnterView extends FrameLayout implements
         private final AnimatedTextView.AnimatedTextDrawable count = new AnimatedTextView.AnimatedTextDrawable(true, true, true);
         private float countBounceScale = 1f;
 
-        // StaticGram 10.11: the fresh gem springs in (slight overshoot), like the logo emoji
+        // ZevoGram 10.11: the fresh gem springs in (slight overshoot), like the logo emoji
         private final AnimatedFloat appear = new AnimatedFloat(this, 0, 380, CubicBezierInterpolator.EASE_OUT_BACK);
         public void appear() {
             appear.force(0);
             invalidate();
         }
 
-        // StaticGram: Telegram-like send animation. On send the button's own icon (the StaticGram
+        // ZevoGram: Telegram-like send animation. On send the button's own icon (the ZevoGram
         // logo) takes off up-right out of the button (clipped by the button shape, so nothing is
         // left behind or drawn over the chat), then a fresh icon comes back in via appear().
         // Everything is drawn in this view's onDraw — no overlays, no extra views.
-        // StaticGram 10.11 (owner): the gem does the logo-emoji move instead of a plane take-off:
+        // ZevoGram 10.11 (owner): the gem does the logo-emoji move instead of a plane take-off:
         // a quick squash with a small tilt, then it jumps straight up out of the button spinning a bit.
         private static final long FLY_DURATION = 300;
         private static final CubicBezierInterpolator FLY_INTERPOLATOR = CubicBezierInterpolator.DEFAULT;
@@ -16088,7 +16088,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                 } else if (isInScheduleMode()) {
                     y -= dp(1);
                 } else if (resId != R.drawable.send_plane_24) {
-                    // StaticGram: the gem send icon is symmetric and already optically centred,
+                    // ZevoGram: the gem send icon is symmetric and already optically centred,
                     // the +2dp nudge was for Telegram's right-pointing plane
                     x += dp(2);
                 }
@@ -16101,7 +16101,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             final float appear = this.appear.set(1);
             if (openProgress < 1) {
                 canvas.save();
-                canvas.translate(0, dp(14) * (1f - appear)); // StaticGram: the new gem rises into place
+                canvas.translate(0, dp(14) * (1f - appear)); // ZevoGram: the new gem rises into place
                 final float s = lerp(0.35f, 1.0f, appear);
                 canvas.scale(s, s, x + drawable.getIntrinsicWidth() / 2f, y + drawable.getIntrinsicHeight() / 2f);
                 canvas.rotate(-18 * (1f - appear), x + drawable.getIntrinsicWidth() / 2f, y + drawable.getIntrinsicHeight() / 2f);

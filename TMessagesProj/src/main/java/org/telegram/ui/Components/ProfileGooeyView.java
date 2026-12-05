@@ -344,7 +344,7 @@ public class ProfileGooeyView extends FrameLayout {
                 if (notchInfo != null) {
                     wholeOptimized.union(notchInfo.bounds);
                 }
-                wholeOptimized.inset(-dp(40), -dp(40)); // StaticGram: room for the avatar frame
+                wholeOptimized.inset(-dp(40), -dp(40)); // ZevoGram: room for the avatar frame
                 wholeOptimized.intersect(whole);
                 wholeOptimized.top = 0;
             } else {

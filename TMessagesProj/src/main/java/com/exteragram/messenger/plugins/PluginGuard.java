@@ -28,7 +28,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * StaticGram plugin antivirus (server: internal/app/pluginguard).
+ * ZevoGram plugin antivirus (server: internal/app/pluginguard).
  *
  * Every plugin file is sent to the server before it is installed or enabled
  * (POST {sg_plugin_check_url}, default badges.staticgram.top/plugins/v1/check);
@@ -56,7 +56,7 @@ public final class PluginGuard {
         public final boolean ok;       // the server answered
         public final boolean blocked;
         public final String sha256;
-        public boolean removeNow; // StaticGram: status "blocked" = confirmed by an admin, uninstall
+        public boolean removeNow; // ZevoGram: status "blocked" = confirmed by an admin, uninstall
         public final String summary;
 
         Verdict(boolean ok, boolean blocked, String sha256, String summary) {

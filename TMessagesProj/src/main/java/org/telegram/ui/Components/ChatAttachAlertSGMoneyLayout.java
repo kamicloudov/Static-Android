@@ -29,7 +29,7 @@ import org.telegram.ui.Wallet.SGSendTransition;
 import org.telegram.ui.Wallet.WalletChatSendTransition;
 
 /**
- * StaticGram "Деньги" tab of the attach menu (Telegram 13.1.1 ChatAttachAlertGramLayout):
+ * ZevoGram "Деньги" tab of the attach menu (Telegram 13.1.1 ChatAttachAlertGramLayout):
  * sends GRAM (gramwallet.send) or Stars (sgcard.sendStars) to the private chat peer.
  */
 public class ChatAttachAlertSGMoneyLayout extends ChatAttachAlert.AttachAlertLayout {

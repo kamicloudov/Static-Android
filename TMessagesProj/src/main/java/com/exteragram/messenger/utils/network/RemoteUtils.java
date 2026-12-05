@@ -22,7 +22,7 @@ import java.util.Set;
 
 /**
  * exteraGram remote config ("exteraremoteconfig" SharedPreferences).
- * exteraGram refreshes it from its own Telegram channel; on StaticGram the network refresh is not ported yet
+ * exteraGram refreshes it from its own Telegram channel; on ZevoGram the network refresh is not ported yet
  * (stage 4), so only the cached values / defaults are served.
  */
 public final class RemoteUtils {
@@ -163,7 +163,7 @@ public final class RemoteUtils {
     /** Searches the service channel; retries up to 3 times on timeout, the callback is called exactly once. */
     public static void searchMessages(int limit, String query, TLRPC.MessagesFilter filter, Utilities.Callback2<TLRPC.messages_Messages, TLRPC.TL_error> callback, int timeoutMs) {
         if (true) {
-            // StaticGram: the exteraGram service channel does not exist on our server (every request was a
+            // ZevoGram: the exteraGram service channel does not exist on our server (every request was a
             // PEER_ID_INVALID); the plugin SDK ships inside the APK, so report "no update" without a request.
             TLRPC.TL_error error = new TLRPC.TL_error();
             error.code = 400;

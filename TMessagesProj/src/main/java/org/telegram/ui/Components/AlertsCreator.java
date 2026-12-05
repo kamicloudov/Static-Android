@@ -815,7 +815,7 @@ public class AlertsCreator {
             end = -1;
         }
 
-        // StaticGram: custom packs from gramsrv may have no translations platform URL.
+        // ZevoGram: custom packs from gramsrv may have no translations platform URL.
         if (start != -1 && end != -1 && !TextUtils.isEmpty(language.translations_url)) {
             spanned.setSpan(new URLSpanNoUnderline(language.translations_url) {
                 @Override
@@ -839,7 +839,7 @@ public class AlertsCreator {
         return builder;
     }
 
-    // StaticGram: the server refused a send with SLOWMODE_WAIT_X, so its slow mode
+    // ZevoGram: the server refused a send with SLOWMODE_WAIT_X, so its slow mode
     // window is running while the composer shows no countdown (the local timer
     // was lost or wiped by a stale full-chat reload). Re-arm the countdown from
     // the server's answer so the send button is blocked for exactly X seconds

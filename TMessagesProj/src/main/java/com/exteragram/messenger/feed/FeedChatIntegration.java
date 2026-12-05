@@ -143,7 +143,7 @@ public class FeedChatIntegration {
         this.restoreDrawerScrollPosition = z;
     }
 
-    /** exteraGram injected feed ads here (feed/ads, remote-config feed_ad*); StaticGram: no ads, only the pending position. */
+    /** exteraGram injected feed ads here (feed/ads, remote-config feed_ad*); ZevoGram: no ads, only the pending position. */
     public void refreshAds() {
         requestPendingInitialPosition();
     }

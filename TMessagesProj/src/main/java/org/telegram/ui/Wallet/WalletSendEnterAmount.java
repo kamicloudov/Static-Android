@@ -150,7 +150,7 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
         private String groupingSeparator = ",";
         private String decimalSeparator = ".";
         private boolean settingAmount;
-        // StaticGram: Stars mode (a flat star instead of the diamond) and integer-only input.
+        // ZevoGram: Stars mode (a flat star instead of the diamond) and integer-only input.
         private final android.widget.ImageView flatIconView;
         private boolean starsMode;
         private boolean allowDecimal = true;
@@ -397,7 +397,7 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
             return diamondView;
         }
 
-        /** StaticGram: the flat currency icon (the Star in Stars mode, a hidden GRAM sign otherwise) for drawn flights. */
+        /** ZevoGram: the flat currency icon (the Star in Stars mode, a hidden GRAM sign otherwise) for drawn flights. */
         public View getFlatIconView() {
             return flatIconView;
         }
@@ -406,14 +406,14 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
             return starsMode;
         }
 
-        /** StaticGram: Stars are whole numbers; no decimal point, no automatic "0.". */
+        /** ZevoGram: Stars are whole numbers; no decimal point, no automatic "0.". */
         public void setAllowDecimal(boolean allow) {
             allowDecimal = allow;
             editText.setInputType(allow ? InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL : InputType.TYPE_CLASS_NUMBER);
             editText.setKeyListener(DigitsKeyListener.getInstance(allow ? "0123456789.," : "0123456789"));
         }
 
-        /** StaticGram: the Star (golden, R.drawable.star_small_inner) takes the diamond's place. */
+        /** ZevoGram: the Star (golden, R.drawable.star_small_inner) takes the diamond's place. */
         public void setStarsMode(boolean stars) {
             if (starsMode == stars) return;
             starsMode = stars;
@@ -448,7 +448,7 @@ public class WalletSendEnterAmount extends UniversalFragment implements Notifica
         }
 
         /**
-         * StaticGram: the same crypto/fiat switch as {@link #setCurrency(GramWallet, boolean)}, with
+         * ZevoGram: the same crypto/fiat switch as {@link #setCurrency(GramWallet, boolean)}, with
          * the currency given explicitly (GRAM or Stars amounts, fiat from exteraGram's exchange rates).
          */
         public void setCurrency(boolean inCurrency, CharSequence unit, String symbol, boolean symbolLeft, boolean spaceBetween,

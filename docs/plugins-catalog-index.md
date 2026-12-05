@@ -24,7 +24,7 @@ User-added repositories (`GitPluginRepository.normalizeUrl`):
 * `github.com/owner/repo` → `https://raw.githubusercontent.com/owner/repo/HEAD/extera-plugins.json`
 * `github.com/owner/repo/tree/<ref>[/<path>]` → `raw.githubusercontent.com/owner/repo/<ref>/<path>/extera-plugins.json`, then jsDelivr `cdn.jsdelivr.net/gh/owner/repo@<ref>/<path>/extera-plugins.json` as fallback
 * `github.com/owner/repo/blob/<ref>/<path>/extera-plugins.json` → same as `/tree/<ref>/<path>`
-* any other `https://…/<name>.json` URL is used as is (exteraGram accepts only `…/extera-plugins.json`; StaticGram any `.json`)
+* any other `https://…/<name>.json` URL is used as is (exteraGram accepts only `…/extera-plugins.json`; ZevoGram any `.json`)
 * plain `http://` and URLs with whitespace are rejected
 
 Share links: `https://staticgram.top/staticPluginRepo?git=<url-encoded index URL>` (also
@@ -40,7 +40,7 @@ Request: `GET <index url>`, header `If-None-Match: <etag>` when the client has a
 | `2xx` with a body ≤ **1 MiB** (1 048 576 bytes) | parsed; `ETag` response header is stored (send a strong or weak ETag — any string, echoed back verbatim) |
 | `2xx` with a body > 1 MiB | `Failed` |
 | any other status / network error / invalid JSON | `Failed` (cached plugins stay; "Couldn't refresh the catalog") |
-| JSON with `"schema"` **> 1** | `Unsupported` ("This repository needs a newer version of StaticGram"); nothing cached is changed |
+| JSON with `"schema"` **> 1** | `Unsupported` ("This repository needs a newer version of ZevoGram"); nothing cached is changed |
 | JSON with `"schema"` < 1 or missing, no `"name"`, or no `"plugins"` array | `Failed` |
 
 Please serve the index with `Content-Type: application/json; charset=utf-8` and an `ETag`
@@ -53,7 +53,7 @@ Top level object:
 | Field | Type | Required | Notes |
 |---|---|---|---|
 | `schema` | int | **yes** | must be `1` |
-| `name` | string | **yes** | repository title (trimmed, non-empty) — shown in the list and the catalog header. For us: `"Каталог StaticGram"` |
+| `name` | string | **yes** | repository title (trimmed, non-empty) — shown in the list and the catalog header. For us: `"Каталог ZevoGram"` |
 | `homepage` | string | no | HTTPS URL; "Open Repository" in the menu. Non-HTTPS is ignored. For us: `https://t.me/StaticPlugins` equivalent on our network, e.g. `https://staticgram.top/StaticPlugins` |
 | `channel` | string | no | Telegram channel username (`StaticPlugins`, `@StaticPlugins` or `https://t.me/StaticPlugins`, 4-32 chars): the client shows that channel avatar for the repository. Ignored for the built-in repository (it uses `sg_plugins_catalog_channel`); invalid values are ignored |
 | `plugins` | array of objects | **yes** | see below; invalid items are skipped silently |
@@ -70,7 +70,7 @@ Plugin object:
 | `version` | string | **yes** | must equal `__version__` of the file (same check as `id`). Update detection compares the first `\d+(\.\d+)*` of this value with the installed plugin's version |
 | `file` | string | **yes** | URL of the file, absolute or relative to the index URL (resolved like a browser link). The resolved URL must be **HTTPS**. Its **last path segment is the file name** the client saves and installs — it must end with a supported extension: `.plugin` (Python), `.elyx` or `.eaf` (Elyx; the client looks only at the part after the last dot, so `.elyx.zip` is NOT accepted here); other files are hidden. The name must not be `.`/`..` or contain `/`, `\`, NUL |
 | `sha256` | string | **yes** | 64 **lowercase** hex chars, SHA-256 of the exact file bytes |
-| `size` | int | **yes** | exact file size in bytes, `> 0` and `≤ 16 MiB` (16 777 216; StaticGram limit = PluginGuard limit; exteraGram has none). The download is aborted when it exceeds `size`, and rejected unless both size and SHA-256 match |
+| `size` | int | **yes** | exact file size in bytes, `> 0` and `≤ 16 MiB` (16 777 216; ZevoGram limit = PluginGuard limit; exteraGram has none). The download is aborted when it exceeds `size`, and rejected unless both size and SHA-256 match |
 | `description` | string | no | 2 lines in the cell; Markdown-ish formatting (`**bold**`, links, `@username`) is rendered by `LocaleUtils.fullyFormatText`. Missing → "No description provided." |
 | `author` | string | no | shown under the description, `@usernames` become links. Missing → "Unknown Author" |
 | `icon` | string | no | `"<stickerSetShortName>/<index>"`, regex `^[a-zA-Z][a-zA-Z0-9_]*/\d+$` (same as `__icon__` of plugins): the sticker at `index` (0-based) of that set **on our network**. Anything else → default plugin icon |
@@ -79,7 +79,7 @@ Plugin object:
 | `app_version` | string | no | stored (min app version, like `__min_version__`), not shown yet |
 | `sdk_version` | string | no | stored, not shown yet |
 | `requirements` | string **or** array of strings | no | stored (joined with `", "`), not shown yet |
-| `downloads` | int ≥ 0 | no | **StaticGram extension** (exteraGram has no counter for Git repos). When any plugin of the repository has `downloads > 0`, the "Most Viewed" sort appears and orders by it |
+| `downloads` | int ≥ 0 | no | **ZevoGram extension** (exteraGram has no counter for Git repos). When any plugin of the repository has `downloads > 0`, the "Most Viewed" sort appears and orders by it |
 
 There are **no** `banner`, `links`, `changelog` or `channel` fields in schema 1 — the client ignores
 them. (The "links" in the cell are links inside `description`/`author`.) Banners stay in the
@@ -143,7 +143,7 @@ CDN copy can never serve old bytes for a new `sha256`, e.g.
 ```json
 {
   "schema": 1,
-  "name": "Каталог StaticGram",
+  "name": "Каталог ZevoGram",
   "homepage": "https://staticgram.top/StaticPlugins",
   "plugins": [
     {
@@ -192,7 +192,7 @@ it resolves to `https://plugins.staticgram.top/catalog/f/9b1c.../liquid_theme.el
 6. Never reuse a file URL for different bytes.
 7. Push `sg_plugins_catalog_url` via app config only when the URL is live (otherwise the default URL is used).
 
-## 8. Sources (several channel repositories) — StaticGram extension
+## 8. Sources (several channel repositories) — ZevoGram extension
 
 Next to index.json the built-in repository publishes sources.json (URL = index URL with the last
 segment replaced: .../catalog/sources.json; missing/404/invalid -> client shows just the single
@@ -219,7 +219,7 @@ built-in repository as before).
   A plugin that appears in several indexes is deduplicated by id (the main index has every plugin once).
 * Unknown fields are ignored everywhere, as in index.json.
 
-Client behaviour (StaticGram Android, PluginCatalogController):
+Client behaviour (ZevoGram Android, PluginCatalogController):
 
 * sources.json is fetched together with every sync of the built-in index (own ETag, at most once per
   10 min). 404/410, invalid JSON, `schema` != 1 -> all source repositories are removed (single built-in

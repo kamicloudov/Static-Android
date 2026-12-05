@@ -747,7 +747,7 @@ public class ContentPreviewViewer {
                         actions.add(10);
                     }
                     if ((MessageObject.isStickerDocument(currentDocument) || MessageObject.isVideoStickerDocument(currentDocument) || MessageObject.isAnimatedStickerDocument(currentDocument, true))
-                        && !MessageObject.isMaskDocument(currentDocument)) { // StaticGram: make a custom emoji out of a sticker
+                        && !MessageObject.isMaskDocument(currentDocument)) { // ZevoGram: make a custom emoji out of a sticker
                         items.add(LocaleController.getString(R.string.SgAddStickerToEmojiPack));
                         icons.add(R.drawable.msg2_smile_status);
                         actions.add(11);
@@ -2438,7 +2438,7 @@ public class ContentPreviewViewer {
         }
     }
 
-    // ---- StaticGram: make a custom emoji out of any sticker (video stickers included).
+    // ---- ZevoGram: make a custom emoji out of any sticker (video stickers included).
     // The server adapts the document when it is added to an emoji pack.
     private void sgAddStickerToEmojiPack(TLRPC.Document document, Object parent) {
         if (document == null || parentActivity == null) {

@@ -8880,7 +8880,7 @@ public class ChatActivity extends BaseFragment implements
                 if (actionBar.isActionModeShowed() || isReport()) {
                     if (messageEditTextAnimator != null) {
                         messageEditTextAnimator.cancel();
-                        // StaticGram: a cancelled resize must not leave the text shifted inside the field
+                        // ZevoGram: a cancelled resize must not leave the text shifted inside the field
                         messageEditText.setOffsetY(0);
                     }
                     if (changeBoundAnimator != null) {
@@ -8933,7 +8933,7 @@ public class ChatActivity extends BaseFragment implements
                         if (!waitingForSendingMessageLoad) {
                             changeBoundAnimator.start();
                         } else {
-                            // StaticGram: the field resize waits for the sent message to appear. When it never
+                            // ZevoGram: the field resize waits for the sent message to appear. When it never
                             // does (send refused, bot-managed chat, slow mode) the input stayed shifted by the old
                             // height: new lines went under the panel (bug 112). Catch up after a short wait.
                             final ValueAnimator pending = changeBoundAnimator;
@@ -19965,7 +19965,7 @@ public class ChatActivity extends BaseFragment implements
                 if (mentionContainer == null || mentionContainer.getVisibility() != View.VISIBLE) {
                     super.drawChild(canvas, sideControlsButtonsLayout, SystemClock.uptimeMillis());
                 }
-                if (floatingDateView != null && floatingDateView.getTag() != null && scrimViewReaction == null) { // StaticGram: reaction preview dims the floating date too
+                if (floatingDateView != null && floatingDateView.getTag() != null && scrimViewReaction == null) { // ZevoGram: reaction preview dims the floating date too
                     super.drawChild(canvas, floatingDateView, SystemClock.uptimeMillis());
                 }
                 if (floatingTopicSeparator != null && floatingTopicSeparator.getTag() != null) {
@@ -20901,7 +20901,7 @@ public class ChatActivity extends BaseFragment implements
                 return;
             }
             int index = messageObject.getDialogId() == dialog_id ? 0 : 1;
-            // StaticGram: expand the selection to the album only when this message really is part
+            // ZevoGram: expand the selection to the album only when this message really is part
             // of that group; otherwise select just this message instead of unrelated media.
             MessageObject.GroupedMessages selectGroup = outside && messageObject.getGroupId() != 0 ? groupedMessagesMap.get(messageObject.getGroupId()) : null;
             if (selectGroup != null && (!selectGroup.messages.contains(messageObject) || selectGroup.messages.size() <= 1)) {
@@ -31809,7 +31809,7 @@ public class ChatActivity extends BaseFragment implements
             createTopPanel();
         }
 
-        // StaticGram: never show the report/add-contact panel without any visible content
+        // ZevoGram: never show the report/add-contact panel without any visible content
         // (an empty grey bar under the header).
         if (show && topChatPanelView != null && !isChatWithAdmin && showCost <= 0
             && showEmojiStatusReport == null && showBotVerificationReport == null
@@ -35440,7 +35440,7 @@ public class ChatActivity extends BaseFragment implements
             req.id = messageObject.getId();
             editingMessageObjectReqId = getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 editingMessageObjectReqId = 0;
-                // StaticGram: getMessageEditData is only a pre-check. A lost answer or a
+                // ZevoGram: getMessageEditData is only a pre-check. A lost answer or a
                 // transient error (timeout, reconnect, flood, 5xx) used to close the editor
                 // with "you can't edit this message" at random; only a definite refusal from
                 // the server does that now — editMessage itself is validated server-side.
@@ -37549,7 +37549,7 @@ public class ChatActivity extends BaseFragment implements
         return messageObjects;
     }
 
-    // StaticGram: tapping a localization file (.xml strings file) offers to apply it, like the
+    // ZevoGram: tapping a localization file (.xml strings file) offers to apply it, like the
     // "Apply localization file" menu item does.
     private boolean sgTryOpenLanguageFile(MessageObject message) {
         File locFile = null;
@@ -44458,7 +44458,7 @@ public class ChatActivity extends BaseFragment implements
         }
         
         private void didPressAppUpdateButtonInternal() {
-            // StaticGram: always our own update channel through the sg://update link (never the Play
+            // ZevoGram: always our own update channel through the sg://update link (never the Play
             // Store / telegram.org), with «Your version is up to date» when there is nothing newer.
             if (getContext() != null) {
                 Browser.openUrl(getContext(), "sg://update");
@@ -45535,7 +45535,7 @@ public class ChatActivity extends BaseFragment implements
         return avatarContainer;
     }
 
-    // StaticGram: the pull-to-next-chat transition hides this chat's wallpaper until its
+    // ZevoGram: the pull-to-next-chat transition hides this chat's wallpaper until its
     // animator ends. If that animator never ran to the end (cancelled, never started,
     // fragment shown another way) the wallpaper stayed off for good and the chat list
     // painted over stale frames. Once the chat is on screen, always turn it back on.
@@ -45665,7 +45665,7 @@ public class ChatActivity extends BaseFragment implements
                 fragmentTransition.addListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationCancel(Animator animation) {
-                        // StaticGram: a cancelled pull-to-next-chat transition left the chat
+                        // ZevoGram: a cancelled pull-to-next-chat transition left the chat
                         // with its wallpaper switched off (setSkipBackgroundDrawing(true)) and
                         // the list then smeared old frames over the screen ("shake"/trails).
                         contentView.setSkipBackgroundDrawing(false);
@@ -47327,7 +47327,7 @@ public class ChatActivity extends BaseFragment implements
     }
 
     // exteraGram: long press on a link whose host is a public IP address.
-    // StaticGram: the address is sent to ipwho.is only when the user taps "IP address info".
+    // ZevoGram: the address is sent to ipwho.is only when the user taps "IP address info".
     public void didLongPressIpAddress(ChatMessageCell cell, MessageObject messageObject, CharacterStyle link, String url, String ipAddress) {
         final ItemOptions options = ItemOptions.makeOptions(ChatActivity.this, cell, true);
         final ScrimOptions dialog = new ScrimOptions(getContext(), themeDelegate);
@@ -48520,7 +48520,7 @@ public class ChatActivity extends BaseFragment implements
                     options.add(OPTION_PIN);
                     icons.add(R.drawable.msg_pin);
                 }
-                if (getMessagesController().getTranslateController().isContextTranslateEnabled() /* StaticGram: the "Show translate button" switch hides it */ && selectedObject != null && !selectedObject.isEphemeral() && selectedObject.contentType == 0 && ((!TextUtils.isEmpty(selectedObject.getMessageTextToTranslate(groupedMessages, null)) && !selectedObject.isAnimatedEmoji() && !selectedObject.isDice()) || (selectedObject.type == MessageObject.TYPE_ARTICLE && selectedObject.messageOwner != null && selectedObject.messageOwner.rich_message != null && !selectedObject.translated))) {
+                if (getMessagesController().getTranslateController().isContextTranslateEnabled() /* ZevoGram: the "Show translate button" switch hides it */ && selectedObject != null && !selectedObject.isEphemeral() && selectedObject.contentType == 0 && ((!TextUtils.isEmpty(selectedObject.getMessageTextToTranslate(groupedMessages, null)) && !selectedObject.isAnimatedEmoji() && !selectedObject.isDice()) || (selectedObject.type == MessageObject.TYPE_ARTICLE && selectedObject.messageOwner != null && selectedObject.messageOwner.rich_message != null && !selectedObject.translated))) {
                     items.add(LocaleController.getString(R.string.TranslateMessage));
                     options.add(OPTION_TRANSLATE);
                     icons.add(R.drawable.msg_translate);
@@ -48916,7 +48916,7 @@ public class ChatActivity extends BaseFragment implements
                     options.add(OPTION_PIN);
                     icons.add(R.drawable.msg_pin);
                 }
-                if (getMessagesController().getTranslateController().isContextTranslateEnabled() /* StaticGram: the "Show translate button" switch hides it */ && selectedObject != null && !selectedObject.isEphemeral() && selectedObject.contentType == 0 && ((!TextUtils.isEmpty(selectedObject.getMessageTextToTranslate(selectedObjectGroup, null)) && !selectedObject.isAnimatedEmoji() && !selectedObject.isDice()) || (selectedObject.type == MessageObject.TYPE_ARTICLE && selectedObject.messageOwner != null && selectedObject.messageOwner.rich_message != null && !selectedObject.translated))) {
+                if (getMessagesController().getTranslateController().isContextTranslateEnabled() /* ZevoGram: the "Show translate button" switch hides it */ && selectedObject != null && !selectedObject.isEphemeral() && selectedObject.contentType == 0 && ((!TextUtils.isEmpty(selectedObject.getMessageTextToTranslate(selectedObjectGroup, null)) && !selectedObject.isAnimatedEmoji() && !selectedObject.isDice()) || (selectedObject.type == MessageObject.TYPE_ARTICLE && selectedObject.messageOwner != null && selectedObject.messageOwner.rich_message != null && !selectedObject.translated))) {
                     items.add(LocaleController.getString(R.string.TranslateMessage));
                     options.add(OPTION_TRANSLATE);
                     icons.add(R.drawable.msg_translate);

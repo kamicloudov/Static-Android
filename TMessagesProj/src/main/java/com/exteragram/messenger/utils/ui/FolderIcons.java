@@ -18,7 +18,7 @@ import java.util.LinkedHashMap;
 
 /**
  * exteraGram folder tab icons (FolderIcons.kt): emoticon of a dialog filter -> filter_* drawable.
- * StaticGram: the emoticon comes from the server dialogFilter.emoticon and is cached in "extera_folders"
+ * ZevoGram: the emoticon comes from the server dialogFilter.emoticon and is cached in "extera_folders"
  * prefs (no DB migration of the dialog_filter table).
  */
 public abstract class FolderIcons {
@@ -148,7 +148,7 @@ public abstract class FolderIcons {
         return AndroidUtilities.dp(24.0f);
     }
 
-    // ----- StaticGram: emoticon cache -----
+    // ----- ZevoGram: emoticon cache -----
 
     private static SharedPreferences prefs() {
         return ApplicationLoader.applicationContext.getSharedPreferences("extera_folders", Context.MODE_PRIVATE);

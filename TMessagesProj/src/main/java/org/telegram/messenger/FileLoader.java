@@ -605,7 +605,7 @@ public class FileLoader extends BaseController {
             fileName = name;
         }
         LoadOperationUIObject uiObject = loadOperationPathsUI.remove(fileName);
-        // StaticGram: who cancels downloads (photos restarting from zero in channels).
+        // ZevoGram: who cancels downloads (photos restarting from zero in channels).
         if (BuildVars.LOGS_ENABLED && uiObject != null) {
             StackTraceElement[] st = new Throwable().getStackTrace();
             StringBuilder sb = new StringBuilder("sg_cancel_load ").append(fileName).append(" delete=").append(deleteFile).append(" at");
@@ -828,7 +828,7 @@ public class FileLoader extends BaseController {
     }
 
 
-    // StaticGram: auto-downloaded videos/files (>= 1 MB) also light up the
+    // ZevoGram: auto-downloaded videos/files (>= 1 MB) also light up the
     // downloads progress icon in the chat list, not only manually tapped ones.
     private static boolean sgTrackAutoDownload(MessageObject messageObject, TLRPC.Document document) {
         if (document.size < 1024 * 1024 || messageObject.isVoice() || messageObject.isRoundVideo() || messageObject.isGif()

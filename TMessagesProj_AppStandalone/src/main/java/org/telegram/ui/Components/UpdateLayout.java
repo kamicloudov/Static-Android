@@ -70,7 +70,7 @@ public class UpdateLayout extends IUpdateLayout {
             if (!SharedConfig.isAppUpdateAvailable()) {
                 return;
             }
-            // StaticGram: the bar opens the update sheet (progress, retry, install, browser fallback)
+            // ZevoGram: the bar opens the update sheet (progress, retry, install, browser fallback)
             ApplicationLoader.applicationLoaderInstance.showUpdateAppPopup(activity, SharedConfig.pendingAppUpdate, currentAccount);
         });
 

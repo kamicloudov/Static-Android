@@ -10,8 +10,8 @@ import org.telegram.tgnet.Vector;
 import java.util.ArrayList;
 
 /**
- * StaticGram private overlay (server _schema/tondns.tl, docs/ton-dns.md): .ton domains on the
- * StaticGram chain. Names in answers are full ("alice.ton"); amounts are nanoton (GRAM).
+ * ZevoGram private overlay (server _schema/tondns.tl, docs/ton-dns.md): .ton domains on the
+ * ZevoGram chain. Names in answers are full ("alice.ton"); amounts are nanoton (GRAM).
  */
 public class TL_tondns {
 
@@ -350,7 +350,7 @@ public class TL_tondns {
         }
     }
 
-    // ===== Resale (server docs/ton-dns.md «Resale», StaticGram clients after 7166) =====
+    // ===== Resale (server docs/ton-dns.md «Resale», ZevoGram clients after 7166) =====
 
     /** tondns.listing#286f28d8 name:string seller_id:long price:long item_address:string listed_at:int = tondns.Listing */
     public static class TL_listing extends TLObject {

@@ -351,7 +351,7 @@ public class AppIconsSelectorCell extends RecyclerListView implements Notificati
             canvas.restore();
 
             if (foreground != null) {
-                // StaticGram: a full-bleed foreground (Nox legacy art on black) stays inside the rounded tile
+                // ZevoGram: a full-bleed foreground (Nox legacy art on black) stays inside the rounded tile
                 // instead of sticking out of it as a square
                 canvas.save();
                 final float inset = AndroidUtilities.dp(1); // under the outline the holder draws, no black fringe outside it

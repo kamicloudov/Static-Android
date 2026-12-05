@@ -3,7 +3,7 @@ package com.exteragram.messenger.plugins.catalog.db;
 /**
  * One file of a repository (exteraGram 13.1.1 catalog/db/CatalogEntryEntity, Room entity "entries").
  * exteraGram's channel repositories also kept the Telegram message (caption, serialized message);
- * StaticGram has index repositories only, so every entry has {@link #getFileUrl()} and {@link #getSha256()}.
+ * ZevoGram has index repositories only, so every entry has {@link #getFileUrl()} and {@link #getSha256()}.
  */
 public final class CatalogEntryEntity {
 

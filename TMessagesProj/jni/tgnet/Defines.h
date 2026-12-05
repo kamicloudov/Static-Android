@@ -28,7 +28,7 @@
 #define DOWNLOAD_CONNECTIONS_COUNT 8
 #define UPLOAD_CONNECTIONS_COUNT 8
 #define CONNECTION_BACKGROUND_KEEP_TIME 10000
-// StaticGram: matches Java UserConfig.MAX_ACCOUNT_COUNT and exteraGram libtmessages (16 instances).
+// ZevoGram: matches Java UserConfig.MAX_ACCOUNT_COUNT and exteraGram libtmessages (16 instances).
 #define MAX_ACCOUNT_COUNT 16
 #define USE_DELEGATE_HOST_RESOLVE
 

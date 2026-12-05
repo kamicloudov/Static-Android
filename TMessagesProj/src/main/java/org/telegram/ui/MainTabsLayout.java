@@ -83,7 +83,7 @@ public class MainTabsLayout extends AnimatedLinearLayout {
         }
     }
 
-    // StaticGram: the Material 3 navigation bar is always the full-width M3 bar. Plugins that compact the bar
+    // ZevoGram: the Material 3 navigation bar is always the full-width M3 bar. Plugins that compact the bar
     // (Compact Bottom Nav: WRAP_CONTENT width, side paddings, fillAvailableWidth=false, hidden labels,
     // 56dp tabs) only apply to the default floating bar, so their changes are overridden here while M3 is on.
     private static boolean isMaterial3() {
@@ -245,14 +245,14 @@ public class MainTabsLayout extends AnimatedLinearLayout {
         for (int a = 0, N = getChildCount(); a < N; a++) {
             final View child = getChildAt(a);
             if (child instanceof GlassTabView) {
-                // StaticGram: Material 3 tabs keep the width computed here even if a plugin rewrites the measure spec
+                // ZevoGram: Material 3 tabs keep the width computed here even if a plugin rewrites the measure spec
                 ((GlassTabView) child).setForcedMeasureWidth(m3 ? tabsWidthValues[a] : 0);
             }
             child.measure(
                 MeasureSpec.makeMeasureSpec(tabsWidthValues[a], MeasureSpec.EXACTLY),
                 MeasureSpec.makeMeasureSpec(tabHeight, MeasureSpec.EXACTLY));
         }
-        // StaticGram: plugin-facing alias (Compact Bottom Nav rewrites tabsWidth/tabsLeftPos in an onMeasure
+        // ZevoGram: plugin-facing alias (Compact Bottom Nav rewrites tabsWidth/tabsLeftPos in an onMeasure
         // after-hook and skips when tabsWidth is null) - hidden while the Material 3 bar is on.
         tabsWidth = m3 ? null : tabsWidthValues;
 

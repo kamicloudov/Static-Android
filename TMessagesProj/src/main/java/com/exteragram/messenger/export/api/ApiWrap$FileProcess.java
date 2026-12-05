@@ -20,7 +20,7 @@ public class ApiWrap$FileProcess {
     public Deque<Request> requests = new ConcurrentLinkedDeque();
 
     public static class Request {
-        public byte[] bytes; // StaticGram: copied part data (was NativeByteBuffer)
+        public byte[] bytes; // ZevoGram: copied part data (was NativeByteBuffer)
         public long offset = 0;
     }
 

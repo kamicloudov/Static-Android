@@ -2417,7 +2417,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
     }
 
     /**
-     * StaticGram: the 13.1 GRAM receipt in Stars mode for sgcard.messageActionStarsTransfer.
+     * ZevoGram: the 13.1 GRAM receipt in Stars mode for sgcard.messageActionStarsTransfer.
      * {@code transaction.amount} is in Stars, {@code transaction.id} is the Stars transaction id.
      */
     public static void openStarsTransferSheet(
@@ -3054,7 +3054,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
 
         final TL_wallet.walletTransaction[] transaction = new TL_wallet.walletTransaction[] { initialTransaction };
         final Utilities.Callback<TL_wallet.walletTransaction> update = t -> {
-            // StaticGram: the primary .ton domain of the address, when already known
+            // ZevoGram: the primary .ton domain of the address, when already known
             if (!stars && t.peer != null) SGTonDns.getInstance(currentAccount).fillPeerDomain(t.peer, null);
             final long amount = Math.abs(t.amount);
             final boolean incoming = t.incoming;
@@ -3266,7 +3266,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         layout.setTag((Runnable) () -> update.run(transaction[0]));
         update.run(initialTransaction);
         if (!stars && initialTransaction.peer != null) {
-            // StaticGram: ask tondns for the address's primary domain and show it once it is there
+            // ZevoGram: ask tondns for the address's primary domain and show it once it is there
             SGTonDns.getInstance(currentAccount).fillPeerDomain(initialTransaction.peer, () -> update.run(transaction[0]));
         }
 
@@ -3392,7 +3392,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         return layout;
     }
 
-    /** StaticGram: golden 3D star of the Stars screens (static star when GL is unavailable). */
+    /** ZevoGram: golden 3D star of the Stars screens (static star when GL is unavailable). */
     private static View createStarsIcon(Context context) {
         final android.os.PowerManager powerManager = (android.os.PowerManager) context.getSystemService(Context.POWER_SERVICE);
         if ((powerManager != null && powerManager.isPowerSaveMode())
@@ -3412,7 +3412,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         return iconView;
     }
 
-    /** StaticGram: Stars amount in the wallet fiat currency (Stars sell rate via the GRAM rate), "" when unknown. */
+    /** ZevoGram: Stars amount in the wallet fiat currency (Stars sell rate via the GRAM rate), "" when unknown. */
     private static CharSequence formatStarsCurrency(int currentAccount, long stars) {
         final MessagesController mc = MessagesController.getInstance(currentAccount);
         final double usdPerStar = mc.starsUsdSellRate1000 / 100000.0;
@@ -3423,7 +3423,7 @@ public class WalletActivity extends UniversalFragment implements NotificationCen
         return GramWallet.getInstance(currentAccount).formatCurrency(Math.round(nanograms));
     }
 
-    /** StaticGram: Stars receipt rows: Recipient / Sender with Send, Transaction ID, Date. */
+    /** ZevoGram: Stars receipt rows: Recipient / Sender with Send, Transaction ID, Date. */
     private static void addStarsTransferRows(Context context, int currentAccount, TL_wallet.walletTransaction t, TableView table,
                                              NewBottomSheet[] sheet, Theme.ResourcesProvider resourceProvider) {
         if (t.peer instanceof TL_wallet.walletTransactionPeerUser) {

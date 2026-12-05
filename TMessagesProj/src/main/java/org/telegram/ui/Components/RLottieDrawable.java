@@ -635,7 +635,7 @@ public class RLottieDrawable extends BitmapDrawable implements Animatable, Bitma
         this(rawRes, w, h, true, null);
     }
 
-    // StaticGram/exteraGram compat: 12.10 signatures with a cache name (the name is no longer used)
+    // ZevoGram/exteraGram compat: 12.10 signatures with a cache name (the name is no longer used)
     public RLottieDrawable(@RawRes int rawRes, String name, int w, int h) {
         this(rawRes, w, h, true, null);
     }

@@ -45,7 +45,7 @@ import java.util.function.Consumer;
  * exteraGram 12.10.6 BadgesController (Kotlin object), ported to Java with the same public
  * members (INSTANCE, instance methods, overloads) and the same private static field names
  * (apiBadgeSource, DEV_BADGE, SUPPORTER_BADGE, TRUSTED_BADGE), since Mandre modules use them by
- * reflection. StaticGram: the badge documents come from app config (sg_badges_*_document_id)
+ * reflection. ZevoGram: the badge documents come from app config (sg_badges_*_document_id)
  * and the badge list from our server (see {@link ApiController}).
  */
 public final class BadgesController {
@@ -90,7 +90,7 @@ public final class BadgesController {
 
     /**
      * exteraGram 13.1.1 onProfilesSynced(profiles): exteraGram applies the synced rows to the cache, refreshes the
-     * UI and checks the welcome sheet. StaticGram's sync writes the table and the invalidation tracker reloads the
+     * UI and checks the welcome sheet. ZevoGram's sync writes the table and the invalidation tracker reloads the
      * cache (reloadCache does the same steps), so this only triggers that reload.
      */
     public final void onProfilesSynced(List<ProfileDTO> profiles) {
@@ -171,7 +171,7 @@ public final class BadgesController {
     }
 
     /**
-     * StaticGram: the real badge, or (when there is none) a synthetic one carrying the peer's
+     * ZevoGram: the real badge, or (when there is none) a synthetic one carrying the peer's
      * bot_verification_icon if it is listed in sg_right_verification_icons, so it is drawn in the right badge slot.
      */
     public final BadgeDTO getBadgeOrMark(TLObject obj) {
@@ -199,7 +199,7 @@ public final class BadgesController {
     }
 
     /**
-     * StaticGram: a channel is a trusted plugin source when it is listed in app config
+     * ZevoGram: a channel is a trusted plugin source when it is listed in app config
      * (sg_trusted_plugin_channels), is the legacy exteraGram channel, or is in the remote trusted set.
      * channelId is the positive bare channel id.
      */
@@ -311,7 +311,7 @@ public final class BadgesController {
      * exteraGram 13.1.1: a tap on a user's badge.
      * <ul>
      * <li>own supporter badge: «Your Perks» (SupporterWelcomeSheet, the badge flies in from enterFrom);</li>
-     * <li>developer or custom/non-supporter badge: the badge bulletin (caption or «X supported StaticGram»), with
+     * <li>developer or custom/non-supporter badge: the badge bulletin (caption or «X supported ZevoGram»), with
      * «Details» opening the read-only supporter sheet for non-developers;</li>
      * <li>plain numbered supporter badge: the read-only supporter sheet (SupporterPeerSheet) directly.</li>
      * </ul>
@@ -321,7 +321,7 @@ public final class BadgesController {
             return;
         }
         if (getBadge(user) == null && org.telegram.messenger.DialogObject.getRightVerificationIcon(user) != 0) {
-            return; // StaticGram: partner verification mark, not a supporter badge
+            return; // ZevoGram: partner verification mark, not a supporter badge
         }
         boolean developer = isDeveloper(user);
         if (!developer && user.id == UserConfig.getInstance(fragment.getCurrentAccount()).clientUserId && isSupporter(user.id)) {
@@ -425,7 +425,7 @@ public final class BadgesController {
         });
     }
 
-    /** StaticGram: the avatar frame style of a user, or null (see {@link AvatarFrames}). */
+    /** ZevoGram: the avatar frame style of a user, or null (see {@link AvatarFrames}). */
     public final String getFrame(long userId) {
         try {
             return apiBadgeSource.getFrame(userId);
@@ -435,7 +435,7 @@ public final class BadgesController {
         }
     }
 
-    /** StaticGram: the profile banner {documentId, kind} of a user, or null (see {@link ProfileBanners}). */
+    /** ZevoGram: the profile banner {documentId, kind} of a user, or null (see {@link ProfileBanners}). */
     public final String[] getBanner(long userId) {
         try {
             return apiBadgeSource.getBanner(userId);
@@ -468,7 +468,7 @@ public final class BadgesController {
         });
     }
 
-    /** StaticGram: the avatar frame settings of a user (never null; empty = defaults). */
+    /** ZevoGram: the avatar frame settings of a user (never null; empty = defaults). */
     public final java.util.Map<String, String> getFrameParams(long userId) {
         try {
             return apiBadgeSource.getFrameParams(userId);

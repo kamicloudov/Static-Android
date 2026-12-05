@@ -473,7 +473,7 @@ public abstract class LyricsRepository {
     }
 
     private static String get(HttpUrl httpUrl, int i) throws Exception {
-        Request requestBuild = new Request.Builder().url(httpUrl).header("User-Agent", "StaticGram/" + BuildVars.BUILD_VERSION_STRING + " (https://staticgram.top)").header("Accept", "application/json").build();
+        Request requestBuild = new Request.Builder().url(httpUrl).header("User-Agent", "ZevoGram/" + BuildVars.BUILD_VERSION_STRING + " (https://staticgram.top)").header("Accept", "application/json").build();
         int i2 = 1;
         while (true) {
             Response responseExecute = ExteraHttpClient.INSTANCE.getClient().newCall(requestBuild).execute();

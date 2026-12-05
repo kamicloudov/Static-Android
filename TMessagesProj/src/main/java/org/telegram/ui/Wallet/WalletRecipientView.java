@@ -52,7 +52,7 @@ public class WalletRecipientView extends FrameLayout {
     private final ImageView addressInfoIcon;
     private TLRPC.User recipientUser;
     private String address;
-    /** StaticGram: the recipient's primary .ton domain, shown in place of the address lines. */
+    /** ZevoGram: the recipient's primary .ton domain, shown in place of the address lines. */
     private final TextView domainView;
 
     public WalletRecipientView(Context context, Theme.ResourcesProvider resourcesProvider,
@@ -201,7 +201,7 @@ public class WalletRecipientView extends FrameLayout {
         return Theme.getColor(key, resourcesProvider);
     }
 
-    /** StaticGram: shows «justi.ton» instead of the UQ… lines (the address stays in the info dialog). */
+    /** ZevoGram: shows «justi.ton» instead of the UQ… lines (the address stays in the info dialog). */
     public void setDomain(String domain) {
         final boolean show = !TextUtils.isEmpty(domain) && !TextUtils.isEmpty(address);
         domainView.setText(show ? domain : null);

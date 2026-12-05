@@ -273,7 +273,7 @@ public class SelectGiftsBottomSheet extends BottomSheetWithRecyclerListView impl
                 TL_stars.SavedStarGift g = (TL_stars.SavedStarGift) item.object;
                 final long id = g.msg_id == 0 ? g.saved_id : g.msg_id;
                 if (isAlreadyInCollection(g)) {
-                    // StaticGram: already in this collection — shown checked, nothing to add
+                    // ZevoGram: already in this collection — shown checked, nothing to add
                     return;
                 }
                 if (selectedGiftIds.contains(id)) {
@@ -375,7 +375,7 @@ public class SelectGiftsBottomSheet extends BottomSheetWithRecyclerListView impl
         } else {
             int spanCountLeft = 3;
             for (TL_stars.SavedStarGift g : list.gifts) {
-                // StaticGram: gifts already in the collection are shown with a checkmark
+                // ZevoGram: gifts already in the collection are shown with a checkmark
                 // (they used to be hidden, or shown unchecked if collection_id was stale).
                 final boolean inCollection = isAlreadyInCollection(g);
                 items.add(

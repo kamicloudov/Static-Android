@@ -6289,7 +6289,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             if (dialog_id != -chatId) return;
             for (int i = 0; i < mediaPages.length; ++i) {
                 if (mediaPages[i].selectedType == TAB_GROUPUSERS && mediaPages[i].listView != null && mediaPages[i].listView.getAdapter() != null) {
-                    // StaticGram: rebind so the new tag colors are applied (updateVisibleRows kept the old color)
+                    // ZevoGram: rebind so the new tag colors are applied (updateVisibleRows kept the old color)
                     mediaPages[i].listView.getAdapter().notifyDataSetChanged();
                 }
             }

@@ -19,7 +19,7 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
 
 /**
- * StaticGram: the GRAM sign in money text as the GRAM custom emoji (document 6007983438294949171),
+ * ZevoGram: the GRAM sign in money text as the GRAM custom emoji (document 6007983438294949171),
  * drawn through AnimatedEmojiDrawable (loaded on demand, frames invalidate the host view). Until
  * the document is loaded the flat wallet_gram_small sign stands in. Both are painted in the text
  * colour of the line (a button's text colour in «Купить за»), the emoji being a one-colour template.

@@ -228,8 +228,8 @@ public class ProxySettingsActivity extends BaseFragment {
 
                     final String oldLink = addingNewProxy ? null : currentProxyInfo.settings.getLink(); // exteraGram
                     if (currentType != ProxySettings.Type.SOCKS5 && !MessagesController.isOfficialProxyHost(inputFields[FIELD_IP].getText().toString())) {
-                        // StaticGram: Telegram MTProxies only forward to Telegram servers
-                        android.widget.Toast.makeText(getParentActivity(), LocaleController.getString(R.string.SgProxyNotForStaticGram), android.widget.Toast.LENGTH_LONG).show();
+                        // ZevoGram: Telegram MTProxies only forward to Telegram servers
+                        android.widget.Toast.makeText(getParentActivity(), LocaleController.getString(R.string.SgProxyNotForZevoGram), android.widget.Toast.LENGTH_LONG).show();
                     }
                     currentProxyInfo.settings = ProxySettings.builder()
                         .setType(currentType)

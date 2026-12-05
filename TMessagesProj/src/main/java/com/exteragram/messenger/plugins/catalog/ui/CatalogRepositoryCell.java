@@ -38,7 +38,7 @@ import java.util.Objects;
 
 /**
  * A repository row (exteraGram 13.1.1 catalog/ui/CatalogRepositoryCell). exteraGram shows the channel avatar
- * and badge; StaticGram repositories are indexes, so the built-in catalog gets the plugins icon and the
+ * and badge; ZevoGram repositories are indexes, so the built-in catalog gets the plugins icon and the
  * trusted badge, other repositories a letter avatar.
  */
 @SuppressLint("ViewConstructor")
@@ -107,7 +107,7 @@ public final class CatalogRepositoryCell extends FrameLayout implements Notifica
             return repository.getTitle();
         }
         if (PluginCatalogController.isTrustedRepository(repository.getRepositoryId())) {
-            return LocaleController.getString(R.string.PluginCatalogStaticGram);
+            return LocaleController.getString(R.string.PluginCatalogZevoGram);
         }
         String url = repository.getUrl();
         return url != null ? (url.startsWith("https://") ? url.substring(8) : url) : "";

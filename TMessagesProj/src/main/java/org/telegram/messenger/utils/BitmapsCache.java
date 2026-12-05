@@ -300,7 +300,7 @@ public class BitmapsCache {
                 int finalFramePosition = framePosition;
                 RandomAccessFile finalRandomAccessFile1 = randomAccessFile;
                 bitmapCompressExecutor.execute(() -> {
-                    // StaticGram: always release the latch (an early return or a throw left the
+                    // ZevoGram: always release the latch (an early return or a throw left the
                     // generator waiting forever) and never compress a bitmap recycled under us
                     // (crash "Can't compress a recycled bitmap", 71929).
                     try {

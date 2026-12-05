@@ -29,7 +29,7 @@ public abstract class InvisibleEncryptor {
         for (int i = 0; i < str.length(); i++) {
             int length = str.length() - i;
             char c = str.charAt(length - 1);
-            // files written by earlier StaticGram builds used a plain space for digit 4 (exteraGram uses U+202F)
+            // files written by earlier ZevoGram builds used a plain space for digit 4 (exteraGram uses U+202F)
             int digit = c == ' ' ? 4 : ALPHABET.indexOf(c);
             result = (int) (result + (digit * Math.pow(11.0d, i)));
         }

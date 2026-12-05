@@ -385,7 +385,7 @@ public class DownscaleScrollableNoiseSuppressor {
 
     public boolean invalidateResultRenderNodes(IBlur3Capture capture, int width, int height) {
         if (recordingPos != null) {
-            // StaticGram: re-entered from inside capture() (the captured list redraws and asks
+            // ZevoGram: re-entered from inside capture() (the captured list redraws and asks
             // for the blur again): the outer pass is still recording, skip instead of crashing.
             return false;
         }
@@ -413,7 +413,7 @@ public class DownscaleScrollableNoiseSuppressor {
                 capture.capture(c, tmpRectF);
                 c.restore();
             } finally {
-                endRecordingRect(); // StaticGram: never leave a recording open after a failed capture
+                endRecordingRect(); // ZevoGram: never leave a recording open after a failed capture
             }
 
             updatedCount++;

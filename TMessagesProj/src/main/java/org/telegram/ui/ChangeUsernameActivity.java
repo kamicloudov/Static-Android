@@ -217,7 +217,7 @@ public class ChangeUsernameActivity extends BaseFragment {
         });
 
         if (botId != 0) {
-            // StaticGram (Layer 232): extra bot usernames (bots.addUsername)
+            // ZevoGram (Layer 232): extra bot usernames (bots.addUsername)
             simpleActionBar.createMenu().addItemWithWidth(sg_add_username_button, R.drawable.msg_add, dp(56), LocaleController.getString(R.string.SgBotAddUsername));
         }
         doneButton = simpleActionBar.createDoneButton(done_button, LocaleController.getString(R.string.Save));
@@ -385,7 +385,7 @@ public class ChangeUsernameActivity extends BaseFragment {
     }
 
 
-    // StaticGram (Layer 232): bots.addUsername / bots.removeUsername
+    // ZevoGram (Layer 232): bots.addUsername / bots.removeUsername
     private void sgAddBotUsername() {
         if (getContext() == null || botId == 0) {
             return;

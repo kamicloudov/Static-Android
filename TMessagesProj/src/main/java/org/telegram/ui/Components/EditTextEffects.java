@@ -382,7 +382,7 @@ public class EditTextEffects extends com.exteragram.messenger.components.Receive
     }
 
     /**
-     * StaticGram: custom emoji positions are recorded only when their line is drawn by the layout.
+     * ZevoGram: custom emoji positions are recorded only when their line is drawn by the layout.
      * Lines outside the visible (scrolled) area, or unchanged hardware-accelerated text blocks,
      * are not redrawn after an edit (e.g. Enter), so their emoji kept stale coordinates and were
      * drawn on top of other lines. Recompute the position from the layout when it is clearly off.

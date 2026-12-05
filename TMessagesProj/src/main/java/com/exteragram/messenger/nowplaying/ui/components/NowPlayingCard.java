@@ -46,7 +46,7 @@ import java.util.List;
 /**
  * "Now playing" card in the profile list (port of exteraGram's Kotlin NowPlayingCard).
  * The preview player (exteraGram: media3 ExoPlayer) uses android.media.MediaPlayer here; previews come only from
- * the live API, which is off on StaticGram, so for profile music the play button is hidden as in exteraGram.
+ * the live API, which is off on ZevoGram, so for profile music the play button is hidden as in exteraGram.
  */
 @SuppressLint("ViewConstructor")
 public abstract class NowPlayingCard extends FrameLayout {

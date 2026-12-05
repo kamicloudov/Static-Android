@@ -25,7 +25,7 @@ import androidx.core.app.NotificationCompat;
 import org.telegram.ui.LaunchActivity;
 
 /**
- * Keep-Alive Service. StaticGram has no working FCM yet, so on Android 8+ the
+ * Keep-Alive Service. ZevoGram has no working FCM yet, so on Android 8+ the
  * service runs in the foreground (a silent, minimal-importance notification
  * the user may hide in the channel settings): the process and its background
  * MTProto connection survive and messages/calls arrive like with pushes.

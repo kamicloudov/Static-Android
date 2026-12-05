@@ -1,6 +1,6 @@
 package com.exteragram.messenger.ai.network.backend;
 
-/** On-device backend (Gemini Nano) is not available in StaticGram, see {@link OnDeviceAvailability}. */
+/** On-device backend (Gemini Nano) is not available in ZevoGram, see {@link OnDeviceAvailability}. */
 public class OnDeviceBackend implements Backend {
 
     @Override

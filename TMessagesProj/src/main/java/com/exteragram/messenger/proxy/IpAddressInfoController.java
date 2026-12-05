@@ -22,7 +22,7 @@ import java.util.regex.Pattern;
 /**
  * IP address info via ipwho.is (exteraGram 12.10.6, rewritten on HttpURLConnection).
  * <p>
- * StaticGram: the request is made ONLY by an explicit user action (menu item in a chat,
+ * ZevoGram: the request is made ONLY by an explicit user action (menu item in a chat,
  * "look up" in the proxy alert). Only the public IP address being looked up is sent
  * (GET https://ipwho.is/&lt;ip&gt;); ipwho.is also sees the device's own IP of the request.
  * Private / loopback / link-local / multicast addresses are never sent.

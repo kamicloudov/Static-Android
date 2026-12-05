@@ -90,12 +90,12 @@ SUB('preferences/appearance/components/AvatarCornersPreviewCell.java', r'resolve
 # --- MainPreferencesActivity: header click checks for app updates (our updater)
 FIX('preferences/MainPreferencesActivity.java', 'if (!BuildVars.PM_BUILD) {', 'if (!BuildVars.isBetaApp() || true) { // exteraGram: !BuildVars.PM_BUILD (no Play Market build here)')
 FIX('preferences/MainPreferencesActivity.java', 'launchActivity.checkAppUpdate(true);', 'launchActivity.checkAppUpdate(true, null);')
-# --- OtherPreferencesActivity: no Firebase Crashlytics/Analytics in StaticGram; the switches only store the preference
+# --- OtherPreferencesActivity: no Firebase Crashlytics/Analytics in ZevoGram; the switches only store the preference
 METHOD('preferences/OtherPreferencesActivity.java', 'private final void handleCrashlyticsClick() {', '''private final void handleCrashlyticsClick() {
-        // exteraGram: Firebase crashlytics collection toggle; not in StaticGram
+        // exteraGram: Firebase crashlytics collection toggle; not in ZevoGram
     }''')
 METHOD('preferences/OtherPreferencesActivity.java', 'private final Unit handleAnalyticsClick() {', '''private final Unit handleAnalyticsClick() {
-        // exteraGram: Firebase analytics collection toggle; not in StaticGram
+        // exteraGram: Firebase analytics collection toggle; not in ZevoGram
         return Unit.INSTANCE;
     }''')
 SUB('preferences/chats/components/DoubleTapCell.java', r'\n            i2\+\+;\n        \}\n    \}\n', '\n        }\n    }\n')

@@ -172,7 +172,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import me.vkryl.core.BitwiseUtils;
 
 public class ChatActionCell extends BaseCell implements DownloadController.FileDownloadProgressListener, NotificationCenter.NotificationCenterDelegate, IMessageCell {
-    /** StaticGram: hero of a Stars transfer bubble, custom emoji 🌟. */
+    /** ZevoGram: hero of a Stars transfer bubble, custom emoji 🌟. */
     private static final long SG_STARS_TRANSFER_EMOJI = 5848021027782661221L;
 
     private final static boolean USE_PREMIUM_GIFT_LOCAL_STICKER = false;
@@ -717,7 +717,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
             );
             walletSendState = messageObject.messageOwner.send_state;
         } else if (messageObject.messageOwner != null && SgGrantCards.isStarsGrant(messageObject.messageOwner.action)) {
-            // StaticGram: Stars grants (777000 gifts, prizes, Stars bought for a friend) draw the golden card
+            // ZevoGram: Stars grants (777000 gifts, prizes, Stars bought for a friend) draw the golden card
             final TLRPC.TL_sgcard_messageActionStarsTransfer action = SgGrantCards.toStarsTransfer(messageObject);
             walletActionLayout.setStars(
                 action.outgoing,
@@ -728,7 +728,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
             );
             walletSendState = messageObject.messageOwner.send_state;
         } else if (messageObject.messageOwner != null && SgGrantCards.isGramGrant(messageObject.messageOwner.action)) {
-            // StaticGram: GRAM grants (777000 top-ups, admin grants, bot withdrawals) draw the GRAM card
+            // ZevoGram: GRAM grants (777000 top-ups, admin grants, bot withdrawals) draw the GRAM card
             walletActionLayout.set(
                 messageObject.isOutOwner(),
                 SgGrantCards.toGramTransfer(messageObject),
@@ -964,7 +964,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
                         document = action.gift.getDocument();
                     }
                 } else if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionGiftStars) {
-                    // StaticGram: a Stars transfer shows the 🌟 custom emoji instead of the gift box.
+                    // ZevoGram: a Stars transfer shows the 🌟 custom emoji instead of the gift box.
                     parentObject = messageObject;
                     document = AnimatedEmojiDrawable.findDocument(currentAccount, SG_STARS_TRANSFER_EMOJI);
                     if (document == null) {
@@ -1759,7 +1759,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
         } else if (currentMessageObject.messageOwner.action instanceof TLRPC.TL_messageActionPrizeStars) {
             StarsIntroActivity.showTransactionSheet(getContext(), currentAccount, currentMessageObject.messageOwner.date, currentMessageObject.messageOwner.from_id, currentMessageObject.messageOwner.peer_id, (TLRPC.TL_messageActionPrizeStars) currentMessageObject.messageOwner.action, avatarStoryParams.resourcesProvider);
         } else if (org.telegram.ui.Wallet.SgGramReceipt.isGramGiftTon(currentMessageObject.messageOwner.action)) {
-            // StaticGram: old GRAM transfers (messageActionGiftTon, gramsrv id "d:...") open the wallet receipt
+            // ZevoGram: old GRAM transfers (messageActionGiftTon, gramsrv id "d:...") open the wallet receipt
             final TL_wallet.walletTransaction transaction = org.telegram.ui.Wallet.SgGramReceipt.fromGiftTon(currentMessageObject);
             if (transaction != null) {
                 WalletActivity.openTransactionSheet(getContext(), currentAccount, transaction, null, null, null, this::openWalletFragment, themeDelegate);
@@ -2197,7 +2197,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
                 || SgGrantCards.isGrant(currentMessageObject.messageOwner.action));
     }
 
-    /** StaticGram: a Stars/GRAM grant (gift, prize, top-up) drawn as a wallet card, see SgGrantCards. */
+    /** ZevoGram: a Stars/GRAM grant (gift, prize, top-up) drawn as a wallet card, see SgGrantCards. */
     private boolean hasGrantCardLayout() {
         return currentMessageObject != null
             && currentMessageObject.messageOwner != null
@@ -2226,7 +2226,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
         final TLRPC.TL_sgcard_messageActionStarsTransfer action = (TLRPC.TL_sgcard_messageActionStarsTransfer) msg.messageOwner.action;
         final boolean out = action.outgoing || msg.isOutOwner();
         playSoundEffect(SoundEffectConstants.CLICK);
-        // StaticGram: the 13.1 GRAM receipt layout in Stars mode
+        // ZevoGram: the 13.1 GRAM receipt layout in Stars mode
         final TL_wallet.walletTransaction t = new TL_wallet.walletTransaction();
         t.id = SgGrantCards.stripGrantTransferId(action.transaction_id);
         t.date = msg.messageOwner.date;
@@ -2275,7 +2275,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
         BaseFragment fragment = delegate != null ? delegate.getBaseFragment() : null;
         if (fragment == null) fragment = LaunchActivity.getSafeLastFragment();
         if (fragment == null) return;
-        // StaticGram: «Мои Деньги» is SGMoneyActivity (the 13.1.1 TON wallet screen has no backend here).
+        // ZevoGram: «Мои Деньги» is SGMoneyActivity (the 13.1.1 TON wallet screen has no backend here).
         fragment.presentFragment(new org.telegram.ui.Wallet.SGMoneyActivity());
     }
 
@@ -2299,7 +2299,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
         playSoundEffect(SoundEffectConstants.CLICK);
         TL_wallet.walletTransaction t = wallet.findTransaction(msg);
         if (t == null) {
-            // StaticGram: gramsrv often has no wallet transaction list, build the receipt from the action
+            // ZevoGram: gramsrv often has no wallet transaction list, build the receipt from the action
             if (sending && !action.comment_encrypted_preparing) return;
             t = new TL_wallet.walletTransaction();
             t.id = SgGrantCards.stripGrantTransferId(action.transaction_id);
@@ -2453,7 +2453,7 @@ public class ChatActionCell extends BaseCell implements DownloadController.FileD
                 final long stars;
                 if (messageObject.messageOwner.action instanceof TLRPC.TL_messageActionGiftStars) {
                     stars = ((TLRPC.TL_messageActionGiftStars) messageObject.messageOwner.action).stars;
-                    // StaticGram: our own transfer form — the amount and who sent it to whom
+                    // ZevoGram: our own transfer form — the amount and who sent it to whom
                     // (the comment arrives as the next message until the server puts it in the action).
                     createGiftPremiumLayouts(
                         formatPluralStringComma("ActionGiftStarsTitle", (int) stars),

@@ -31,7 +31,7 @@ import java.util.Date;
  * exteraGram 13.1.1 switch for plugin action confirmations. Turning confirmations off needs the device
  * credential and only takes effect after {@link #DISABLE_DELAY} (a notification is shown meanwhile),
  * so a plugin cannot silently turn the protection off. exteraGram keeps this state in native code;
- * StaticGram keeps it in private preferences.
+ * ZevoGram keeps it in private preferences.
  */
 public final class SensitiveRequestSwitch {
 

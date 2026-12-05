@@ -22,11 +22,11 @@ import org.telegram.ui.ActionBar.Theme;
 
 /**
  * exteraGram 13.1.1 SupporterBottomSheet, peer branch: the read-only sheet about someone else's supporter badge
- * (title «X supports StaticGram», the badge caption, the arrow with their number or their custom emoji with a
+ * (title «X supports ZevoGram», the badge caption, the arrow with their number or their custom emoji with a
  * «Badge #N» pill, the perks list without actions). exteraGram ends with «How to Get» (donation, proof to
- * @exteraOwner) and «Make a Donation»; StaticGram shows its own purchase steps (shop bot, prices from app
+ * @exteraOwner) and «Make a Donation»; ZevoGram shows its own purchase steps (shop bot, prices from app
  * config) and «Buy Badge» / «Upgrade», or «Got it» when the viewer already has what the sheet offers.
- * (Our SupporterBottomSheet keeps the StaticGram «support / buy» sheet for the no-peer case.)
+ * (Our SupporterBottomSheet keeps the ZevoGram «support / buy» sheet for the no-peer case.)
  */
 public class SupporterPeerSheet extends SupporterSheet {
 
@@ -82,7 +82,7 @@ public class SupporterPeerSheet extends SupporterSheet {
     }
 
     /**
-     * «How to Get», StaticGram flow (no donation / proof of payment): 1) buy the badge in @StaticGramApp → Shop →
+     * «How to Get», ZevoGram flow (no donation / proof of payment): 1) buy the badge in @ZevoGramApp → Shop →
      * Badges, prices from app config sg_badges_price_* (BadgesConfig, as on the «exteraStatic badge» screen);
      * 2) custom badge: choose the emoji and caption by tapping the badge in your profile; standard: it appears
      * automatically.

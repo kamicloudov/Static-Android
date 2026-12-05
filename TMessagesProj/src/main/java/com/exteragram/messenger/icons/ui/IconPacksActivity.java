@@ -195,7 +195,7 @@ public class IconPacksActivity extends BasePreferencesActivity implements Notifi
             ExteraConfig.getIconPacksLayout().removeIf(s -> s.startsWith("base."));
             ExteraConfig.getIconPacksLayout().add(id);
             ExteraConfig.getIconPacksHidden().remove(id);
-            // StaticGram: keep the other base packs listed as hidden (ExteraConfig.loadConfig expects every base id)
+            // ZevoGram: keep the other base packs listed as hidden (ExteraConfig.loadConfig expects every base id)
             for (String base : BASE_PACKS) {
                 if (!base.equals(id) && !ExteraConfig.getIconPacksHidden().contains(base)) {
                     ExteraConfig.getIconPacksHidden().add(base);
@@ -305,7 +305,7 @@ public class IconPacksActivity extends BasePreferencesActivity implements Notifi
                 ExteraConfig.getIconPacksLayout().add(base);
             }
         } else {
-            // hidden custom packs; keep the hidden base ids (StaticGram stores them in the same list)
+            // hidden custom packs; keep the hidden base ids (ZevoGram stores them in the same list)
             ArrayList<String> bases = new ArrayList<>();
             for (String id : ExteraConfig.getIconPacksHidden()) {
                 if (id.startsWith("base.")) {

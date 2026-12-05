@@ -219,7 +219,7 @@ public class MessageObject {
     public boolean isStoryPush, isStoryMentionPush, isStoryPushHidden, isLiveStoryPush;
     public boolean isOauthPush;
     public boolean putInDownloadsStore;
-    public boolean sgAutoDownload; // StaticGram: tracked only for the progress icon, not "unviewed"
+    public boolean sgAutoDownload; // ZevoGram: tracked only for the progress icon, not "unviewed"
     public boolean isDownloadingFile;
     public boolean forcePlayEffect;
     private int isRoundVideoCached;
@@ -5041,7 +5041,7 @@ public class MessageObject {
                         who = getChat(chats, sChats, -did);
                     }
                     if (LocaleController.isTonCurrency(action.currency)) {
-                        // StaticGram: GRAM (TON) refund, amount in nanotons
+                        // ZevoGram: GRAM (TON) refund, amount in nanotons
                         messageText = StarsIntroActivity.replaceStars(true, replaceWithLink(formatString(R.string.ActionRefunded, "⭐️" + org.telegram.messenger.utils.tlutils.AmountUtils.Amount.fromNano(action.total_amount, org.telegram.messenger.utils.tlutils.AmountUtils.Currency.TON).asFormatString()), "un1", who));
                     } else {
                         messageText = StarsIntroActivity.replaceStars(replaceWithLink(formatString(R.string.ActionRefunded, action.currency + " " + LocaleController.formatNumber(action.total_amount, ',')), "un1", who));
@@ -5237,7 +5237,7 @@ public class MessageObject {
                     }
                     messageText = stringBuilder;
                 } else if (org.telegram.ui.Wallet.SgGrantCards.isStarsGrant(messageOwner.action)) {
-                    // StaticGram: every Stars grant (777000 gifts, admin/partner grants, bot withdrawals,
+                    // ZevoGram: every Stars grant (777000 gifts, admin/partner grants, bot withdrawals,
                     // Stars bought for a friend, giveaway prizes) gets the Stars transfer service line;
                     // ChatActionCell draws the golden card under it (SgGrantCards).
                     final long grantStars = org.telegram.ui.Wallet.SgGrantCards.stars(messageOwner.action);
@@ -5252,7 +5252,7 @@ public class MessageObject {
                         messageTextShort = AndroidUtilities.replaceTags(LocaleController.formatString(R.string.SgStarsTransferReceivedYou, amount));
                     }
                 } else if (org.telegram.ui.Wallet.SgGrantCards.isGramGrant(messageOwner.action)) {
-                    // StaticGram: GRAM grants (777000 top-ups/admin grants, bot withdrawals, legacy
+                    // ZevoGram: GRAM grants (777000 top-ups/admin grants, bot withdrawals, legacy
                     // transfers) get the GRAM transfer service line; ChatActionCell draws the GRAM card.
                     final CharSequence amount = GramWallet.formatGramsWithUnit(org.telegram.ui.Wallet.SgGrantCards.gramNanoton(messageOwner.action));
                     if (isOut()) {
@@ -5388,7 +5388,7 @@ public class MessageObject {
                                 messageText = AndroidUtilities.replaceTags(formatPluralStringComma(isOutOwner() ? "ActionUniqueGiftResaleSoldOutbound" : "ActionUniqueGiftResaleOutbound", (int) amount.asDecimal()));
                             }
                         } else if (isOutOwner() && getResaleGiftRecipient(action, users, sUsers) != null) {
-                            // StaticGram: a marketplace purchase made as a gift for another
+                            // ZevoGram: a marketplace purchase made as a gift for another
                             // user. The buyer's outgoing copy names the recipient (gift owner).
                             final TLRPC.User recipient = getResaleGiftRecipient(action, users, sUsers);
                             if (amount.currency == AmountUtils.Currency.TON) {
@@ -6209,7 +6209,7 @@ public class MessageObject {
                     final TLRPC.User user = getUser(users, sUsers, DialogObject.getPeerDialogId(messageOwner.peer_id));
                     if (!isOut() && org.telegram.ui.Wallet.SgGrantCards.isGrantTransferId(action.transaction_id)
                             && UserObject.isService(DialogObject.getPeerDialogId(messageOwner.peer_id))) {
-                        // StaticGram: a captioned GRAM grant from 777000 (top-up, admin grant)
+                        // ZevoGram: a captioned GRAM grant from 777000 (top-up, admin grant)
                         messageText = AndroidUtilities.replaceTags(LocaleController.formatString(R.string.SgStarsTransferReceivedYou, GramWallet.formatGramsWithUnit(action.amount)));
                     } else if (isOut()) {
                         messageText = replaceWithLink(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.WalletActionSentGrams, GramWallet.formatGramsWithUnit(action.amount))), "un1", user);
@@ -6233,7 +6233,7 @@ public class MessageObject {
                     final long peerDialogId = DialogObject.getPeerDialogId(messageOwner.peer_id);
                     final TLRPC.User user = getUser(users, sUsers, peerDialogId);
                     final boolean out = action.outgoing || isOut();
-                    // StaticGram: "2 000 Stars" without the star emoji; the chat line gets the golden Stars icon span
+                    // ZevoGram: "2 000 Stars" without the star emoji; the chat line gets the golden Stars icon span
                     final String amount = LocaleController.formatPluralStringSpaced("SgStarsAmount", (int) Math.min(Integer.MAX_VALUE, Math.abs(action.stars)));
                     final String amountWithStar = "\u2B50 " + amount;
                     if (out) {
@@ -7067,7 +7067,7 @@ public class MessageObject {
                 contentType = 1;
                 type = TYPE_GIFT_PREMIUM;
             } else if (org.telegram.ui.Wallet.SgGrantCards.isGrant(messageOwner.action)) {
-                // StaticGram: Stars/GRAM grants are a service line + wallet card (like the transfers), not the gift box
+                // ZevoGram: Stars/GRAM grants are a service line + wallet card (like the transfers), not the gift box
                 contentType = 1;
                 type = TYPE_DATE;
             } else if (messageOwner.action instanceof TLRPC.TL_messageActionGiftStars || messageOwner.action instanceof TLRPC.TL_messageActionStarGift || messageOwner.action instanceof TLRPC.TL_messageActionPrizeStars || messageOwner.action instanceof TLRPC.TL_messageActionStarGiftUnique && ((TLRPC.TL_messageActionStarGiftUnique) messageOwner.action).refunded || messageOwner.action instanceof TLRPC.TL_messageActionGiftTon) {
@@ -11242,7 +11242,7 @@ public class MessageObject {
         return false;
     }
 
-    // StaticGram: static (non-animated WEBP/PNG) custom emoji, allowed as name/profile background even if not adaptive
+    // ZevoGram: static (non-animated WEBP/PNG) custom emoji, allowed as name/profile background even if not adaptive
     public static boolean isStaticCustomEmoji(TLRPC.Document document) {
         if (document == null || document.mime_type == null) {
             return false;
@@ -11250,7 +11250,7 @@ public class MessageObject {
         return "image/webp".equals(document.mime_type) || "image/png".equals(document.mime_type);
     }
 
-    // StaticGram: name/profile background emoji may be adaptive (text_color, any format) or static non-adaptive
+    // ZevoGram: name/profile background emoji may be adaptive (text_color, any format) or static non-adaptive
     public static boolean isReplyIconAllowedEmoji(TLRPC.Document document) {
         return isTextColorEmoji(document) || isStaticCustomEmoji(document);
     }
@@ -13097,7 +13097,7 @@ public class MessageObject {
         return channelSpan;
     }
 
-    /** StaticGram: price of a gift action; Stars (XTR) as "500 ⭐" with the star icon instead of "XTR 500". */
+    /** ZevoGram: price of a gift action; Stars (XTR) as "500 ⭐" with the star icon instead of "XTR 500". */
     private static CharSequence sgGiftPrice(TLRPC.MessageAction action) {
         if ("XTR".equalsIgnoreCase(action.currency)) {
             return StarsIntroActivity.replaceStars(LocaleController.formatNumber(action.amount, ',') + " ⭐");
@@ -13586,7 +13586,7 @@ public class MessageObject {
         return videoQualitiesCached;
     }
 
-    // StaticGram: recipient of a resale purchase bought as a gift, i.e. the unique
+    // ZevoGram: recipient of a resale purchase bought as a gift, i.e. the unique
     // gift's owner when it is another user and the peer of this dialog; null otherwise.
     private TLRPC.User getResaleGiftRecipient(TLRPC.TL_messageActionStarGiftUnique action, AbstractMap<Long, TLRPC.User> users, LongSparseArray<TLRPC.User> sUsers) {
         if (action == null || action.peer != null || !(action.gift instanceof TL_stars.TL_starGiftUnique)) {

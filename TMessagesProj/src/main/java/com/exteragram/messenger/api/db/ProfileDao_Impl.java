@@ -25,7 +25,7 @@ import kotlin.coroutines.Continuation;
 /**
  * Plain-SQLite implementation of exteraGram's Room DAO over the same "extera-database" file and
  * ProfileDTO table schema (id, type, status, badge JSON, nowPlaying JSON, deleted, canChangeBadge,
- * plus StaticGram's nullable frame and frameParams JSON),
+ * plus ZevoGram's nullable frame and frameParams JSON),
  * so modules that write the table directly keep working. Every method completes synchronously.
  */
 public final class ProfileDao_Impl implements ProfileDao {
@@ -130,7 +130,7 @@ public final class ProfileDao_Impl implements ProfileDao {
         return db().update("ProfileDTO", values, "id = ?", new String[]{String.valueOf(id)});
     }
 
-    /** StaticGram: avatar frame and its settings of one profile (null clears them). */
+    /** ZevoGram: avatar frame and its settings of one profile (null clears them). */
     public int updateFrame(long id, String frame, Map<String, String> params) {
         ContentValues values = new ContentValues();
         values.put("frame", frame);
@@ -138,7 +138,7 @@ public final class ProfileDao_Impl implements ProfileDao {
         return db().update("ProfileDTO", values, "id = ?", new String[]{String.valueOf(id)});
     }
 
-    /** StaticGram: the profile banner of one profile (null clears it). */
+    /** ZevoGram: the profile banner of one profile (null clears it). */
     public int updateBanner(long id, String bannerId, String bannerType) {
         ContentValues values = new ContentValues();
         values.put("bannerId", bannerId);

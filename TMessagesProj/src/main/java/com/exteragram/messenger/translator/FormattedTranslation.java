@@ -526,7 +526,7 @@ public final class FormattedTranslation {
                 copy.length = end - start;
                 if (copy instanceof TLRPC.TL_messageEntityCustomEmoji && source instanceof TLRPC.TL_messageEntityCustomEmoji) {
                     ((TLRPC.TL_messageEntityCustomEmoji) copy).document = ((TLRPC.TL_messageEntityCustomEmoji) source).document;
-                    ((TLRPC.TL_messageEntityCustomEmoji) copy).local = ((TLRPC.TL_messageEntityCustomEmoji) source).local; // StaticGram: not serialized
+                    ((TLRPC.TL_messageEntityCustomEmoji) copy).local = ((TLRPC.TL_messageEntityCustomEmoji) source).local; // ZevoGram: not serialized
                 }
                 return copy;
             } finally {

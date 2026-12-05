@@ -3,7 +3,7 @@ package com.exteragram.messenger.ai.network.backend;
 /**
  * exteraGram's on-device model support (ML Kit GenAI Prompt API / Gemini Nano via AICore).
  *
- * Not available in StaticGram: com.google.mlkit:genai-prompt is not a dependency (it needs a newer minSdk and AICore).
+ * Not available in ZevoGram: com.google.mlkit:genai-prompt is not a dependency (it needs a newer minSdk and AICore).
  * Every check reports "not supported", so the on-device service never appears and nothing is downloaded.
  */
 public final class OnDeviceAvailability {
