@@ -46,6 +46,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Fix Android SDK directory permissions.
+        run: |
+          sudo mkdir -p /usr/local/lib/android
+          sudo chown -R "$USER":"$USER" /usr/local/lib/android
+
       - name: Set up Android SDK.
         uses: android-actions/setup-android@v3
 
