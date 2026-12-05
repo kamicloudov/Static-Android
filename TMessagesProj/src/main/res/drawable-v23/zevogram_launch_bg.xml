@@ -2,5 +2,5 @@
 <!-- ZevoGram: pre-Android-12 starting window: white + the static launch logo (no overlay animation). -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@android:color/white" />
-    <item android:gravity="center" android:drawable="@drawable/staticgram_splash_logo" />
+    <item android:gravity="center" android:drawable="@drawable/zevogram_splash_logo" />
 </layer-list>

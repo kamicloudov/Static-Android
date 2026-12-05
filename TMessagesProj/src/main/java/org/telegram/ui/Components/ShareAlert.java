@@ -438,7 +438,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
 
         this.resourcesProvider = theme;
         this.includeStory = includeStory;
-        cgShareStyle = com.exteragram.messenger.ExteraConfig.isForwardSheetIOS(); // exteraStatic: Settings > Chats > Forward sheet style
+        cgShareStyle = com.exteragram.messenger.ExteraConfig.isForwardSheetIOS(); // exterazevo: Settings > Chats > Forward sheet style
 
         parentActivity = AndroidUtilities.findActivity(context);
 
@@ -697,7 +697,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                 int availableHeight = totalHeight - getPaddingTop();
 
                 int size = Math.max(searchAdapter.getItemCount(), listAdapter.getItemCount() - 1);
-                // exteraStatic: iOS (Cherrygram) style scales the grid cells with the column width
+                // exterazevo: iOS (Cherrygram) style scales the grid cells with the column width
                 final int rowHeight = cgShareStyle ? ShareDialogCell.getCherryCellHeight((MeasureSpec.getSize(widthMeasureSpec) - backgroundPaddingLeft * 2) / 4) : dp(103);
                 int contentSize = dp(103) + dp(48) + Math.max(2, (int) Math.ceil(size / 4.0f)) * rowHeight + backgroundPaddingTop;
                 if (topicsGridView.getVisibility() != View.GONE) {
@@ -1430,7 +1430,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         shadow[1].setLayoutParams(frameLayoutParams);
 
         if (isChannel || linkToCopy[0] != null) {
-            if (darkTheme || cgShareStyle) { // exteraStatic: iOS (Cherrygram) style - floating pill with the link and a Copy button
+            if (darkTheme || cgShareStyle) { // exterazevo: iOS (Cherrygram) style - floating pill with the link and a Copy button
                 pickerBottom = new FrameLayout(context);
 
                 pickerBottomLayout = new FrameLayout(context);
@@ -4175,7 +4175,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         }
     }
 
-    /** Cherrygram start: share sheet with folder tabs (exteraStatic: behind ExteraConfig.iOSInputField) */
+    /** Cherrygram start: share sheet with folder tabs (exterazevo: behind ExteraConfig.iOSInputField) */
     private boolean cgShareStyle;
     private FoldersView foldersView;
 

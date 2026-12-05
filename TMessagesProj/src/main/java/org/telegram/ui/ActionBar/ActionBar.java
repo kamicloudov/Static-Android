@@ -2946,7 +2946,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         int lowerColor = adaptive_lowerColorKey == -1 ? 0 : Theme.getColor(adaptive_lowerColorKey, resourcesProvider);
         int topColor = adaptive_topColorKey == -1 ? 0 : Theme.getColor(adaptive_topColorKey, resourcesProvider);
         if (adaptiveBackgroundHideTitle) {
-            // ZevoGram: pages with a hidden title (exteraStatic settings header) keep a transparent bar at the top
+            // ZevoGram: pages with a hidden title (exterazevo settings header) keep a transparent bar at the top
             topColor = 0;
         }
 

@@ -135,7 +135,7 @@ public class HtmlContext {
         BitmapFactory.Options options = new BitmapFactory.Options();
         Bitmap bitmapDecodeFile = BitmapFactory.decodeFile(str5, options);
         if (new File(str5).length() == 0 || (i2 = options.outWidth) >= 10000 || (i3 = options.outHeight) >= 10000) {
-            Log.e("exteraStatic", "width or height are more than 10000, path: ".concat(str5));
+            Log.e("exterazevo", "width or height are more than 10000, path: ".concat(str5));
             return new Pair<>(null, null);
         }
         Dimension dimensionApply = function.apply(new Dimension(i2, i3));

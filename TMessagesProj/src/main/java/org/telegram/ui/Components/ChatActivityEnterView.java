@@ -16675,7 +16675,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         editText.setFilters(newFilters);
     }
 
-    /** Cherrygram start: iOS-style input field and chat footer (ported for exteraStatic, ExteraConfig.iOSInputField) */
+    /** Cherrygram start: iOS-style input field and chat footer (ported for exterazevo, ExteraConfig.iOSInputField) */
     private FrameLayout attachBubble;
     private ChatInputViewsContainer chatInputViewsContainer;
     private float bubblesProgress = 1f;

@@ -144,7 +144,7 @@ public class SgAppUpdateView extends LinearLayout implements NotificationCenter.
         imageView = new RLottieImageView(context);
         imageView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         int iconSize = inSheet ? 112 : 136;
-        imageView.setImageResource(R.drawable.staticgram_logo); // ZevoGram brand v2 (09.11.2026): the app icon (tile + gem) instead of the plane animation
+        imageView.setImageResource(R.drawable.zevogram_logo); // ZevoGram brand v2 (09.11.2026): the app icon (tile + gem) instead of the plane animation
         content.addView(imageView, LayoutHelper.createLinear(iconSize, iconSize, Gravity.CENTER_HORIZONTAL, 0, inSheet ? 20 : 32, 0, 0));
 
         titleView = new TextView(context);

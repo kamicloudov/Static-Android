@@ -713,7 +713,7 @@ public class MessageDrawable extends Drawable {
             canvas.drawPath(path, selectedPaint);
         }
         // ZevoGram: the "Message outline" was only baked into the cached nine-patch, which is skipped
-        // when message tails are removed (exteraStatic → Chats) — draw it on the path route as well.
+        // when message tails are removed (exterazevo → Chats) — draw it on the path route as well.
         if (paintToUse == null && p.getStyle() == Paint.Style.FILL) {
             final int strokeColor = getBubbleStrokeColor();
             if (Color.alpha(strokeColor) > 0) {

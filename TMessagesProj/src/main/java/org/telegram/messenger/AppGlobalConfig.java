@@ -105,7 +105,7 @@ public class AppGlobalConfig {
     public final ConfigInt quickReplyMessagesLimit = ofInt("quick_reply_messages_limit", 20);
     public final ConfigInt ephemeralWelcomeMessagesMax = ofInt("ephemeral_welcome_messages_max", 5);
 
-    // ZevoGram: exteraStatic badges (dexaudit/badges-contract.md); document ids may come as strings
+    // ZevoGram: exterazevo badges (dexaudit/badges-contract.md); document ids may come as strings
     public final ConfigString sgBadgesApiUrl = ofString("sg_badges_api_url", null);
     public final ConfigString sgBadgesBot = ofString("sg_badges_bot", null);
     public final ConfigString sgBadgesShopUrl = ofString("sg_badges_shop_url", null);

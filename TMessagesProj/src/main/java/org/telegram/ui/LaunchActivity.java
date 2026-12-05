@@ -887,7 +887,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         //    refreshRateController = new RefreshRateController(this);
         //}
         checkFrameMetrics();
-        // ZevoGram: the launch animation is the system splash icon (drawable/staticgram_splash_plane),
+        // ZevoGram: the launch animation is the system splash icon (drawable/zevogram_splash_plane),
         // played by the starting window from the very first frame; keep it until the plane has landed.
         // ZevoGram 10.11: the launch animation is back (tile wobble + gem pop, ~1 s, owner).
         if (Build.VERSION.SDK_INT >= 31 && savedInstanceState == null) {

@@ -108,7 +108,7 @@ public class ShareDialogCell extends FrameLayout implements NotificationCenter.N
         return imageView;
     }
 
-    // exteraStatic: Cherrygram ("iOS") forward sheet look. Round avatars, stock online dot, and the
+    // exterazevo: Cherrygram ("iOS") forward sheet look. Round avatars, stock online dot, and the
     // cell scales with the grid column (Cherrygram on a 360dp-wide screen: 90dp column, 56dp avatar,
     // 12dp name, 103dp row) so the grid keeps the same proportions on wider screens.
     private boolean cherryStyle;

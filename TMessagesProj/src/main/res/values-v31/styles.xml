@@ -29,7 +29,7 @@
         <item name="android:textViewStyle">@style/MyTextViewStyle</item>
         <item name="android:forceDarkAllowed">false</item>
         <!-- ZevoGram: the launch animation (plane lands into the gem) is the system splash icon itself -->
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/staticgram_splash_plane</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/zevogram_splash_plane</item>
         <item name="android:windowSplashScreenAnimationDuration">@integer/splash_screen_duration</item>
         <item name="android:windowSplashScreenBackground">?android:windowBackground</item>
     </style>

@@ -18,7 +18,7 @@ import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLog;
 
 public abstract class FileManager {
-    // ZevoGram: exteraGram used a fixed Downloads/exteraStatic/DataExport_<class load time> here, which did not match
+    // ZevoGram: exteraGram used a fixed Downloads/exterazevo/DataExport_<class load time> here, which did not match
     // the folder the files were downloaded to; now it is the current export folder (ExportSettings.path)
     public static volatile String savePath;
 
@@ -38,7 +38,7 @@ public abstract class FileManager {
         try {
             list = assets.list("extera/export/" + str + "/");
         } catch (IOException e) {
-            Log.e("exteraStatic", "Failed to get asset file list", e);
+            Log.e("exterazevo", "Failed to get asset file list", e);
             list = null;
         }
         if (list == null) {
@@ -54,8 +54,8 @@ public abstract class FileManager {
                 file.createNewFile();
                 AndroidUtilities.copyFile(inputStreamOpen, new FileOutputStream(file));
             } catch (IOException e2) {
-                Log.e("exteraStatic", "Failed to copy asset file: " + str2, e2);
-                com.exteragram.messenger.export.ExportCompat.runtime("exteraStatic assets exception: ", e2);
+                Log.e("exterazevo", "Failed to copy asset file: " + str2, e2);
+                com.exteragram.messenger.export.ExportCompat.runtime("exterazevo assets exception: ", e2);
                 return;
             }
         }
@@ -113,7 +113,7 @@ public abstract class FileManager {
                 }
             }
         } catch (Exception e) {
-            Log.e("exteraStatic", "failed to read: " + e);
+            Log.e("exterazevo", "failed to read: " + e);
             return null;
         }
     }

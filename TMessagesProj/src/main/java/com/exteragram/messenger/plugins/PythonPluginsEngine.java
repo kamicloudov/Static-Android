@@ -104,7 +104,7 @@ public final class PythonPluginsEngine implements PluginsController.PluginsEngin
     private static final long MAX_SDK_VERSION_BYTES = 65536;
     private static final String SAFE_MODE_ENABLE_ERROR = "Plugins cannot be enabled while safe mode is active";
     private static boolean SDK_BETA;
-    private static File SDK_DIR; // exteraStatic: unused, the SDK ships as app sources
+    private static File SDK_DIR; // exterazevo: unused, the SDK ships as app sources
     private static volatile Set<String> SDK_MODULE_NAMES = Collections.emptySet();
     private static String SDK_VERSION;
     private static volatile boolean sdkInitialized;
@@ -308,7 +308,7 @@ public final class PythonPluginsEngine implements PluginsController.PluginsEngin
     }
 
     /**
-     * exteraStatic: the plugin SDK is our own open, pure-Python implementation of the public
+     * exterazevo: the plugin SDK is our own open, pure-Python implementation of the public
      * exteraGram plugin API (TMessagesProj/src/main/python_sdk). Chaquopy packs it with the app
      * sources, so there is no archive to extract, verify or update: importing the bootstrap module
      * is enough.
@@ -2580,7 +2580,7 @@ public final class PythonPluginsEngine implements PluginsController.PluginsEngin
             }
 
             public final void checkUpdates(boolean force) {
-                // exteraStatic: the open SDK is bundled with the app and updated with it; the vendor
+                // exterazevo: the open SDK is bundled with the app and updated with it; the vendor
                 // update channel (signed SDK archives) is not used.
                 if (true) {
                     return;

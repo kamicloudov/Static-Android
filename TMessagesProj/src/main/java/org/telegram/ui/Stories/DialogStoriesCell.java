@@ -1028,7 +1028,7 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
             text = getString(R.string.AppName);
             Drawable d = null;
             try {
-                d = ContextCompat.getDrawable(org.telegram.messenger.ApplicationLoader.applicationContext, R.drawable.staticgram_logo);
+                d = ContextCompat.getDrawable(org.telegram.messenger.ApplicationLoader.applicationContext, R.drawable.zevogram_logo);
                 if (d != null) d = d.mutate();
             } catch (Exception e) {
                 FileLog.e(e);

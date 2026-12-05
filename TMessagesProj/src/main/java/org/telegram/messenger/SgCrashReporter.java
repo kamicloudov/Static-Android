@@ -60,7 +60,7 @@ public class SgCrashReporter {
                     String dump = com.exteragram.messenger.debug.HeapMonitor.INSTANCE.dumpOnOom();
                     if (dump != null) {
                         try (FileOutputStream out = new FileOutputStream(reportFile(), true)) {
-                            out.write(("\nheap dump: " + dump + " (Settings > long press exteraStatic settings > Debug > Share last heap dump)\n").getBytes(StandardCharsets.UTF_8));
+                            out.write(("\nheap dump: " + dump + " (Settings > long press exterazevo settings > Debug > Share last heap dump)\n").getBytes(StandardCharsets.UTF_8));
                         }
                     }
                 }

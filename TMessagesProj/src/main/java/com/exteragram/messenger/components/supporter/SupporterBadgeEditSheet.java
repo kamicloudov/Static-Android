@@ -40,7 +40,7 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
  * exteraGram 13.1.1 SupporterBadgeEditSheet: edit the own changeable (custom / developer) badge in place:
  * tap the badge for the emoji picker, caption with a live bubble preview, Save / Reset to Default /
  * Transfer. Saving goes through BadgesController.updateBadge ("badge &lt;id&gt; [text]" to the badge bot).
- * ZevoGram: the caption is limited to 70 characters like the «exteraStatic badge» screen (server limit).
+ * ZevoGram: the caption is limited to 70 characters like the «exterazevo badge» screen (server limit).
  */
 public class SupporterBadgeEditSheet extends SupporterSheet {
 

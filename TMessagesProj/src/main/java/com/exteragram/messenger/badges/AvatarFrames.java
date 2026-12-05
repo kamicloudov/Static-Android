@@ -25,7 +25,7 @@ import java.util.Map;
 /**
  * ZevoGram avatar frames v2 (frames-demo/CONTRACT.md): inferno, pixel, solitaire, cosmos and
  * frost with per-user settings ({@link FrameParams}), drawn by {@link FrameRenderer} around a badge
- * holder's avatar for every exteraStatic user.
+ * holder's avatar for every exterazevo user.
  *
  * <p>Callers draw a frame only while no story ring is shown, so the story ring always wins.
  * The frame takes room outside the photo: the photo keeps its size and the frame is drawn outside

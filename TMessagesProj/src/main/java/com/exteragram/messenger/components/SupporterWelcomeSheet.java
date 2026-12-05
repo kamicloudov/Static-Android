@@ -30,7 +30,7 @@ import org.telegram.ui.ProfileActivity;
  * <ul>
  * <li>{@link #MODE_WELCOME}: shown once after the badge appears (SupporterWelcomeController): «Thank You for Your
  * Support!», the number rolls in, fireworks.</li>
- * <li>{@link #MODE_PERKS}: tapping the own badge (profile, chat, drawer) or «Your Perks» on the «exteraStatic badge»
+ * <li>{@link #MODE_PERKS}: tapping the own badge (profile, chat, drawer) or «Your Perks» on the «exterazevo badge»
  * screen: «Your Perks», «Badge #N — here's what you get:», «Transfer to Another Account».</li>
  * </ul>
  * ZevoGram: the perks come from {@link SupporterPerks}; «Early Builds Channel» is app config

@@ -83,7 +83,7 @@ public class SupporterPeerSheet extends SupporterSheet {
 
     /**
      * «How to Get», ZevoGram flow (no donation / proof of payment): 1) buy the badge in @ZevoGramApp → Shop →
-     * Badges, prices from app config sg_badges_price_* (BadgesConfig, as on the «exteraStatic badge» screen);
+     * Badges, prices from app config sg_badges_price_* (BadgesConfig, as on the «exterazevo badge» screen);
      * 2) custom badge: choose the emoji and caption by tapping the badge in your profile; standard: it appears
      * automatically.
      */

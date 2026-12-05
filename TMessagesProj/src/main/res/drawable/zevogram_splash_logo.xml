@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ZevoGram: pre-Android-12 launch logo is the app icon -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android" android:src="@mipmap/icon_2_launcher" android:gravity="center" />

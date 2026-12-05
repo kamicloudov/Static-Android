@@ -38,7 +38,7 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
             tilePaint.setColor(androidx.core.graphics.ColorUtils.blendARGB(Theme.getColor(Theme.key_windowBackgroundGray), accent, 0.22f));
         } else {
             logo = ContextCompat.getDrawable(context, R.mipmap.icon_foreground);
-            tilePaint.setColor(0xffe83030);
+            tilePaint.setColor(0xff0d2149);
         }
         RLottieImageView rLottieImageView = new RLottieImageView(context) {
             @Override

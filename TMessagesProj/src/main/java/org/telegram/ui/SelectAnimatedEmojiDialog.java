@@ -493,7 +493,7 @@ public class SelectAnimatedEmojiDialog extends FrameLayout implements Notificati
         this(baseFragment, context, includeEmpty, emojiX, type, shouldDrawBackground, resourcesProvider, topPaddingDp, accentColor, false);
     }
 
-    /** exteraGram: badgePicker = pick an exteraStatic badge (no hint, no collectible gifts, the "empty" cell is the default badge). */
+    /** exteraGram: badgePicker = pick an exterazevo badge (no hint, no collectible gifts, the "empty" cell is the default badge). */
     public SelectAnimatedEmojiDialog(BaseFragment baseFragment, Context context, boolean includeEmpty, Integer emojiX, int type, boolean shouldDrawBackground, Theme.ResourcesProvider resourcesProvider, int topPaddingDp, int accentColor, boolean badgePicker) {
         super(context);
         this.badgePicker = badgePicker;

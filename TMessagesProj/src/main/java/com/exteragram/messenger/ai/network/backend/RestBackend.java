@@ -87,7 +87,7 @@ public class RestBackend implements Backend {
             connection.setRequestProperty("Accept", request.stream() ? "text/event-stream" : "application/json");
             connection.setRequestProperty("Authorization", "Bearer " + request.service().getKey());
             connection.setRequestProperty("User-Agent", TranslatorUtils.formatUserAgent());
-            // OpenRouter app attribution headers (exteraGram sends exteragram.app / exteraStatic)
+            // OpenRouter app attribution headers (exteraGram sends exteragram.app / exterazevo)
             connection.setRequestProperty("HTTP-Referer", "https://zevo.me");
             connection.setRequestProperty("X-Title", "ZevoGram");
             connection.setFixedLengthStreamingMode(body.length);

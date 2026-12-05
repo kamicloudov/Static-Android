@@ -53,7 +53,7 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 /**
- * ZevoGram: «exteraStatic бейдж» screen. Shows a preview of the current account's badge.
+ * ZevoGram: «exterazevo бейдж» screen. Shows a preview of the current account's badge.
  * A custom badge (canChangeBadge) can be edited here: emoji from exteraGram's badge picker
  * (SelectAnimatedEmojiDialog badgePicker mode) and a caption, saved through the inline-query
  * protocol to the badge bot. Otherwise Buy / Upgrade open the shop link from app config.

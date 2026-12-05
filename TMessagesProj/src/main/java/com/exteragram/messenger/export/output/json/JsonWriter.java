@@ -186,7 +186,7 @@ public class JsonWriter extends AbstractWriter {
         int i = this._messagesCount;
         int i2 = i > 0 ? (i - 1) / 100 : 0;
         int i3 = i / 100;
-        Log.d("exteraStatic", "switching to next chat file! old index: " + i2 + ", new index: " + i3);
+        Log.d("exterazevo", "switching to next chat file! old index: " + i2 + ", new index: " + i3);
         switchToNextChatFile(i3);
         this._chat.writeBlock(pushNesting(Boolean.FALSE, this._chat));
         for (int i4 = 0; i4 < apiWrap$MessagesSlice.list.size(); i4++) {

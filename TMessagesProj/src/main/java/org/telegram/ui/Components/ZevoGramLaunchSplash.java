@@ -18,10 +18,10 @@ import org.telegram.messenger.FileLog;
 import org.telegram.messenger.R;
 
 /**
- * ZevoGram: launch animation. The starting window (staticgram_launch_bg, and the empty splash
+ * ZevoGram: launch animation. The starting window (zevogram_launch_bg, and the empty splash
  * icon on Android 12+) is a plain white/black screen; this overlay continues it on top of the
  * already created UI: a paper plane flies in and lands, the red gem springs up under it and the
- * plane becomes the cut-out (raw/staticgram_splash_{light,dark}, 1.5 s, baked from
+ * plane becomes the cut-out (raw/zevogram_splash_{light,dark}, 1.5 s, baked from
  * logo-anim/v4/f.js). Then the overlay fades out while the logo zooms through. The UI below is
  * created and laid out, but the overlay swallows every touch until it is removed (before, taps
  * went through it: you could open a chat or press buttons during the animation). Playback starts
@@ -73,7 +73,7 @@ public class ZevoGramLaunchSplash extends FrameLayout {
         setClickable(true);
         logo = new RLottieImageView(context);
         logo.setAutoRepeat(false);
-        logo.setAnimation(night ? R.raw.staticgram_splash_dark : R.raw.staticgram_splash_light, RENDER_DP, RENDER_DP);
+        logo.setAnimation(night ? R.raw.zevogram_splash_dark : R.raw.zevogram_splash_light, RENDER_DP, RENDER_DP);
         addView(logo, new FrameLayout.LayoutParams(dp(BOX_DP), dp(BOX_DP)));
     }
 

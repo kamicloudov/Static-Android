@@ -66,7 +66,7 @@ public class SGDomainCardDrawable extends Drawable {
         caption.setTextAlign(Paint.Align.CENTER);
         caption.setTypeface(AndroidUtilities.getTypeface(AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM));
         try {
-            logo = ContextCompat.getDrawable(ApplicationLoader.applicationContext, R.drawable.staticgram_logo_mono);
+            logo = ContextCompat.getDrawable(ApplicationLoader.applicationContext, R.drawable.zevogram_logo_mono);
             if (logo != null) {
                 logo = logo.mutate();
                 logo.setColorFilter(new PorterDuffColorFilter(0xFFFFFFFF, PorterDuff.Mode.SRC_IN));

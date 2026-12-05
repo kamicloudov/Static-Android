@@ -162,7 +162,7 @@ public class ExportController extends BaseController {
     }
 
     private static String NormalizePath(ExportSettings exportSettings) {
-        // ZevoGram: Downloads/ZevoGram/<ChatExport|DataExport>_<date>/ (exteraGram: Downloads/exteraStatic),
+        // ZevoGram: Downloads/ZevoGram/<ChatExport|DataExport>_<date>/ (exteraGram: Downloads/exterazevo),
         // falls back to the app's external files dir when shared Downloads is not writable
         String stamp = new SimpleDateFormat("yyyy-MM-dd_HH_mm", java.util.Locale.US).format(Calendar.getInstance().getTime());
         String name = (exportSettings.onlySinglePeer() ? "ChatExport_" : "DataExport_") + stamp;
@@ -279,7 +279,7 @@ public class ExportController extends BaseController {
                         ExportController.this.setFinishedState();
                     }
                 });
-                Log.i("exteraStatic", "finished Export!");
+                Log.i("exterazevo", "finished Export!");
             }
             return;
         }

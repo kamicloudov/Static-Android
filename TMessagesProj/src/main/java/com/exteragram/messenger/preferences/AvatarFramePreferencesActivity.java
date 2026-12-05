@@ -39,7 +39,7 @@ import org.telegram.ui.Components.UniversalAdapter;
 import java.util.ArrayList;
 
 /**
- * ZevoGram: «Avatar frame» screen (exteraStatic badge → «Avatar frame»). Live preview on the user's own
+ * ZevoGram: «Avatar frame» screen (exterazevo badge → «Avatar frame»). Live preview on the user's own
  * avatar, the style row, the «Settings» of the selected style and Save. A frame is stored on the badge row on the server, so without
  * a badge (BadgesController.canUseFrames) this is the locked placeholder: styles locked, the
  * explanation and the Buy Badge button (only when a shop URL is configured).

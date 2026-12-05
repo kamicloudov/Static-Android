@@ -242,7 +242,7 @@ public class ExportRequestsController {
         ArrayList<StartProcess.Step> arrayList = this._startProcess.steps;
         if (arrayList.isEmpty()) {
             finishStartProcess();
-            Log.d("exteraStatic", "caught empty steps in sendNextStartRequest, finishing start process...");
+            Log.d("exterazevo", "caught empty steps in sendNextStartRequest, finishing start process...");
             return;
         }
         StartProcess.Step step = arrayList.get(0);
@@ -907,7 +907,7 @@ public class ExportRequestsController {
                 }
             });
         } else if (apiWrap$FileOrigin.messageId() == 0) {
-            Log.e("exteraStatic", "FILE_REFERENCE error for non-message file.");
+            Log.e("exterazevo", "FILE_REFERENCE error for non-message file.");
             return;
         }
         if ((apiWrap$FileOrigin.peer() instanceof TLRPC.TL_inputPeerChannel) || (apiWrap$FileOrigin.peer() instanceof TLRPC.TL_inputPeerChannelFromMessage)) {
@@ -971,7 +971,7 @@ public class ExportRequestsController {
     public /* synthetic */ void lambda$filePartRefreshReference$16(long j, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error != null) {
             this._fileProcess.requestId = 0L;
-            Log.w("exteraStatic", "Export Error: File unavailable.");
+            Log.w("exterazevo", "Export Error: File unavailable.");
             this._fileProcess.done.run("");
         } else if (tLObject instanceof TLRPC.messages_Messages) {
             this._fileProcess.requestId = 0L;
@@ -1745,7 +1745,7 @@ public class ExportRequestsController {
     public /* synthetic */ void lambda$requestChatMessages$29(TLRPC.InputPeer inputPeer, int i, int i2, int i3, int i4, TLObject tLObject, TLRPC.TL_error tL_error) {
         if (tL_error != null) {
             if (tL_error.text.equals("CHANNEL_PRIVATE")) {
-                Log.d("exteraStatic", "caught channel private");
+                Log.d("exterazevo", "caught channel private");
                 if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
                     ApiWrap$ChatProcess apiWrap$ChatProcess = this._chatProcess;
                     ApiWrap$DialogInfo apiWrap$DialogInfo = apiWrap$ChatProcess.info;
@@ -2459,9 +2459,9 @@ public class ExportRequestsController {
     public static /* synthetic */ void m1329$r8$lambda$K5E2oN2LAwJDAki5Obw5XGaixo(Runnable runnable, TLObject tLObject, TLRPC.TL_error tL_error) {
         runnable.run();
         if (tLObject instanceof TLRPC.TL_boolTrue) {
-            Log.w("exteraStatic", "finished successfully!!!");
+            Log.w("exterazevo", "finished successfully!!!");
             return;
         }
-        Log.e("exteraStatic", "failed: " + tL_error);
+        Log.e("exterazevo", "failed: " + tL_error);
     }
 }

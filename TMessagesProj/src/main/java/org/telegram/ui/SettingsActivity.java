@@ -823,8 +823,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(UItem.asShadow(null));
         }
 
-        // exteraGram: entry to the exteraStatic preferences
-        items.add(SettingCell.Factory.of(-1, 0xFFE83030, 0xFFE83030, R.drawable.ic_foreground, getString(R.string.Preferences))); // ZevoGram: "exteraStatic settings" / «Настройки exteraStatic»
+        // exteraGram: entry to the exterazevo preferences
+        items.add(SettingCell.Factory.of(-1, 0xFF0D2149, 0xFF0D2149, R.drawable.ic_foreground, getString(R.string.Preferences))); // ZevoGram: "exterazevo settings" / «Настройки exterazevo»
         items.add(UItem.asShadow(null));
 
         items.add(SettingCell.Factory.of(1, IconBackgroundColors.BLUE.top, IconBackgroundColors.BLUE.bottom, R.drawable.settings_account, getString(R.string.SettingsAccount), getString(R.string.SettingsAccountInfo)));

@@ -179,7 +179,7 @@ public final class ExteraConfig {
     private static final BooleanPref hideSendAsPeer = new BooleanPref(false, "hideSendAsPeer");
     /** Cherrygram port: iOS-style message input field and chat footer (side glass bubbles). Off by default. */
     private static final BooleanPref iOSInputField = new BooleanPref(false, "iOSInputField");
-    private static final IntegerPref forwardSheetStyle = new IntegerPref(0, "forwardSheetStyle"); // exteraStatic: 0 = standard, 1 = iOS (Cherrygram)
+    private static final IntegerPref forwardSheetStyle = new IntegerPref(0, "forwardSheetStyle"); // exterazevo: 0 = standard, 1 = iOS (Cherrygram)
     /** Cherrygram port: iOS-style chat header (centered title pill, avatar circle on the right). Off by default. */
     private static final BooleanPref iOSChatHeader = new BooleanPref(false, "iOSChatHeader");
     private static final BooleanPref removeMessageTail = new BooleanPref(true, "removeMessageTail");

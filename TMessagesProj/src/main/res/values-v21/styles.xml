@@ -17,7 +17,7 @@
         <item name="android:actionBarStyle">@style/ActionBar.Transparent.TMessages.Start</item>
         <item name="android:colorBackground">@android:color/white</item>
         <!-- ZevoGram: pre-Android-12 launch background (white + centered logo layer-list) -->
-        <item name="android:windowBackground">@drawable/staticgram_launch_bg</item>
+        <item name="android:windowBackground">@drawable/zevogram_launch_bg</item>
         <item name="android:windowContentOverlay">@null</item>
         <item name="android:colorPrimaryDark">#426482</item>
         <item name="android:colorPrimary">#527da3</item>

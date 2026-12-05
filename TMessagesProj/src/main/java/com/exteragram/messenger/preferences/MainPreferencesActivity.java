@@ -93,7 +93,7 @@ public final class MainPreferencesActivity extends BasePreferencesActivity {
         FORUM,
         CROWDIN,
         WEBSITE,
-        BADGE; // ZevoGram: «exteraStatic бейдж» (appended so the other ids keep their values)
+        BADGE; // ZevoGram: «exterazevo бейдж» (appended so the other ids keep their values)
 
         public static java.util.List<PreferenceItem> getEntries() {
             return java.util.Arrays.asList(values());
@@ -136,7 +136,7 @@ public final class MainPreferencesActivity extends BasePreferencesActivity {
         // ZevoGram: the Plugins entry is always shown (exteraGram hides it on ABIs without the plugin SDK)
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.PLUGINS_CATEGORY, (CharSequence) LocaleController.getString(R.string.Plugins), R.drawable.msg_plugins, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "plugins", false, false, (Boolean) null, 1912, (Object) null));
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.OTHER_CATEGORY, (CharSequence) LocaleController.getString(R.string.LocalOther), R.drawable.msg_fave, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "other", false, false, (Boolean) null, 1912, (Object) null));
-        // ZevoGram: exteraStatic badge (preview, custom emoji/text, buy/upgrade)
+        // ZevoGram: exterazevo badge (preview, custom emoji/text, buy/upgrade)
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.BADGE, (CharSequence) LocaleController.getString(R.string.ExteraBadge), R.drawable.ic_sg_badge, (CharSequence) null, (CharSequence) null, (Boolean) null, false, "badge", false, false, (Boolean) null, 1912, (Object) null));
         items.add(UItem.asShadow());
         items.add(UItem.asHeader(LocaleController.getString(R.string.Links)));

@@ -214,7 +214,7 @@ public abstract class LocaleUtils {
         try {
             return ApplicationLoader.applicationContext.getString(R.string.exteraAppName);
         } catch (Exception unused) {
-            return "exteraStatic";
+            return "exterazevo";
         }
     }
 

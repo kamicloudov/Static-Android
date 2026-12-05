@@ -57,7 +57,7 @@ public final class ChatsPreferencesActivity extends BasePreferencesActivity {
     private static final List<String> languageCodes = java.util.Arrays.asList(new String[]{"none", "en", "es", "zh", "hi", "fa", "fr", "ru", "pt", "de", "ja", "ko", "it", "uk", "gu", "pl", "nl", "tr", "vi", "cs", "uz", "eo", "kk", "tg", "ca"});
     private final SwitchGroup aiFeatures;
     private CharSequence[] bottomButtonOptions;
-    private CharSequence[] forwardSheetStyleOptions; // exteraStatic
+    private CharSequence[] forwardSheetStyleOptions; // exterazevo
     private final SwitchGroup cameraSettings;
     private CharSequence[] cameraTypeOptions;
     private CharSequence[] doubleTapActions;
@@ -813,7 +813,7 @@ public final class ChatsPreferencesActivity extends BasePreferencesActivity {
         items.add(BasePreferencesActivity.uCheck$TMessagesProj$default((BasePreferencesActivity) this, (Enum) ChatsItem.ADD_COMMA_AFTER_MENTION, (CharSequence) LocaleController.getString(R.string.AddCommaAfterMention), ExteraConfig.getAddCommaAfterMention(), (CharSequence) null, 0, false, "addCommaAfterMention", false, 0, 440, (Object) null));
         items.add(BasePreferencesActivity.uCheck$TMessagesProj$default((BasePreferencesActivity) this, (Enum) ChatsItem.IOS_CHAT_HEADER, (CharSequence) LocaleController.getString(R.string.IOSChatHeader), ExteraConfig.getIOSChatHeader(), (CharSequence) LocaleController.getString(R.string.IOSChatHeaderHint), 0, false, "iosChatHeader", false, 0, 432, (Object) null));
         items.add(BasePreferencesActivity.uCheck$TMessagesProj$default((BasePreferencesActivity) this, (Enum) ChatsItem.IOS_INPUT_FIELD, (CharSequence) LocaleController.getString(R.string.IOSInputField), ExteraConfig.getIOSInputField(), (CharSequence) LocaleController.getString(R.string.IOSInputFieldHint), 0, false, "iosInputField", false, 0, 432, (Object) null));
-        // exteraStatic: forward/share sheet look (Standard / iOS = Cherrygram)
+        // exterazevo: forward/share sheet look (Standard / iOS = Cherrygram)
         CharSequence[] fwdSheetOptions = this.forwardSheetStyleOptions;
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) ChatsItem.FORWARD_SHEET_STYLE, (CharSequence) LocaleController.getString(R.string.ForwardSheetStyle), 0, fwdSheetOptions == null ? null : fwdSheetOptions[Math.max(0, Math.min(fwdSheetOptions.length - 1, ExteraConfig.getForwardSheetStyle()))], (CharSequence) null, (Boolean) null, false, "forwardSheetStyle", false, false, (Boolean) null, 1908, (Object) null));
         items.add(BasePreferencesActivity.uCheck$TMessagesProj$default((BasePreferencesActivity) this, (Enum) ChatsItem.HIDE_SEND_AS_PEER, (CharSequence) LocaleController.getString(R.string.HideSendAsPeer), ExteraConfig.getHideSendAsPeer(), (CharSequence) null, 0, false, "hideSendAsPeer", false, 0, 440, (Object) null));

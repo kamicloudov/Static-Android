@@ -190,7 +190,7 @@ However, if the options are switched off, data collection stops and any sent dat
     <string name="PageBlockedGoBack">Go back</string>
     <string name="PageBlockedProceed">Proceed</string>
     <string name="PauseOnMinimize">Auto-Pause</string>
-    <string name="PauseOnMinimizeInfo">Pauses media playback when the device is locked or exteraStatic is minimized.</string>
+    <string name="PauseOnMinimizeInfo">Pauses media playback when the device is locked or exterazevo is minimized.</string>
     <string name="PauseOnMinimizeRound">Round</string>
     <string name="PauseOnMinimizeVideo">Video</string>
     <string name="PauseOnMinimizeVoice">Voice</string>
@@ -209,7 +209,7 @@ However, if the options are switched off, data collection stops and any sent dat
     <string name="PredictiveBackIntensity">Predictive Back Intensity</string>
     <string name="PredictiveBackMax">Max</string>
     <string name="PreferOriginalQuality">Prefer Original Quality</string>
-    <string name="Preferences">exteraStatic Preferences</string>
+    <string name="Preferences">exterazevo Preferences</string>
     <string name="Profile">Profile</string>
     <string name="QuickTransitions">Quick Swipe Transition</string>
     <string name="RecognitionInfo">Uses Vosk API. Works offline. The quality of the transcribed text can be low.</string>
@@ -222,8 +222,8 @@ However, if the options are switched off, data collection stops and any sent dat
     <string name="ReplaceEditedWithIcon">Replace \"%1$s\" with an Icon</string>
     <string name="ReplyBackground">Background</string>
     <string name="ReplyUsesEmojiPacks">This reply uses emoji from the %s pack for its background.</string>
-    <string name="ResetPreferences">**exteraStatic** preferences have been reset.</string>
-    <string name="ResetPreferencesInfo">Are you sure you want to reset **all** exteraStatic preferences to their defaults?</string>
+    <string name="ResetPreferences">**exterazevo** preferences have been reset.</string>
+    <string name="ResetPreferencesInfo">Are you sure you want to reset **all** exterazevo preferences to their defaults?</string>
     <string name="ResetSettings">Reset Settings</string>
     <string name="Resolution">Resolution</string>
     <string name="RestartRequired">Restart the app for changes to take effect.</string>
@@ -301,7 +301,7 @@ However, if the options are switched off, data collection stops and any sent dat
     <string name="VideoMessagesCameraRear">Rear</string>
     <string name="WeatherLocation">Location Detection</string>
     <string name="WeatherLocationPermissionGrant">Grant Permission</string>
-    <string name="WeatherLocationPermissionNo">exteraStatic needs access to your location to display the current weather.</string>
+    <string name="WeatherLocationPermissionNo">exterazevo needs access to your location to display the current weather.</string>
     <string name="WeatherLocationServicesEnable">Enable Location</string>
     <string name="WeatherPill">Weather</string>
     <string name="WeatherPillTopInfo">Weather widget settings for Pill Stack.</string>
@@ -311,7 +311,7 @@ However, if the options are switched off, data collection stops and any sent dat
     <string name="WidePostsInFeed">Wide Posts in Feed</string>
     <string name="ZoomSlider">Zoom Slider</string>
     <string name="ZoomSliderInfo">Show the zoom control under the video message camera.</string>
-    <string name="exteraAppName">exteraStatic</string>
+    <string name="exteraAppName">exterazevo</string>
     <string name="WriteFileName">Enter the file name…</string>
     <string name="ApplySettings">Apply Settings</string>
     <string name="ImportTitle">Are you sure you want to apply these settings?</string>
@@ -617,20 +617,20 @@ Please come back on %2$s and repeat the request using the same device."</string>
     <string name="ImportSettingsWrongFile">This file is not a settings backup (.staticgram or .extera).</string>
     <string name="IOSChatHeader">iOS-style chat header</string>
     <string name="IOSChatHeaderHint">Chat name and status centered in a glass pill, round back button on the left, avatar as a separate circle on the right (tap it for the chat menu). Applies to newly opened chats.</string>
-    <!-- ZevoGram: exteraStatic badges -->
+    <!-- ZevoGram: exterazevo badges -->
     <string name="Developer">**%1$s** is a **ZevoGram** developer.</string>
     <string name="Supporter">**%1$s** supported **ZevoGram** and received a badge.</string>
     <string name="OfficialChannel">**%1$s** is the official resource of **ZevoGram**.</string>
     <string name="SetAsBadge">Set as Badge</string>
     <string name="SetAsBadgeStatusInfo">Badge status set.</string>
-    <string name="ExteraBadge">exteraStatic Badge</string>
+    <string name="ExteraBadge">exterazevo Badge</string>
     <string name="ExteraBadgePreview">Preview</string>
     <string name="ExteraBadgeEmoji">Badge Emoji</string>
     <string name="ExteraBadgeText">Badge Text</string>
     <string name="ExteraBadgeTextHint">Shown when someone taps your badge</string>
     <string name="ExteraBadgeCustomInfo">Your badge is custom: choose any emoji and caption. Changes are visible to everyone after the server confirms them.</string>
-    <string name="ExteraBadgeStandardInfo">You have the standard exteraStatic badge. Upgrade it to a custom one to choose any emoji and caption.</string>
-    <string name="ExteraBadgeNoneInfo">Support exteraStatic and get a badge next to your name, visible to everyone.</string>
+    <string name="ExteraBadgeStandardInfo">You have the standard exterazevo badge. Upgrade it to a custom one to choose any emoji and caption.</string>
+    <string name="ExteraBadgeNoneInfo">Support exterazevo and get a badge next to your name, visible to everyone.</string>
     <string name="ExteraBadgeTrusted">**%1$s** is a trusted user.</string>
     <string name="ExteraBadgeDetails">Learn More</string>
     <string name="ExteraBadgeSheetTitle">Support ZevoGram</string>
@@ -640,7 +640,7 @@ Please come back on %2$s and repeat the request using the same device."</string>
     <string name="ExteraBadgeStep2Title">Pay in @ZevoGramApp</string>
     <string name="ExteraBadgeStep2Info">SBP, Stars or TON — no need to send a confirmation.</string>
     <string name="ExteraBadgeStep3Title">Get the badge</string>
-    <string name="ExteraBadgeStep3Info">The badge is issued automatically and is visible to everyone. A custom one can be changed in the **“exteraStatic badge”** settings.</string>
+    <string name="ExteraBadgeStep3Info">The badge is issued automatically and is visible to everyone. A custom one can be changed in the **“exterazevo badge”** settings.</string>
     <string name="ExteraBadgeSettings">Set Up Badge</string>
     <string name="ExteraBadgeBuy">Buy Badge</string>
     <string name="ExteraBadgeUpgrade">Upgrade to Custom Badge</string>
@@ -653,10 +653,10 @@ Please come back on %2$s and repeat the request using the same device."</string>
     <string name="AvatarFrameSave">Save Frame</string>
     <string name="AvatarFrameSaved">Avatar frame updated</string>
     <string name="AvatarFrameNotIncluded">This frame is not included in your plan.</string>
-    <string name="AvatarFrameInfo">Everyone using exteraStatic sees the frame around your avatar. While you have an active story, the story ring is shown instead.</string>
+    <string name="AvatarFrameInfo">Everyone using exterazevo sees the frame around your avatar. While you have an active story, the story ring is shown instead.</string>
     <string name="AvatarFrameStyle">Style</string>
-    <string name="AvatarFrameNeedBadge">Avatar frames come with an exteraStatic badge.</string>
-    <string name="AvatarFrameNeedBadgeInfo">The frame is included in the badge: get a badge and get an avatar frame with its own settings, seen by everyone using exteraStatic.</string>
+    <string name="AvatarFrameNeedBadge">Avatar frames come with an exterazevo badge.</string>
+    <string name="AvatarFrameNeedBadgeInfo">The frame is included in the badge: get a badge and get an avatar frame with its own settings, seen by everyone using exterazevo.</string>
     <string name="AvatarFrameInferno">Inferno</string>
     <string name="AvatarFramePixel">Pixel Arcade</string>
     <string name="AvatarFrameSolitaire">Solitaire</string>
@@ -720,11 +720,11 @@ Please come back on %2$s and repeat the request using the same device."</string>
     <string name="SgBannerChoose">Choose banner from gallery</string>
     <string name="SgBannerUploading">Uploading banner…</string>
     <string name="SgBannerRemove">Remove banner</string>
-    <string name="SgBannerInfo">A picture or a silent video up to 15 seconds behind your profile header. Available with an exteraStatic badge.</string>
+    <string name="SgBannerInfo">A picture or a silent video up to 15 seconds behind your profile header. Available with an exterazevo badge.</string>
     <string name="SgBannerSaved">Banner updated</string>
     <string name="SgBannerRemoved">Banner removed</string>
     <string name="SgBannerTooLarge">Use a picture or an MP4 video up to 15 seconds and 10 MB</string>
-    <string name="SgBannerNeedBadge">A banner comes with an exteraStatic badge</string>
+    <string name="SgBannerNeedBadge">A banner comes with an exterazevo badge</string>
     <string name="SgBannerFailed">Banner not changed: %1$s</string>
     <!-- exteraGram 13.1.1 -->
     <string name="FeedAllChannelsExcludedInfo">Hidden channels still appear in their categories.</string>

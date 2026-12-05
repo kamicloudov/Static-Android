@@ -1520,7 +1520,7 @@ public final class PluginsController implements PluginsHooks {
         private static volatile Boolean engineSupported;
 
         /**
-         * exteraStatic: the plugin SDK is pure Python and bundled with the app, so the engine
+         * exterazevo: the plugin SDK is pure Python and bundled with the app, so the engine
          * runs on every ABI Chaquopy supports (arm64-v8a, armeabi-v7a, x86, x86_64).
          */
         public final boolean isPluginEngineSupported() {

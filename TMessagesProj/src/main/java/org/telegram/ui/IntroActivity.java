@@ -694,7 +694,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
             Bitmap bm = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
             Canvas c = new Canvas(bm);
             c.drawColor(Theme.getColor(Theme.key_windowBackgroundWhite));
-            Drawable logo = ApplicationLoader.applicationContext.getResources().getDrawable(R.drawable.staticgram_logo).mutate();
+            Drawable logo = ApplicationLoader.applicationContext.getResources().getDrawable(R.drawable.zevogram_logo).mutate();
             float scale = Math.min(size / (float) logo.getIntrinsicWidth(), size / (float) logo.getIntrinsicHeight());
             int w = (int) (logo.getIntrinsicWidth() * scale), h = (int) (logo.getIntrinsicHeight() * scale);
             logo.setBounds((size - w) / 2, (size - h) / 2, (size + w) / 2, (size + h) / 2);

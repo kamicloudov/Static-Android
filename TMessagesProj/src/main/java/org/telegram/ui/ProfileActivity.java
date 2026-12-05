@@ -15510,7 +15510,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             });
         }
 
-        // exteraGram: settings search includes the exteraStatic preferences once their index is built
+        // exteraGram: settings search includes the exterazevo preferences once their index is built
         private boolean exteraItemsIncluded;
 
         public void prepareExteraItems() {

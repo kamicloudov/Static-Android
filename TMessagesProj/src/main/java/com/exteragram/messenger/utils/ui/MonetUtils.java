@@ -1,7 +1,7 @@
 /*
  * This is the source code of exteraGram for Android.
  *
- * Monet (Material You dynamic color) helper, ported for exteraStatic from
+ * Monet (Material You dynamic color) helper, ported for exterazevo from
  * exteraGram (com.exteragram.messenger.utils.ui.MonetUtils) with the receiver
  * idea from Cherrygram (uz.unnarsx.cherrygram.helpers.ui.MonetHelper,
  * Copyright github.com/arsLan4k1390, licensed under GNU GPL v. 2 or later).

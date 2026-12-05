@@ -201,7 +201,7 @@
     <string name="PredictiveBackIntensity">Амплитуда предиктивного жеста</string>
     <string name="PredictiveBackMax">Макс</string>
     <string name="PreferOriginalQuality">Предпочитать исходное качество</string>
-    <string name="Preferences">Настройки exteraStatic</string>
+    <string name="Preferences">Настройки exterazevo</string>
     <string name="Profile">Профиль</string>
     <string name="QuickTransitions">Быстрый переход свайпом</string>
     <string name="RecognitionInfo">Используется Vosk API. Работает офлайн. Качество расшифрованного текста может быть низким.</string>
@@ -214,8 +214,8 @@
     <string name="ReplaceEditedWithIcon">Заменять \"%1$s\" иконкой</string>
     <string name="ReplyBackground">Фон</string>
     <string name="ReplyUsesEmojiPacks">В качестве фона ответа используются эмодзи из набора %s.</string>
-    <string name="ResetPreferences">Настройки **exteraStatic** были сброшены.</string>
-    <string name="ResetPreferencesInfo">Вы уверены, что хотите сбросить **все** настройки exteraStatic до стандартных?</string>
+    <string name="ResetPreferences">Настройки **exterazevo** были сброшены.</string>
+    <string name="ResetPreferencesInfo">Вы уверены, что хотите сбросить **все** настройки exterazevo до стандартных?</string>
     <string name="ResetSettings">Сбросить настройки</string>
     <string name="Resolution">Разрешение</string>
     <string name="RestartRequired">Перезапустите приложение, чтобы изменения вступили в силу.</string>
@@ -290,7 +290,7 @@
     <string name="VideoMessagesCameraRear">Основная</string>
     <string name="WeatherLocation">Определение местоположения</string>
     <string name="WeatherLocationPermissionGrant">Предоставить доступ</string>
-    <string name="WeatherLocationPermissionNo">Для отображения погоды exteraStatic требуется доступ к вашей геопозиции.</string>
+    <string name="WeatherLocationPermissionNo">Для отображения погоды exterazevo требуется доступ к вашей геопозиции.</string>
     <string name="WeatherLocationServicesEnable">Включить геолокацию</string>
     <string name="WeatherPill">Погода</string>
     <string name="WeatherPillTopInfo">Настройки виджета погоды для Pill Stack.</string>
@@ -300,7 +300,7 @@
     <string name="WidePostsInFeed">Широкие посты в ленте</string>
     <string name="ZoomSlider">Слайдер зума</string>
     <string name="ZoomSliderInfo">Показывать регулятор приближения под камерой видеосообщений.</string>
-    <string name="exteraAppName">exteraStatic</string>
+    <string name="exteraAppName">exterazevo</string>
     <string name="WriteFileName">Введите имя файла…</string>
     <string name="ApplySettings">Применить настройки</string>
     <string name="ImportTitle">Вы уверены, что хотите применить эти настройки?</string>
@@ -599,20 +599,20 @@
     <string name="ImportSettingsWrongFile">Этот файл не является резервной копией настроек (.staticgram или .extera).</string>
     <string name="IOSChatHeader">Шапка чата в стиле iOS</string>
     <string name="IOSChatHeaderHint">Имя и статус чата по центру в стеклянной плашке, круглая кнопка «Назад» слева, аватар отдельным кружком справа (нажатие открывает меню чата). Применяется к заново открытым чатам.</string>
-    <!-- ZevoGram: бейджи exteraStatic -->
+    <!-- ZevoGram: бейджи exterazevo -->
     <string name="Developer">**%1$s** — разработчик **ZevoGram**.</string>
     <string name="Supporter">**%1$s** поддержал(а) **ZevoGram** и получил(а) бейдж.</string>
     <string name="OfficialChannel">**%1$s** — официальный ресурс **ZevoGram**.</string>
     <string name="SetAsBadge">Сделать бейджем</string>
     <string name="SetAsBadgeStatusInfo">Бейдж установлен.</string>
-    <string name="ExteraBadge">exteraStatic бейдж</string>
+    <string name="ExteraBadge">exterazevo бейдж</string>
     <string name="ExteraBadgePreview">Предпросмотр</string>
     <string name="ExteraBadgeEmoji">Эмодзи бейджа</string>
     <string name="ExteraBadgeText">Текст бейджа</string>
     <string name="ExteraBadgeTextHint">Показывается при нажатии на ваш бейдж</string>
     <string name="ExteraBadgeCustomInfo">У вас кастомный бейдж: выберите любой эмодзи и подпись. Изменения увидят все после подтверждения сервером.</string>
-    <string name="ExteraBadgeStandardInfo">У вас стандартный бейдж exteraStatic. Улучшите его до кастомного, чтобы выбрать любой эмодзи и подпись.</string>
-    <string name="ExteraBadgeNoneInfo">Поддержите exteraStatic и получите бейдж рядом с именем — его видят все.</string>
+    <string name="ExteraBadgeStandardInfo">У вас стандартный бейдж exterazevo. Улучшите его до кастомного, чтобы выбрать любой эмодзи и подпись.</string>
+    <string name="ExteraBadgeNoneInfo">Поддержите exterazevo и получите бейдж рядом с именем — его видят все.</string>
     <string name="ExteraBadgeTrusted">**%1$s** — доверенный пользователь.</string>
     <string name="ExteraBadgeDetails">Подробнее</string>
     <string name="ExteraBadgeSheetTitle">Поддержать ZevoGram</string>
@@ -622,7 +622,7 @@
     <string name="ExteraBadgeStep2Title">Оплатите в @ZevoGramApp</string>
     <string name="ExteraBadgeStep2Info">СБП, Stars или TON — подтверждение присылать не нужно.</string>
     <string name="ExteraBadgeStep3Title">Получите бейдж</string>
-    <string name="ExteraBadgeStep3Info">Бейдж выдаётся автоматически и виден всем. Кастомный можно менять в настройках **«exteraStatic бейдж»**.</string>
+    <string name="ExteraBadgeStep3Info">Бейдж выдаётся автоматически и виден всем. Кастомный можно менять в настройках **«exterazevo бейдж»**.</string>
     <string name="ExteraBadgeSettings">Настроить бейдж</string>
     <string name="ExteraBadgeBuy">Купить бейдж</string>
     <string name="ExteraBadgeUpgrade">Улучшить до кастомного</string>
@@ -635,10 +635,10 @@
     <string name="AvatarFrameSave">Сохранить рамку</string>
     <string name="AvatarFrameSaved">Рамка аватара обновлена</string>
     <string name="AvatarFrameNotIncluded">Эта рамка не входит в ваш тариф.</string>
-    <string name="AvatarFrameInfo">Рамку вокруг вашего аватара видят все пользователи exteraStatic. Пока у вас есть активная история, вместо рамки показывается кольцо истории.</string>
+    <string name="AvatarFrameInfo">Рамку вокруг вашего аватара видят все пользователи exterazevo. Пока у вас есть активная история, вместо рамки показывается кольцо истории.</string>
     <string name="AvatarFrameStyle">Стиль</string>
-    <string name="AvatarFrameNeedBadge">Рамки аватара входят в бейдж exteraStatic.</string>
-    <string name="AvatarFrameNeedBadgeInfo">Рамка входит в бейдж: купите бейдж — получите рамку с настройками. Её видят все пользователи exteraStatic.</string>
+    <string name="AvatarFrameNeedBadge">Рамки аватара входят в бейдж exterazevo.</string>
+    <string name="AvatarFrameNeedBadgeInfo">Рамка входит в бейдж: купите бейдж — получите рамку с настройками. Её видят все пользователи exterazevo.</string>
     <string name="AvatarFrameInferno">Инферно</string>
     <string name="AvatarFramePixel">Пиксель-аркада</string>
     <string name="AvatarFrameSolitaire">Солитер</string>
@@ -702,11 +702,11 @@
     <string name="SgBannerChoose">Выбрать баннер из галереи</string>
     <string name="SgBannerUploading">Загрузка баннера…</string>
     <string name="SgBannerRemove">Удалить баннер</string>
-    <string name="SgBannerInfo">Картинка или видео без звука до 15 секунд за шапкой вашего профиля. Доступно с бейджем exteraStatic.</string>
+    <string name="SgBannerInfo">Картинка или видео без звука до 15 секунд за шапкой вашего профиля. Доступно с бейджем exterazevo.</string>
     <string name="SgBannerSaved">Баннер обновлён</string>
     <string name="SgBannerRemoved">Баннер удалён</string>
     <string name="SgBannerTooLarge">Подойдёт картинка или видео MP4 до 15 секунд и 10 МБ</string>
-    <string name="SgBannerNeedBadge">Баннер доступен с бейджем exteraStatic</string>
+    <string name="SgBannerNeedBadge">Баннер доступен с бейджем exterazevo</string>
     <string name="SgBannerFailed">Баннер не изменён: %1$s</string>
     <!-- exteraGram 13.1.1 -->
     <string name="FeedAllChannelsExcludedInfo">Скрытые каналы по-прежнему видны в своих категориях.</string>

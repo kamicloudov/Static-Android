@@ -3478,11 +3478,11 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             } else {
                 statusDrawable = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(null, dp(26));
                 statusDrawable.center = true;
-                // ZevoGram: prepend the app icon logo (staticgram_logo, brand v2) before the app name.
+                // ZevoGram: prepend the app icon logo (zevogram_logo, brand v2) before the app name.
                 // The logo keeps its own fixed red color (recolorDrawable = false) regardless of
                 // theme, while the "ZevoGram" text still follows key_telegram_color_dialogsLogo.
                 SpannableStringBuilder ssb = new SpannableStringBuilder("l ");
-                ColoredImageSpan logoSpan = new ColoredImageSpan(R.drawable.staticgram_logo, ColoredImageSpan.ALIGN_CENTER);
+                ColoredImageSpan logoSpan = new ColoredImageSpan(R.drawable.zevogram_logo, ColoredImageSpan.ALIGN_CENTER);
                 logoSpan.recolorDrawable = false;
                 int logoHeight = dp(22);
                 int logoWidth = (int) (logoHeight * (logoSpan.drawable.getIntrinsicWidth() / (float) logoSpan.drawable.getIntrinsicHeight()));
