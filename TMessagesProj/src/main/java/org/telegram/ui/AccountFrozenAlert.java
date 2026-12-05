@@ -50,7 +50,7 @@ public class AccountFrozenAlert {
             return false;
         }
         try {
-            // The appeal link is on our public link root (https://staticgram.top/SpamBot), not t.me:
+            // The appeal link is on our public link root (https://zevo.me/SpamBot), not t.me:
             // the appeal chat is the one whose username equals the link's last path component.
             final String url = MessagesController.getInstance(currentAccount).freezeAppealUrl;
             if (url == null) return false;

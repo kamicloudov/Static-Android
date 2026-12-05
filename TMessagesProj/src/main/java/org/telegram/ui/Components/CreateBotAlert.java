@@ -424,7 +424,7 @@ public class CreateBotAlert {
                                     ),
                                     () -> {
                                         sheet.dismiss();
-                                        Browser.openUrl(context, "https://staticgram.top/BotFather?start=deletebot");
+                                        Browser.openUrl(context, "https://zevo.me/BotFather?start=deletebot");
                                     },
                                     resourcesProvider
                                 )

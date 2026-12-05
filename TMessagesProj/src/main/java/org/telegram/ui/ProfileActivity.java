@@ -8730,7 +8730,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 textView.setBackground(Theme.createRadSelectorDrawable(Theme.getColor(Theme.key_dialogButtonSelector, resourcesProvider), 0, 6));
                 textView.setOnClickListener(v -> {
                     try {
-                        v.getContext().startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://staticgram.top/nft/number/" + user.phone)));
+                        v.getContext().startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://zevo.me/nft/number/" + user.phone)));
                     } catch (ActivityNotFoundException e) {
                         FileLog.e(e);
                     }

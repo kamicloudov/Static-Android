@@ -1059,7 +1059,7 @@ less /root/exterastatic-src/decoded/assets/extera_locales/values/extera.xml
 **Решения владельца, учтённые на этапе 2:**
 - Папка сохранения по умолчанию — «ZevoGram» (`customSavePath`); путь подключён в `MediaController` через `ExteraConfig.getSaveDir()` вместо зашитого «Telegram» (Pictures/Movies/Downloads/Music, API 29+ и ниже). Пустое значение — сохранять в корень.
 - Причина удаления аккаунта: «ZevoGram» вместо «ЭКСТЕРАГРАМ».
-- Ссылки на настройки: генерируются `https://staticgram.top/staticSettings?s=<key>` (`SettingsRegistry.SETTINGS_LINK`) и `sg://staticSettings?s=<key>`. Принимаются также `tg://`/`sg://exteraSettings`, `tg://extera`, `sg://extera`, `https://t.me/exteraSettings?s=` (совместимость). Внутренний `tg://emoji?id=` в LocaleUtils заменён на `sg://emoji?id=`.
+- Ссылки на настройки: генерируются `https://zevo.me/staticSettings?s=<key>` (`SettingsRegistry.SETTINGS_LINK`) и `sg://staticSettings?s=<key>`. Принимаются также `tg://`/`sg://exteraSettings`, `tg://extera`, `sg://extera`, `https://t.me/exteraSettings?s=` (совместимость). Внутренний `tg://emoji?id=` в LocaleUtils заменён на `sg://emoji?id=`.
 - Главный экран настроек: пункт «Плагины» всегда виден (заглушка «после этапа 5»), Crowdin скрыт, логотип — знак ZevoGram цвета акцента в круге 96dp с фоном акцента низкой прозрачности, заголовок 24sp, версия серым.
 - Шапка экранов exteraGram: перенесены glass-методы ActionBar (`setGlassPadding`, `setGlassTitleTextSize`, `setDrawGlassMiddlePill`, `setGlassShadowAlpha`, `refreshTitlePosition`). На экранах настроек средняя капсула не рисуется (только круглая «назад»; капсула появляется лишь при поиске), заголовок 20sp, на главном экране — после ухода логотипа (`setAdaptiveBackground`).
 

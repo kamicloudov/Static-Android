@@ -32,7 +32,7 @@ public class AppGlobalConfig {
 
     public final ConfigDouble tonUsdRate = ofDouble("ton_usd_rate", 3);
 
-    public final ConfigString starsRatingLearnMoreUrl = ofString("stars_rating_learnmore_url", "https://docs.staticgram.top/faq");
+    public final ConfigString starsRatingLearnMoreUrl = ofString("stars_rating_learnmore_url", "https://docs.zevo.me/faq");
     public final ConfigBoolean needAgeVideoVerification = ofBoolean("need_age_video_verification", false);
 
     public final ConfigInt starsStarGiftResaleCommissionPermille = ofInt("stars_stargift_resale_commission_permille", 800);
@@ -124,7 +124,7 @@ public class AppGlobalConfig {
     public final ConfigIdList sgTrustedPluginChannels = ofIdList("sg_trusted_plugin_channels");
     // ZevoGram plugin antivirus endpoint (PluginGuard); null = built-in default
     public final ConfigString sgPluginCheckUrl = ofString("sg_plugin_check_url", null);
-    // ZevoGram plugin catalog: index of the built-in repository (@PluginsBot); null = https://plugins.staticgram.top/catalog/index.json
+    // ZevoGram plugin catalog: index of the built-in repository (@PluginsBot); null = https://plugins.zevo.me/catalog/index.json
     public final ConfigString sgPluginsCatalogUrl = ofString("sg_plugins_catalog_url", null);
     public final ConfigString sgPluginsCatalogChannel = ofString("sg_plugins_catalog_channel", null);
 

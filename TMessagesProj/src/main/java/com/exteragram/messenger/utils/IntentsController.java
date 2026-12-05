@@ -26,9 +26,9 @@ import org.telegram.ui.LaunchActivity;
 
 /**
  * exteraGram intent/deeplink handler, called from LaunchActivity.handleIntent.
- * Settings links (ZevoGram): sg://staticSettings?s=alias[&p=plugin], https://staticgram.top/staticSettings?s=alias,
+ * Settings links (ZevoGram): sg://staticSettings?s=alias[&p=plugin], https://zevo.me/staticSettings?s=alias,
  * sg://extera opens the preferences root. exteraGram's tg://extera and https://t.me/exteraSettings?s= are still accepted.
- * Plugin repositories (exteraGram 13.1.1 catalog): sg://staticPluginRepo?git=<url>, https://staticgram.top/staticPluginRepo?git=<url>
+ * Plugin repositories (exteraGram 13.1.1 catalog): sg://staticPluginRepo?git=<url>, https://zevo.me/staticPluginRepo?git=<url>
  * and exteraGram's https://t.me/exteraPluginRepo?git=<url> (?c=<channel> opens the channel, ZevoGram has no channel repositories).
  * exteraGram also handles tg://export, feed, support, donate, emoji, user, chat, the plugins safe-mode
  * action and opening .extera/.icons files; .plugin files, Elyx archives (.elyx, .eaf, .elyx.zip, .eaf.zip)
@@ -113,7 +113,7 @@ public final class IntentsController {
         }
         if (("http".equals(scheme) || "https".equals(scheme)) && host != null && !data.getPathSegments().isEmpty()) {
             String first = data.getPathSegments().get(0);
-            return ((host.equals("staticgram.top") || host.equals("www.staticgram.top")) && repo.equals(first))
+            return ((host.equals("zevo.me") || host.equals("www.zevo.me")) && repo.equals(first))
                     || ((host.equals("t.me") || host.equals("telegram.me") || host.equals("telegram.dog")) && exteraRepo.equals(first));
         }
         return false;
@@ -237,7 +237,7 @@ public final class IntentsController {
         }
         if (("http".equals(scheme) || "https".equals(scheme)) && host != null
                 && !data.getPathSegments().isEmpty()
-                && (((host.equals("staticgram.top") || host.equals("www.staticgram.top")) && "staticSettings".equals(data.getPathSegments().get(0)))
+                && (((host.equals("zevo.me") || host.equals("www.zevo.me")) && "staticSettings".equals(data.getPathSegments().get(0)))
                     || ((host.equals("t.me") || host.equals("telegram.me") || host.equals("telegram.dog")) && "exteraSettings".equals(data.getPathSegments().get(0))))) {
             SettingsRegistry.getInstance().handleLink(data.getQueryParameter("s"), data.getQueryParameter("p"));
             return true;

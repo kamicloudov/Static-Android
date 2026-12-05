@@ -84,7 +84,7 @@ public abstract class SupporterTransfer {
             String bot = BadgesConfig.getBotUsername();
             if (!TextUtils.isEmpty(bot)) {
                 // ZevoGram: the badge bot lives only in our network, a t.me link would leave to Telegram ("no such username")
-                Browser.openUrl(activity, "https://staticgram.top/" + bot + "?start=transfer");
+                Browser.openUrl(activity, "https://zevo.me/" + bot + "?start=transfer");
             }
         });
         if (!accounts.isEmpty()) {

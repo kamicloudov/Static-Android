@@ -10,7 +10,7 @@ what `GitPluginRepository` accepts, so `/opt/staticplugins` can generate the ind
 
 | What | Value |
 |---|---|
-| Built-in repository URL | app config key **`sg_plugins_catalog_url`** (string, must be `https://…`). Missing / empty / not HTTPS → `https://plugins.staticgram.top/catalog/index.json` |
+| Built-in repository URL | app config key **`sg_plugins_catalog_url`** (string, must be `https://…`). Missing / empty / not HTTPS → `https://plugins.zevo.me/catalog/index.json` |
 | Built-in repository channel | app config key **`sg_plugins_catalog_channel`** (username, default `StaticPlugins`): the client resolves the channel and shows its avatar in the catalog header and in the repositories list (puzzle icon until it is resolved) |
 | Built-in repository id | `-1` (local id, "Verified" section, cannot be removed) |
 | Trust | Files from the built-in repository open the install sheet as a **trusted source** (no "Unknown sources" gate). Files from user-added repositories are **unknown sources** (same as exteraGram). Both always go through PluginGuard (server check `sg_plugin_check_url`, local blocklist) and the static analysis in `InstallPluginBottomSheet`. |
@@ -27,7 +27,7 @@ User-added repositories (`GitPluginRepository.normalizeUrl`):
 * any other `https://…/<name>.json` URL is used as is (exteraGram accepts only `…/extera-plugins.json`; ZevoGram any `.json`)
 * plain `http://` and URLs with whitespace are rejected
 
-Share links: `https://staticgram.top/staticPluginRepo?git=<url-encoded index URL>` (also
+Share links: `https://zevo.me/staticPluginRepo?git=<url-encoded index URL>` (also
 `sg://staticPluginRepo?git=…` and exteraGram's `https://t.me/exteraPluginRepo?git=…`).
 
 ## 2. HTTP behaviour
@@ -54,7 +54,7 @@ Top level object:
 |---|---|---|---|
 | `schema` | int | **yes** | must be `1` |
 | `name` | string | **yes** | repository title (trimmed, non-empty) — shown in the list and the catalog header. For us: `"Каталог ZevoGram"` |
-| `homepage` | string | no | HTTPS URL; "Open Repository" in the menu. Non-HTTPS is ignored. For us: `https://t.me/StaticPlugins` equivalent on our network, e.g. `https://staticgram.top/StaticPlugins` |
+| `homepage` | string | no | HTTPS URL; "Open Repository" in the menu. Non-HTTPS is ignored. For us: `https://t.me/StaticPlugins` equivalent on our network, e.g. `https://zevo.me/StaticPlugins` |
 | `channel` | string | no | Telegram channel username (`StaticPlugins`, `@StaticPlugins` or `https://t.me/StaticPlugins`, 4-32 chars): the client shows that channel avatar for the repository. Ignored for the built-in repository (it uses `sg_plugins_catalog_channel`); invalid values are ignored |
 | `plugins` | array of objects | **yes** | see below; invalid items are skipped silently |
 
@@ -129,14 +129,14 @@ Category tabs appear only for categories that at least one plugin has.
 | `app_version` | `min_version` |
 | `sdk_version` | `sdk_version` |
 | `sha256` / `size` | `sha256` / `file_size` (must be of the file actually served) |
-| `file` | the published file under `https://plugins.staticgram.top/…`, file name = `file_name` (must keep the extension) |
+| `file` | the published file under `https://plugins.zevo.me/…`, file name = `file_name` (must keep the extension) |
 | `updated_at` | `published_at` (ISO-8601, UTC `Z`) |
 | `downloads` | optional counter, if the bot has one |
 
 Include only `status='published'` rows, not removed, `file_ext` in `.plugin/.elyx/.eaf`,
 `file_size ≤ 16 MiB`. Generate the file name per version (or per sha256 directory) so a cached
 CDN copy can never serve old bytes for a new `sha256`, e.g.
-`https://plugins.staticgram.top/f/<sha256>/<file_name>`.
+`https://plugins.zevo.me/f/<sha256>/<file_name>`.
 
 ## 6. Full example
 
@@ -144,13 +144,13 @@ CDN copy can never serve old bytes for a new `sha256`, e.g.
 {
   "schema": 1,
   "name": "Каталог ZevoGram",
-  "homepage": "https://staticgram.top/StaticPlugins",
+  "homepage": "https://zevo.me/StaticPlugins",
   "plugins": [
     {
       "id": "message_translator",
       "name": "Переводчик сообщений",
       "version": "1.4.2",
-      "file": "https://plugins.staticgram.top/f/3f7a0c5e1b2d4c6f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f/message_translator.plugin",
+      "file": "https://plugins.zevo.me/f/3f7a0c5e1b2d4c6f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f/message_translator.plugin",
       "sha256": "3f7a0c5e1b2d4c6f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f",
       "size": 18342,
       "description": "Переводит входящие сообщения по долгому нажатию. Настройки — в **Плагины → Переводчик**.",
@@ -179,8 +179,8 @@ CDN copy can never serve old bytes for a new `sha256`, e.g.
 }
 ```
 
-(The second `file` is relative: with the index at `https://plugins.staticgram.top/catalog/index.json`
-it resolves to `https://plugins.staticgram.top/catalog/f/9b1c.../liquid_theme.elyx`.)
+(The second `file` is relative: with the index at `https://plugins.zevo.me/catalog/index.json`
+it resolves to `https://plugins.zevo.me/catalog/f/9b1c.../liquid_theme.elyx`.)
 
 ## 7. Checklist for the generator
 

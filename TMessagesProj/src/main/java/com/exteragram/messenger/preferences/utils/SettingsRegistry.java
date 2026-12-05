@@ -45,7 +45,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public class SettingsRegistry {
 
     // ZevoGram: exteraGram's https://t.me/exteraSettings?s= links are generated on our domain
-    public static final String SETTINGS_LINK = "https://staticgram.top/staticSettings?s=";
+    public static final String SETTINGS_LINK = "https://zevo.me/staticSettings?s=";
     public static final String BADGE_ALIAS = "badge";
     public static final String BADGE_DEEPLINK = "sg://settings/extera/badge";
     public static final String SETTINGS_DEEPLINK = "sg://staticSettings?s=";

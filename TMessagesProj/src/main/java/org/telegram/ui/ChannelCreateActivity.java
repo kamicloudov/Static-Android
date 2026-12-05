@@ -877,7 +877,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
                                 new ClickableSpan() {
                                     @Override
                                     public void onClick(@NonNull View view) {
-                                        Browser.openUrl(getContext(), "https://staticgram.top/" + username);
+                                        Browser.openUrl(getContext(), "https://zevo.me/" + username);
                                     }
 
                                     @Override

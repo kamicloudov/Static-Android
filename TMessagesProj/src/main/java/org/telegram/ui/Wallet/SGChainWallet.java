@@ -27,7 +27,7 @@ import java.util.ArrayList;
  */
 public class SGChainWallet {
 
-    public static final String EXPLORER_URL = "https://fragment.staticgram.top/explorer/";
+    public static final String EXPLORER_URL = "https://fragment.zevo.me/explorer/";
     private static final int PAGE_SIZE = 30;
     private static final long[] POLL_DELAYS_MS = {2000, 4000, 7000, 12000, 20000, 30000};
 

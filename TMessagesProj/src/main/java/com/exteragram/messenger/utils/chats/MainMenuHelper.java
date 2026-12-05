@@ -298,7 +298,7 @@ public final class MainMenuHelper {
             }
         }
         if (TextUtils.isEmpty(url)) {
-            url = "https://staticgram.top";
+            url = "https://zevo.me";
         }
         Browser.openInTelegramBrowser(fragment.getParentActivity(), url, null);
     }
@@ -327,7 +327,7 @@ public final class MainMenuHelper {
             return;
         }
         String trimmed = text.trim();
-        if (trimmed.contains("://") || trimmed.startsWith("t.me/") || trimmed.startsWith("staticgram.top/")) {
+        if (trimmed.contains("://") || trimmed.startsWith("t.me/") || trimmed.startsWith("zevo.me/")) {
             Browser.openUrl(last.getParentActivity(), trimmed);
         } else {
             AndroidUtilities.addToClipboard(trimmed);

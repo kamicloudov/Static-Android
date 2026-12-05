@@ -519,7 +519,7 @@ public class ChatEditTypeActivity extends BaseFragment implements NotificationCe
                             new ClickableSpan() {
                                 @Override
                                 public void onClick(@NonNull View view) {
-                                    Browser.openUrl(getContext(), "https://staticgram.top/" + username);
+                                    Browser.openUrl(getContext(), "https://zevo.me/" + username);
                                 }
                                 @Override
                                 public void updateDrawState(@NonNull TextPaint ds) {

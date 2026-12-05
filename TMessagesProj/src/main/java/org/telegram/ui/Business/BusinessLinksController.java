@@ -309,7 +309,7 @@ public class BusinessLinksController {
             if (TextUtils.equals(chatLink.link, slug) ||
                     TextUtils.equals(chatLink.link, "https://" + slug) ||
                     TextUtils.equals(chatLink.link, "https://t.me/m/" + slug) ||
-                    TextUtils.equals(chatLink.link, "https://staticgram.top/m/" + slug) ||
+                    TextUtils.equals(chatLink.link, "https://zevo.me/m/" + slug) ||
                     TextUtils.equals(chatLink.link, "sg://message?slug=" + slug)) {
                 return chatLink;
             }

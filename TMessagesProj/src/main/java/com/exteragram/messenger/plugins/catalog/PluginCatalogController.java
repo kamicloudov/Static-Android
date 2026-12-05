@@ -66,7 +66,7 @@ public final class PluginCatalogController {
     public static final int ADD_UNSUPPORTED = 3;
     public static final long ALL_REPOSITORIES = 0;
 
-    public static final String DEFAULT_CATALOG_URL = "https://plugins.staticgram.top/catalog/index.json";
+    public static final String DEFAULT_CATALOG_URL = "https://plugins.zevo.me/catalog/index.json";
     public static final String DEFAULT_CATALOG_CHANNEL = "StaticPlugins";
     /** The built-in ZevoGram repository (index repositories have negative ids). */
     public static final long DEFAULT_REPOSITORY_ID = -1;

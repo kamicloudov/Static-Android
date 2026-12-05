@@ -52,7 +52,7 @@ import java.io.File;
  * The package is the help.appUpdate document, downloaded in-app through FileLoader. The card
  * shows live progress on the main button, detects a failed or stalled download (no bytes for
  * {@link #STALL_TIMEOUT_MS}) and then offers «Повторить» plus a browser download of the latest
- * package from dl.staticgram.top, which works even when MTProto downloads do not.
+ * package from dl.zevo.me, which works even when MTProto downloads do not.
  */
 public class SgAppUpdateView extends LinearLayout implements NotificationCenter.NotificationCenterDelegate {
 

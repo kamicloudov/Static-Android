@@ -6915,7 +6915,7 @@ public class StarGiftSheet extends BottomSheetWithRecyclerListView implements No
         final TL_stars.TL_starGiftUnique gift = getUniqueGift();
         if (gift != null && !TextUtils.isEmpty(gift.slug)) {
             a.setPositiveButton(getString(R.string.OpenFragment), (di, w) -> {
-                Browser.openUrlInSystemBrowser(getContext(), "https://staticgram.top/nft/" + gift.slug);
+                Browser.openUrlInSystemBrowser(getContext(), "https://zevo.me/nft/" + gift.slug);
             });
         }
         a.setNegativeButton(getString(R.string.Cancel), null);

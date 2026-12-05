@@ -1,7 +1,7 @@
 # exteraStatic handoff — 26.10.2026 23:10 UTC
 
 Repo: sg:/root/staticgram-client-extera, branch `test/sg-extera`, package `com.staticgram.org.extera` ("ZevoGram Extera" test app, installs next to prod).
-Build: `bash /root/build-sgx-<code>.sh` (arm64 ONLY now: `-PsgAbi=arm64-v8a :TMessagesProj_AppStandalone:assembleAfatStandalone`, copies to `/srv/dl/test/ZevoGram-Extera-test-<code>-arm64.apk`, public URL https://dl.staticgram.top/test/...). Builds under `flock /root/.sg-build.lock`. Compile check: `:TMessagesProj:compileStandaloneJavaWithJavac`.
+Build: `bash /root/build-sgx-<code>.sh` (arm64 ONLY now: `-PsgAbi=arm64-v8a :TMessagesProj_AppStandalone:assembleAfatStandalone`, copies to `/srv/dl/test/ZevoGram-Extera-test-<code>-arm64.apk`, public URL https://dl.zevo.me/test/...). Builds under `flock /root/.sg-build.lock`. Compile check: `:TMessagesProj:compileStandaloneJavaWithJavac`.
 Last published: **7100** (arm64). `gradle.properties` APP_VERSION_CODE=7100 → next build is 7101 (script `/root/build-sgx-7100.sh` is the arm64-only template).
 
 ## Owner rules (enotdev)

@@ -143,7 +143,7 @@ public final class MainPreferencesActivity extends BasePreferencesActivity {
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.CHANNEL, (CharSequence) LocaleController.getString(R.string.ProfileChannel), R.drawable.msg_channel, (CharSequence) "ZevoGram новости", (CharSequence) null, (Boolean) null, false, "channel", false, false, (Boolean) null, 1904, (Object) null));
         items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.FORUM, (CharSequence) LocaleController.getString(R.string.SearchAllChatsShort), R.drawable.msg_groups, (CharSequence) "@staticgramchat", (CharSequence) null, (Boolean) null, false, "chat", false, false, (Boolean) null, 1904, (Object) null));
         // ZevoGram: exteraGram's Crowdin entry is hidden (no translation project of our own)
-        items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.WEBSITE, (CharSequence) LocaleController.getString(R.string.Website), R.drawable.msg_language, (CharSequence) "docs.staticgram.top", (CharSequence) null, Boolean.FALSE, false, "website", false, false, (Boolean) null, 1872, (Object) null));
+        items.add(BasePreferencesActivity.uButton$TMessagesProj$default((BasePreferencesActivity) this, (Enum) PreferenceItem.WEBSITE, (CharSequence) LocaleController.getString(R.string.Website), R.drawable.msg_language, (CharSequence) "docs.zevo.me", (CharSequence) null, Boolean.FALSE, false, "website", false, false, (Boolean) null, 1872, (Object) null));
         items.add(UItem.asShadow());
     }
 
@@ -192,7 +192,7 @@ public final class MainPreferencesActivity extends BasePreferencesActivity {
             case 9:
                 break;
             case 10:
-                Browser.openUrl(getParentActivity(), "https://docs.staticgram.top");
+                Browser.openUrl(getParentActivity(), "https://docs.zevo.me");
                 break;
             case 11:
                 presentFragment(new BadgePreferencesActivity());

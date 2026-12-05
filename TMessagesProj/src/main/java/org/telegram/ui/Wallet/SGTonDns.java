@@ -31,7 +31,7 @@ public class SGTonDns {
     public static final String SUFFIX = ".ton";
     public static final int MAX_NAME = 32;
     /** Media of a live domain: 1000×1000 card rendered by the server. */
-    private static final String MEDIA_URL = "https://fragment.staticgram.top/api/nft/item/domain/%s/media.png?v=v3";
+    private static final String MEDIA_URL = "https://fragment.zevo.me/api/nft/item/domain/%s/media.png?v=v3";
     private static final int MAX_BATCH = 200;
     private static final long NEGATIVE_TTL_MS = 60 * 1000L; // ZevoGram: a freshly set primary domain shows up within a minute
 

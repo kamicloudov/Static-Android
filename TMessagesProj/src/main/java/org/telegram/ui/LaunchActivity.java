@@ -2125,7 +2125,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                         boolean liveStory = false;
                         int storyAlbumId = 0;
                         int giftCollectionId = 0;
-                        // ZevoGram: t.me / telegram.me / tg:// setlanguage links -> staticgram.top/setlanguage
+                        // ZevoGram: t.me / telegram.me / tg:// setlanguage links -> zevo.me/setlanguage
                         Uri setLanguageUri = Browser.staticGramSetLanguageUri(data);
                         if (setLanguageUri != null) {
                             data = setLanguageUri;
@@ -2145,7 +2145,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                     String host = data.getHost().toLowerCase();
                                     Matcher prefixMatcher = PREFIX_T_ME_PATTERN.matcher(host);
                                     boolean isPrefix = false; // *.t.me belongs to real Telegram: opened externally
-                                    if (host.equals("staticgram.top") || host.equals("www.staticgram.top") || isPrefix) {
+                                    if (host.equals("zevo.me") || host.equals("www.zevo.me") || isPrefix) {
                                         if (isPrefix) {
                                             data = Uri.parse("https://t.me/" + prefixMatcher.group(1) + (TextUtils.isEmpty(data.getPath()) ? "" : data.getPath()) + (TextUtils.isEmpty(data.getQuery()) ? "" : "?" + data.getQuery()));
                                         }

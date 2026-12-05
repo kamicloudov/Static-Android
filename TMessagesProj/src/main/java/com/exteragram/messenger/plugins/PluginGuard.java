@@ -31,7 +31,7 @@ import java.util.Set;
  * ZevoGram plugin antivirus (server: internal/app/pluginguard).
  *
  * Every plugin file is sent to the server before it is installed or enabled
- * (POST {sg_plugin_check_url}, default badges.staticgram.top/plugins/v1/check);
+ * (POST {sg_plugin_check_url}, default badges.zevo.me/plugins/v1/check);
  * the server flags obfuscated (marshal, PyArmor, compiled/encoded code) and
  * backdoored plugins. A flagged file is never installed or enabled, and an
  * installed plugin that gets flagged later (start-up + every 6 h re-check) is
@@ -44,7 +44,7 @@ public final class PluginGuard {
     public static final String MESSAGE_ENABLE_BLOCKED = "Плагин помечен как вредоносный. Включение запрещено.";
     public static final String MESSAGE_UNAVAILABLE = "Не удалось проверить плагин на вредоносность. Проверьте соединение и попробуйте ещё раз.";
 
-    private static final String DEFAULT_URL = "https://badges.staticgram.top/plugins/v1/check";
+    private static final String DEFAULT_URL = "https://badges.zevo.me/plugins/v1/check";
     private static final String PREFS = "sg_plugin_guard";
     private static final String KEY_BLOCKED = "blocked";
     private static final int MAX_BYTES = 16 << 20;

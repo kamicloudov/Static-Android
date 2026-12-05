@@ -192,7 +192,7 @@ public class JsonWriter extends AbstractWriter {
         for (int i4 = 0; i4 < apiWrap$MessagesSlice.list.size(); i4++) {
             ApiWrap$Message apiWrap$Message = apiWrap$MessagesSlice.list.get(i4);
             if (!DataTypesUtils.SkipMessageByDate(apiWrap$Message, this._settings)) {
-                this._chat.writeBlock(JsonContext.SerializeMessage(this._chat, apiWrap$Message, apiWrap$MessagesSlice.peers, "https://staticgram.top/"));
+                this._chat.writeBlock(JsonContext.SerializeMessage(this._chat, apiWrap$Message, apiWrap$MessagesSlice.peers, "https://zevo.me/"));
                 if (i4 != apiWrap$MessagesSlice.list.size() - 1) {
                     this._chat._currentNestingHadItem = true;
                     this._chat.writeBlock(prepareArrayItemStart(this._chat));

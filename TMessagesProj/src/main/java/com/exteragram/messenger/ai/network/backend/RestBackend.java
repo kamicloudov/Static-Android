@@ -88,7 +88,7 @@ public class RestBackend implements Backend {
             connection.setRequestProperty("Authorization", "Bearer " + request.service().getKey());
             connection.setRequestProperty("User-Agent", TranslatorUtils.formatUserAgent());
             // OpenRouter app attribution headers (exteraGram sends exteragram.app / exteraStatic)
-            connection.setRequestProperty("HTTP-Referer", "https://staticgram.top");
+            connection.setRequestProperty("HTTP-Referer", "https://zevo.me");
             connection.setRequestProperty("X-Title", "ZevoGram");
             connection.setFixedLengthStreamingMode(body.length);
             try (OutputStream out = connection.getOutputStream()) {

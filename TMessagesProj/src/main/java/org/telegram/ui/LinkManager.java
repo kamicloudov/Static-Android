@@ -124,7 +124,7 @@ public class LinkManager {
         if (host == null) return false;
         final Matcher prefixMatcher = LaunchActivity.PREFIX_T_ME_PATTERN.matcher(host.toLowerCase());
         final boolean isPrefix = false; // *.t.me belongs to real Telegram: opened externally
-        if (!"staticgram.top".equalsIgnoreCase(host) && !"www.staticgram.top".equalsIgnoreCase(host) && !isPrefix)
+        if (!"zevo.me".equalsIgnoreCase(host) && !"www.zevo.me".equalsIgnoreCase(host) && !isPrefix)
             return false;
 
         if (isPrefix) {
@@ -156,7 +156,7 @@ public class LinkManager {
             return handleAiStyle(second);
 
         if ("oauth".equalsIgnoreCase(first)) {
-            // ZevoGram: https://staticgram.top/oauth?token=… (web apps call
+            // ZevoGram: https://zevo.me/oauth?token=… (web apps call
             // Telegram.WebApp.openTelegramLink('/oauth?token=…')) is the same login as
             // sg://oauth?token=…, which is the form the server knows.
             final String token = uri.getQueryParameter("token");
@@ -1884,7 +1884,7 @@ public class LinkManager {
                     String host = uri.getHost().toLowerCase();
                     Matcher prefixMatcher = LaunchActivity.PREFIX_T_ME_PATTERN.matcher(host);
                     boolean isPrefix = false; // *.t.me belongs to real Telegram: opened externally
-                    if (host.equals("staticgram.top") || host.equals("www.staticgram.top") || isPrefix) {
+                    if (host.equals("zevo.me") || host.equals("www.zevo.me") || isPrefix) {
                         ArrayList<String> segments = new ArrayList<>(uri.getPathSegments());
                         if (segments.size() > 0 && segments.get(0).equals("s")) {
                             segments.remove(0);

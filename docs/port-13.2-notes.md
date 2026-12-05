@@ -24,11 +24,11 @@ Excluded from the patch: `TMessagesProj_AppTests` (our copy is the old 12.x tree
 
 General rule: ZevoGram/exteraGram behaviour kept, upstream changes adopted around it. Upstream's theme-binding
 refactor (`ThemeBind.*` instead of `setTextColor/setBackground`) taken wherever our line only differed in a string
-or a corner radius; our strings/links (`staticgram.top`, `sg://`, Sg* strings) and exteraGram corner settings kept.
+or a corner radius; our strings/links (`zevo.me`, `sg://`, Sg* strings) and exteraGram corner settings kept.
 
 - **ChatMessageCell** - upstream moved polls, bot buttons, audio, phone call, contact, link preview, fact check,
   accessibility provider and transition params into `ChatMessage*.java`. Ported into the new classes:
-  Wide Posts width for bot buttons and polls, `staticgram.top`/`sg://` invite-button detection, poll results preview
+  Wide Posts width for bot buttons and polls, `zevo.me`/`sg://` invite-button detection, poll results preview
   (exteraGram showResultsBeforeVoting) incl. vote controls, feed poll timer room, `needDrawAvatarOutside()`
   (audio, phone call, poll), hidden views + forwards counter in accessibility, forwards counter in transition
   params, plugin file icons, "edited" icon (`timeString` now returns CharSequence; RichWidgetBlock uses toString()).

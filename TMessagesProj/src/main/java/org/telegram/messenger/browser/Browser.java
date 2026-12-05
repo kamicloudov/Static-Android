@@ -209,10 +209,10 @@ public class Browser {
         if (link.startsWith("@")) {
             return link.substring(1);
         }
-        if (link.startsWith("staticgram.top/")) {
+        if (link.startsWith("zevo.me/")) {
             return link.substring(15);
         }
-        if (link.startsWith("https://staticgram.top/")) {
+        if (link.startsWith("https://zevo.me/")) {
             return link.substring(23);
         }
         if (link.startsWith("t.me/")) {
@@ -234,8 +234,8 @@ public class Browser {
     public static boolean urlMustNotHaveConfirmation(String url) {
         return (
             isTelegraphUrl(url, false, true) ||
-            url.matches("^(https://)?(www\\.)?staticgram\\.top(/.*|$)") || // staticgram.top
-            url.matches("^(https://)?(dl|docs|web)\\.staticgram\\.top(/.*|$)") // our pages
+            url.matches("^(https://)?(www\\.)?zevo\\.me(/.*|$)") || // zevo.me
+            url.matches("^(https://)?(dl|docs|web)\\.zevo\\.me(/.*|$)") // our pages
         );
     }
 
@@ -782,7 +782,7 @@ public class Browser {
 
     // ZevoGram: language links of real Telegram (t.me / telegram.me /
     // telegram.dog /setlanguage/<code>, tg://setlanguage?lang=<code>) open the
-    // language sheet here, as staticgram.top/setlanguage/<code>; the server
+    // language sheet here, as zevo.me/setlanguage/<code>; the server
     // imports languages it does not have from Telegram's translations platform.
     // Returns null for every other link.
     public static Uri staticGramSetLanguageUri(Uri uri) {
@@ -822,7 +822,7 @@ public class Browser {
             if (code == null || !SET_LANGUAGE_CODE.matcher(code).matches()) {
                 return null;
             }
-            return Uri.parse("https://staticgram.top/setlanguage/" + code.toLowerCase());
+            return Uri.parse("https://zevo.me/setlanguage/" + code.toLowerCase());
         } catch (Exception e) {
             FileLog.e(e);
             return null;
@@ -906,7 +906,7 @@ public class Browser {
             return true;
         } else if ("sg".equals(uri.getScheme())) {
             return true;
-        } else if ("staticgram.top".equals(host) || "www.staticgram.top".equals(host)) {
+        } else if ("zevo.me".equals(host) || "www.zevo.me".equals(host)) {
             String path = uri.getPath();
             if (path != null && path.length() > 1) {
                 if (all) {

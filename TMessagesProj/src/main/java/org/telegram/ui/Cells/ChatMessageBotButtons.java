@@ -210,7 +210,7 @@ class ChatMessageBotButtons {
                             final Uri uri = Uri.parse(buttonTypeUrl.url);
                             final String host = uri.getHost().toLowerCase();
                             botButton.isInviteButton = (uri.getQueryParameter("startgroup") != null && (
-                                    ("http".equals(uri.getScheme()) || "https".equals(uri.getScheme())) && ("staticgram.top".equals(host) || "www.staticgram.top".equals(host)) ||
+                                    ("http".equals(uri.getScheme()) || "https".equals(uri.getScheme())) && ("zevo.me".equals(host) || "www.zevo.me".equals(host)) ||
                                             "sg".equals(uri.getScheme()) && (buttonTypeUrl.url.startsWith("sg:resolve") || buttonTypeUrl.url.startsWith("sg://resolve"))
                             ));
                         } catch (Exception ignore) {

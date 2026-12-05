@@ -801,11 +801,11 @@
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:host="staticgram.top" android:scheme="http" />
-                <data android:host="staticgram.top" android:scheme="https" />
-                <data android:host="www.staticgram.top" android:scheme="http" />
-                <data android:host="www.staticgram.top" android:scheme="https" />
-                <!-- Only links with a path (staticgram.top/<name>): the bare site and the
+                <data android:host="zevo.me" android:scheme="http" />
+                <data android:host="zevo.me" android:scheme="https" />
+                <data android:host="www.zevo.me" android:scheme="http" />
+                <data android:host="www.zevo.me" android:scheme="https" />
+                <!-- Only links with a path (zevo.me/<name>): the bare site and the
                      landing stay in the browser instead of bouncing back into the app. -->
                 <data android:pathPattern="/..*" />
             </intent-filter>

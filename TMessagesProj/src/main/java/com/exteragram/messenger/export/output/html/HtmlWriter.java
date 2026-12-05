@@ -955,7 +955,7 @@ public class HtmlWriter extends AbstractWriter {
                 } else {
                     arrayList = arrayList2;
                 }
-                Pair<MessageInfo, String> pairPushMessage = this._chat.pushMessage(apiWrap$Message, messageInfo3, this._dialog, this._settings.path, apiWrap$MessagesSlice.peers, this, "https://staticgram.top/", new Utilities.Callback2Return() { // from class: com.exteragram.messenger.export.output.html.HtmlWriter$$ExternalSyntheticLambda2
+                Pair<MessageInfo, String> pairPushMessage = this._chat.pushMessage(apiWrap$Message, messageInfo3, this._dialog, this._settings.path, apiWrap$MessagesSlice.peers, this, "https://zevo.me/", new Utilities.Callback2Return() { // from class: com.exteragram.messenger.export.output.html.HtmlWriter$$ExternalSyntheticLambda2
                     @Override // org.telegram.messenger.Utilities.Callback2Return
                     public final Object run(Object obj, Object obj2) {
                         return HtmlWriter.this.wrapMessageLink(((Integer) obj).intValue(), (String) obj2);

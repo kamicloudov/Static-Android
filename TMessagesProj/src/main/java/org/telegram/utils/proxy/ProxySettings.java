@@ -103,14 +103,14 @@ public final class ProxySettings {
         StringBuilder url;
         switch (type) {
             case MTPROTO:
-                url = new StringBuilder("https://staticgram.top/proxy?");
+                url = new StringBuilder("https://zevo.me/proxy?");
                 break;
             case WEB:
-                url = new StringBuilder("https://staticgram.top/webproxy?");
+                url = new StringBuilder("https://zevo.me/webproxy?");
                 break;
             case SOCKS5:
             default:
-                url = new StringBuilder("https://staticgram.top/socks?");
+                url = new StringBuilder("https://zevo.me/socks?");
                 break;
         }
 
@@ -237,8 +237,8 @@ public final class ProxySettings {
                 }
 
                 host = host.toLowerCase();
-                // ZevoGram: staticgram.top links (t.me kept for pasted Telegram links)
-                if (!host.equals("staticgram.top") && !host.equals("www.staticgram.top") && !host.equals("telegram.me") && !host.equals("t.me") && !host.equals("telegram.dog")) {
+                // ZevoGram: zevo.me links (t.me kept for pasted Telegram links)
+                if (!host.equals("zevo.me") && !host.equals("www.zevo.me") && !host.equals("telegram.me") && !host.equals("t.me") && !host.equals("telegram.dog")) {
                     return null;
                 }
 

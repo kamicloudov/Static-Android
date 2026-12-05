@@ -26,8 +26,8 @@ import java.util.concurrent.TimeUnit;
  * new IP without a client rebuild. Runs only on its own background threads,
  * never on the UI or tgnet network thread.
  *
- * Only signed DoH TXT records from _cfg.staticgram.top are applied as
- * candidates (native_sgVerifyCfgTxt). Unsigned A records for dc.staticgram.top
+ * Only signed DoH TXT records from _cfg.zevo.me are applied as
+ * candidates (native_sgVerifyCfgTxt). Unsigned A records for dc.zevo.me
  * (system DNS / DoH) are never merged into that list: they lack the RSA check,
  * and native applyServerCandidates() switches to candidates[0], so a poisoned
  * A answer would become the live address. Cloudflare / non-public IPs are still

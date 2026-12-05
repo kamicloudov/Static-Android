@@ -935,7 +935,7 @@ public class TranslateAlert2 extends BottomSheet implements NotificationCenter.N
                 } else if (
                     text.startsWith("@") && (
                         entity.url.startsWith("https://t.me/") && TextUtils.equals(text.substring(1), entity.url.substring(13)) ||
-                        entity.url.startsWith("https://staticgram.top/") && TextUtils.equals(text.substring(1), entity.url.substring(23))
+                        entity.url.startsWith("https://zevo.me/") && TextUtils.equals(text.substring(1), entity.url.substring(23))
                     )
                 ) {
                     TLRPC.TL_messageEntityMention newEntity = new TLRPC.TL_messageEntityMention();

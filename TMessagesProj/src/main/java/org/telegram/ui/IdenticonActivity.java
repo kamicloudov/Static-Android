@@ -219,10 +219,10 @@ public class IdenticonActivity extends BaseFragment implements NotificationCente
             codeTextView.setText(hash.toString());
             hash.clear();
             hash.append(AndroidUtilities.replaceTags(LocaleController.formatString("EncryptionKeyDescription", R.string.EncryptionKeyDescription, user.first_name, user.first_name)));
-            String url = "docs.staticgram.top";
+            String url = "docs.zevo.me";
             int index = hash.toString().indexOf(url);
             if (index == -1) {
-                url = "staticgram.top";
+                url = "zevo.me";
                 index = hash.toString().indexOf(url);
             }
             if (index == -1) {

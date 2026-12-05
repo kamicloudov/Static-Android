@@ -326,7 +326,7 @@
     <string name="SgDebugCallConnectionService">Включить ConnectionService</string>
     <string name="TelegramFAQ">Вопросы о ZevoGram</string>
     <string name="TelegramFeatures">Возможности ZevoGram</string>
-    <string name="AskAQuestionInfo">Вопросы о работе ZevoGram можно задать здесь. Ответим, как только сможем.\n\nЗагляните также в <![CDATA[<a href=\"https://docs.staticgram.top/faq\">FAQ ZevoGram</a>]]>: там есть ответы на большинство вопросов.</string>
+    <string name="AskAQuestionInfo">Вопросы о работе ZevoGram можно задать здесь. Ответим, как только сможем.\n\nЗагляните также в <![CDATA[<a href=\"https://docs.zevo.me/faq\">FAQ ZevoGram</a>]]>: там есть ответы на большинство вопросов.</string>
     <string name="SgApplyLanguageFileText">Применить язык **%1$s** (%2$s) из этого файла? Вернуть прежний язык можно в Настройки → Язык.</string>
     <string name="SgLanguageImportUnavailable">Не удалось загрузить этот язык. Попробуйте ещё раз через минуту.</string>
     <string name="SgMemberTagColor">Цвет тега</string>

@@ -11,9 +11,9 @@ public class ChannelBoostUtilities {
         TLRPC.Chat chat = MessagesController.getInstance(currentAccount).getChat(-dialogId);
         String username = ChatObject.getPublicUsername(chat);
         if (!TextUtils.isEmpty(username)) {
-            return "https://staticgram.top/boost/" + ChatObject.getPublicUsername(chat);
+            return "https://zevo.me/boost/" + ChatObject.getPublicUsername(chat);
         } else {
-            return "https://staticgram.top/boost/?c=" + -dialogId;
+            return "https://zevo.me/boost/?c=" + -dialogId;
         }
     }
 }

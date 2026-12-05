@@ -154,7 +154,7 @@ public class TONIntroActivity extends GradientHeaderActivity implements Notifica
 
     // ZevoGram: GRAM (TON) top-up is handled by our purchase bot in the official
     // Telegram (@ZevoGramAuthBot, start=gram; Stars use start=stars).
-    // Previously this opened https://staticgram.top/gram-topup, but staticgram.top is
+    // Previously this opened https://zevo.me/gram-topup, but zevo.me is
     // our own internal link domain (Browser.isInternalUri + manifest app link), so the
     // page was resolved inside ZevoGram as username "gram-topup" and nothing opened.
     // A t.me link is a real-Telegram URI that ZevoGram never registers, so the system

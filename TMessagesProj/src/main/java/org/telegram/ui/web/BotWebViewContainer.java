@@ -1998,7 +1998,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                     if (pathFull.startsWith("/")) {
                         pathFull = pathFull.substring(1);
                     }
-                    onOpenUri(Uri.parse("https://staticgram.top/" + pathFull), null, false, true, force_request);
+                    onOpenUri(Uri.parse("https://zevo.me/" + pathFull), null, false, true, force_request);
                 } catch (JSONException e) {
                     FileLog.e(e);
                 }
@@ -4364,7 +4364,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                         }
                     }
                     if (botWebViewContainer != null && Browser.isInternalUri(uriNew, null)) {
-                        if (!bot && "1".equals(uriNew.getQueryParameter("embed")) && ("t.me".equals(uriNew.getAuthority()) || "staticgram.top".equals(uriNew.getAuthority()) || "www.staticgram.top".equals(uriNew.getAuthority()))) {
+                        if (!bot && "1".equals(uriNew.getQueryParameter("embed")) && ("t.me".equals(uriNew.getAuthority()) || "zevo.me".equals(uriNew.getAuthority()) || "www.zevo.me".equals(uriNew.getAuthority()))) {
                             return false;
                         }
                         if (MessagesController.getInstance(botWebViewContainer.currentAccount).webAppAllowedProtocols != null &&

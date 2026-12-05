@@ -1497,6 +1497,6 @@ public class ProfileGiftsView extends View implements NotificationCenter.Notific
         if (TextUtils.isEmpty(gift.slug)) {
             return;
         }
-        Browser.openUrl(context, "https://staticgram.top/nft/" + Uri.encode(gift.slug));
+        Browser.openUrl(context, "https://zevo.me/nft/" + Uri.encode(gift.slug));
     }
 }
