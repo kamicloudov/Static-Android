@@ -53,6 +53,9 @@ jobs:
 
       - name: Set up Android SDK.
         uses: android-actions/setup-android@v3
+        with:
+          # "tools" was removed from the SDK repository; do not ask for it.
+          packages: platform-tools
 
       - name: Install SDK packages.
         run: |
