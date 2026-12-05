@@ -4,6 +4,7 @@ apply plugin: 'org.telegram.build-app-plugin'
 repositories {
     mavenCentral()
     google()
+    maven { url "https://maven.aliucord.com/releases" } // exteraGram plugins: lsplant (transitive of Aliuhook)
     maven { url rootProject.file("TMessagesProj/libs/maven") } // patched Aliuhook 1.1.4-sg1 (see scripts/patch-aliuhook.py)
 }
 
